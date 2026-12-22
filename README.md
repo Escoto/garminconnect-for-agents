@@ -2,7 +2,7 @@
 
 This project is a command line **wrapper around an existing library**: [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) by cyberjunky.
 
-The library does all the work with Garmin Connect: the sign-in, the tokens, the requests and the responses. This project does not replace it, copy it or connect to Garmin in a different way. It adds only a small command line interface:
+The library does all the work with Garmin Connect: the sign-in, the tokens, the requests and the responses. This project does not replace it, copy it or connect to Garmin in a different way. It is a pure proxy: it passes a call to the library and prints the result without changes. It adds only a small command line interface:
 
 - **A read-only proxy.** The commands call the library through a small proxy. The proxy passes a fixed list of read methods to the library and refuses all other methods. Thus, a command cannot change data in your Garmin account.
 - **JSON output**, so that scripts and LLM agents can read the results.
@@ -12,12 +12,12 @@ This project is not affiliated with Garmin or with python-garminconnect.
 
 ## Status of this project
 
-This is an early version. You can sign in and check the saved login. The other commands will come from the script in [python-garminconnect-skill](https://github.com/Escoto/python-garminconnect-skill). When they are complete, that skill will use this project instead of its own script.
+This is an early version. You can sign in and check the saved login. The next step is `get`, which calls one read method of the library.
 
 | Command | Available |
 |---|---|
 | `login`, `logout`, `status` | Yes |
-| `activities`, `activity`, `recovery`, `baseline`, `performance`, `get`, `methods` | Not yet |
+| `get`, `methods` | Not yet |
 
 [TODO.md](TODO.md) lists each method of the library and its status.
 

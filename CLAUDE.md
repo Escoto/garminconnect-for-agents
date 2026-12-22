@@ -2,7 +2,7 @@
 
 A read-only command line wrapper around the open-source library [python-garminconnect](https://github.com/cyberjunky/python-garminconnect). It prints JSON for scripts and LLM agents. The library does all the work with Garmin. Do not copy its code or connect to Garmin in a different way.
 
-The code comes from `skills/garmin-connect/tools/garmin_query.py` in [python-garminconnect-skill](https://github.com/Escoto/python-garminconnect-skill). When phase 1 is complete, that skill will use this CLI instead of its own script. Thus, keep the same commands, arguments, output fields and exit codes.
+This project is a pure proxy. Add functionality only when it is really required. The library already has the functionality.
 
 ## Where to find things
 
@@ -25,6 +25,11 @@ A command calls the proxy. The proxy calls the library. The library calls Garmin
 - `ReadOnlyGarmin` is a standard protection proxy. It passes the calls in `READS` to the library and refuses all other calls.
 - `open_session()` returns this proxy. Thus, a data command can only read.
 - To permit a method, add its name to `READS`. Do not write a function for each library method.
+- Print the result of the library without changes. Do not rename fields, convert units, combine calls or calculate values.
+- Do not check the values of arguments or add limits. The library does these checks.
+- The exceptions are `login`, `logout`, `status` and the login lock. They protect the saved login or make the CLI usable.
+- Do not copy functions from `garmin_query.py` in python-garminconnect-skill. That script does more than a proxy.
+- A layer that changes or combines data is a different task. See [issue 26](https://github.com/Escoto/python-garminconnect-cli/issues/26). The proxy must not import or need it.
 - Keep the code minimal. If you think that a different pattern is necessary, ask the user first.
 
 ## Commands

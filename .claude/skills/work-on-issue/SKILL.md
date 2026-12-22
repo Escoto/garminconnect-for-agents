@@ -8,7 +8,7 @@ description: Work on a GitHub issue of python-garminconnect-cli in its own branc
 1. Read the issue with `gh issue view <number>`. If it needs another issue first, make sure that the other issue is closed.
 2. Update `main`. Create the branch `issue-<number>-<short-name>` from it.
 3. For each library method, read its source in the installed `garminconnect` package. Follow the helper methods that it calls. If it changes data, stop and tell the user. Do not expose it.
-4. For a command that exists in `garmin_query.py`, read that code first. Keep its arguments, output fields and exit codes.
+4. Make sure that the library does not already do the work. Add only what is really required. If you think that more is necessary, ask the user first.
 5. Write the minimum code. Write a test for each function in the test file that has the same name as the source file.
    To permit a library method, add its name to `READS` in `proxy.py`.
 6. Run `poetry run pytest`. All tests must pass.
