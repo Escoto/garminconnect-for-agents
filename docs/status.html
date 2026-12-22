@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>python-garminconnect-cli: status and TODO</title>
+<style>
+  :root {
+    --text: #172B4D;
+    --text-subtle: #5E6C84;
+    --link: #0052CC;
+    --border: #DFE1E6;
+    --bg: #FFFFFF;
+    --bg-neutral: #F4F5F7;
+    --code-bg: #F4F5F7;
+    --info-bg: #DEEBFF;  --info-icon: #0052CC;
+    --note-bg: #EAE6FF;  --note-icon: #5243AA;
+    --warn-bg: #FFFAE6;  --warn-icon: #FF8B00;
+    --error-bg: #FFEBE6; --error-icon: #DE350B;
+    --ok-bg: #E3FCEF;    --ok-icon: #00875A;
+    --add-bg: #E3FCEF;   --add-text: #006644;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Ubuntu, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.714;
+  }
+
+  .page { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+
+  h1.title { font-size: 29px; font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 12px; }
+  h1.title code { font-size: 24px; padding: 1px 6px; }
+
+  .byline { display: flex; align-items: center; gap: 8px; color: var(--text-subtle); font-size: 13px; margin-bottom: 28px; }
+  .avatar { width: 24px; height: 24px; border-radius: 50%; background: #00875A; color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center; }
+  .lozenge { display: inline-block; padding: 0 4px; border-radius: 3px; font-size: 11px; font-weight: 700; text-transform: uppercase; line-height: 16px; vertical-align: 1px; }
+  .lozenge.green { background: var(--ok-bg); color: #006644; }
+  .lozenge.grey { background: #DFE1E6; color: #42526E; }
+  .lozenge.red { background: var(--error-bg); color: #BF2600; }
+
+  h2 { font-size: 20px; font-weight: 500; letter-spacing: -0.008em; margin: 36px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 16px; font-weight: 600; margin: 24px 0 4px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 24px; }
+  li { margin: 4px 0; }
+  a { color: var(--link); }
+  code {
+    font-family: SFMono-Medium, "SF Mono", "Segoe UI Mono", "Roboto Mono", Consolas, Menlo, monospace;
+    font-size: 12px;
+    background: var(--code-bg);
+    border-radius: 3px;
+    padding: 1px 4px;
+    color: var(--text);
+  }
+
+  /* Table of contents */
+  .toc { border-left: 2px solid var(--border); padding: 4px 0 4px 16px; margin: 0 0 8px; }
+  .toc .toc-title { font-weight: 600; margin-bottom: 4px; }
+  .toc ol { margin: 0; padding-left: 18px; }
+  .toc li { margin: 0; }
+  .toc a { text-decoration: none; }
+
+  /* Panels: info (i), note (?), warn (!), error (×), ok (✓) */
+  .panel { display: flex; gap: 12px; border-radius: 3px; padding: 8px 16px 8px 12px; margin: 16px 0; break-inside: avoid; }
+  .panel .icon { flex: 0 0 20px; height: 20px; margin-top: 2px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .panel .body p:first-child { margin-top: 0; }
+  .panel .body p:last-child { margin-bottom: 0; }
+  .panel.info { background: var(--info-bg); } .panel.info .icon { background: var(--info-icon); }
+  .panel.note { background: var(--note-bg); } .panel.note .icon { background: var(--note-icon); }
+  .panel.warn { background: var(--warn-bg); } .panel.warn .icon { background: var(--warn-icon); }
+  .panel.error { background: var(--error-bg); } .panel.error .icon { background: var(--error-icon); }
+  .panel.ok { background: var(--ok-bg); } .panel.ok .icon { background: var(--ok-icon); }
+
+  /* Code block with a title bar. One <span class="ln"> per line; .add = new line, .dim = context */
+  .code-block { border: 1px solid var(--border); border-radius: 3px; margin: 12px 0 16px; overflow: hidden; break-inside: avoid; }
+  .code-block .code-title { background: var(--bg-neutral); border-bottom: 1px solid var(--border); padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--text-subtle); word-break: break-all; }
+  .code-block pre {
+    margin: 0; padding: 10px 0;
+    background: #FAFBFC;
+    font-family: SFMono-Medium, "SF Mono", "Segoe UI Mono", "Roboto Mono", Consolas, Menlo, monospace;
+    font-size: 12px; line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .code-block pre .ln { display: block; padding: 0 12px; }
+  .code-block pre .ln.add { background: var(--add-bg); color: var(--add-text); font-weight: 600; }
+  .code-block pre .ln.dim { color: #97A0AF; }
+  .k { color: #0747A6; }
+  .s { color: #006644; }
+  .c { color: #6B778C; font-style: italic; }
+
+  /* Tables */
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 16px; font-size: 14px; break-inside: avoid; }
+  th, td { border: 1px solid #C1C7D0; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-neutral); font-weight: 600; }
+
+  /* Numbered procedure steps */
+  ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+  ol.steps > li { counter-increment: step; position: relative; padding-left: 36px; margin: 12px 0; }
+  ol.steps > li > p:first-child { break-after: avoid; }  /* keep the step text with its code block */
+
+  /* Keep a heading, its intro and a diagram together on one page */
+  .keep { break-inside: avoid; }
+  ol.steps > li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 1px;
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--link); color: #fff;
+    font-size: 12px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+
+  /* Vertical flow diagram: step box on the left, one "what + why here" sentence on the right */
+  .flow { margin: 16px 0 8px; break-inside: avoid; }
+  .flow-row { display: grid; grid-template-columns: 260px 1fr; column-gap: 24px; align-items: center; }
+  .flow-node { border: 1px solid #C1C7D0; border-left: 4px solid var(--link); border-radius: 3px; background: #fff; padding: 8px 12px; }
+  .flow-node .n { font-size: 11px; font-weight: 700; color: var(--text-subtle); text-transform: uppercase; letter-spacing: 0.04em; }
+  .flow-node .t { font-weight: 600; font-size: 14px; line-height: 1.4; }
+  .flow-node .chips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .flow-node.key { border-left-color: var(--note-icon); }   /* the step the guide is about */
+  .flow-node.final { border-left-color: var(--ok-icon); }   /* the last step / result */
+  .chip { font-family: SFMono-Medium, "SF Mono", "Segoe UI Mono", Consolas, monospace; font-size: 11px; line-height: 16px; padding: 0 5px; border-radius: 3px; background: var(--bg-neutral); color: var(--text); border: 1px solid var(--border); }
+  .chip.gone { color: #97A0AF; text-decoration: line-through; background: #fff; }  /* removed at this step */
+  .chip.id { background: var(--note-bg); border-color: #C0B6F2; color: #403294; font-weight: 600; }  /* the item to follow */
+  .chip.url { background: var(--info-bg); border-color: #B3D4FF; color: #0747A6; }
+  .flow-note { font-size: 13.5px; line-height: 1.5; padding-left: 12px; border-left: 2px solid var(--border); }
+  .flow-arrow { display: grid; grid-template-columns: 260px 1fr; column-gap: 24px; height: 28px; }
+  .flow-arrow svg { justify-self: center; display: block; }
+  .flow-caption { color: var(--text-subtle); font-size: 12px; margin-top: 12px; }
+
+  .footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-subtle); font-size: 12px; }
+
+  @media (max-width: 640px) {
+    .flow-row, .flow-arrow { grid-template-columns: 1fr; }
+    .flow-note { margin: 8px 0 0; }
+    .flow-arrow > div:last-child { display: none; }
+  }
+
+  @page { size: A4; margin: 16mm 14mm 18mm; }
+  @media print {
+    .page { max-width: none; padding: 0; }
+    h2, h3 { break-after: avoid; }
+    a { color: var(--text); text-decoration: none; }
+    /* Sections run on, so the PDF has no half-empty pages. Panels, tables, code blocks
+       and .keep blocks do not split. A long procedure step can split.
+       Shorter arrows keep the sample sequence compact in print. */
+    .flow-arrow { height: 16px; }
+    .flow-arrow svg { height: 16px; }
+    /* Optional: one section per page. Use it only for a guide with long sections.
+    main h2 { break-before: page; margin-top: 0; }
+    main > h2:first-of-type { break-before: auto; }
+    */
+  }
+
+  /* This page: diagram, method tables and progress bars */
+  .page { max-width: 860px; }
+  figure { margin: 16px 0; break-inside: avoid; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { color: var(--text-subtle); font-size: 12px; margin-top: 8px; }
+  table.long { break-inside: auto; font-size: 13px; table-layout: fixed; }
+  table.long tr { break-inside: avoid; }
+  table.long td { padding: 4px 8px; line-height: 1.5; overflow-wrap: anywhere; }
+  table.long code { background: none; padding: 0; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  details { border: 1px solid var(--border); border-radius: 3px; margin: 8px 0; padding: 0 12px; }
+  summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+  summary .count { color: var(--text-subtle); font-weight: 400; }
+  .lozenge.blue { background: var(--info-bg); color: #0747A6; }
+  .lozenge { white-space: nowrap; }
+  .bar { height: 8px; background: var(--border); border-radius: 4px; min-width: 90px; margin-top: 8px; }
+  .bar i { display: block; height: 8px; border-radius: 4px; background: var(--ok-icon); }
+  .todo { list-style: none; padding-left: 0; }
+  .todo > li { border-left: 4px solid var(--link); padding: 2px 0 2px 14px; margin: 16px 0; }
+  .todo > li.last { border-left-color: #C1C7D0; }
+  .todo h3 { margin: 0; }
+</style>
+</head>
+<body>
+<main class="page">
+<h1 class="title">python-garminconnect-cli: status and TODO</h1>
+<div class="byline"><div class="avatar">E</div><span>Created By Escoto</span></div>
+<div class="toc"><div class="toc-title">On this page</div><ol>
+<li><a href="#state">Current state</a></li><li><a href="#proxy">How the proxy works</a></li><li><a href="#usable">Methods that you can use</a></li><li><a href="#missing">Missing methods</a></li><li><a href="#scope">Methods that are not planned</a></li><li><a href="#issues">GitHub issues</a></li><li><a href="#todo">TODO</a></li><li><a href="#update">How to update this page</a></li>
+</ol></div>
+<h2 id="state">1. Current state</h2>
+<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 22 December 2026, with library version 0.3.22.</p>
+<ul>
+<li>All five commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>get</code>.</li>
+<li><code>get</code> can call <b>48 of the 309</b> read methods that are in scope. <b>261</b> methods are missing.</li>
+<li>In phase 1, 47 of 71 methods are done. In phase 2, 1 of 238 methods is done.</li>
+<li>GitHub has <b>17 open issues</b> and 8 closed issues. Of the open issues, 15 only add missing read methods.</li>
+</ul>
+<table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
+<tr><td>Activities</td><td class="num">18</td><td class="num">22</td><td><div class="bar"><i style="width:45%"></i></div></td></tr>
+<tr><td>Daily health</td><td class="num">27</td><td class="num">50</td><td><div class="bar"><i style="width:35%"></i></div></td></tr>
+<tr><td>Metrics and performance</td><td class="num">0</td><td class="num">46</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Body composition and blood pressure</td><td class="num">0</td><td class="num">15</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Training, calendar and courses</td><td class="num">0</td><td class="num">18</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Workouts</td><td class="num">0</td><td class="num">10</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Profile and settings</td><td class="num">3</td><td class="num">11</td><td><div class="bar"><i style="width:21%"></i></div></td></tr>
+<tr><td>Goals, badges and records</td><td class="num">0</td><td class="num">27</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Gear</td><td class="num">0</td><td class="num">11</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Devices</td><td class="num">0</td><td class="num">15</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Nutrition</td><td class="num">0</td><td class="num">19</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Women&#x27;s health</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Dogs</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Golf</td><td class="num">0</td><td class="num">5</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><th>Total</th><th class="num">48</th><th class="num">261</th><th>16%</th></tr></table>
+<h2 id="proxy">2. How the proxy works</h2>
+<p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
+<figure>
+<svg viewBox="0 0 800 676" role="img" aria-label="A call goes from the caller through cli.py, commands.py and the read-only proxy to the python-garminconnect library and to Garmin. The result goes back without changes. The proxy refuses a method that is not in READS." fill="#172B4D" font-family="Segoe UI, Roboto, sans-serif"><defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0052CC"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00875A"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#BF2600"/></marker></defs>
+<rect x="12" y="100" width="776" height="318" rx="6" fill="#F4F5F7" stroke="#C1C7D0" stroke-dasharray="4 3"/><text x="24" y="120" font-size="12" font-weight="600" fill="#42526E">This project</text>
+<rect x="12" y="444" width="776" height="106" rx="6" fill="#F4F5F7" stroke="#C1C7D0" stroke-dasharray="4 3"/><text x="24" y="464" font-size="12" font-weight="600" fill="#42526E">The library: python-garminconnect</text>
+<rect x="180" y="10" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="34" text-anchor="middle" font-size="14" font-weight="600">Script or LLM agent</text><text x="340.0" y="53" text-anchor="middle" font-size="12" fill="#5E6C84">get get_sleep_data 2026-01-02</text>
+<rect x="180" y="128" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="152" text-anchor="middle" font-size="14" font-weight="600">cli.py</text><text x="340.0" y="171" text-anchor="middle" font-size="12" fill="#5E6C84">reads the command and its arguments</text>
+<rect x="180" y="236" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="260" text-anchor="middle" font-size="14" font-weight="600">commands.py: get()</text><text x="340.0" y="279" text-anchor="middle" font-size="12" fill="#5E6C84">changes text to a number or a boolean</text>
+<rect x="180" y="344" width="320" height="56" rx="4" fill="#fff" stroke="#0052CC" stroke-width="2.5"/><text x="340.0" y="368" text-anchor="middle" font-size="14" font-weight="600">proxy.py: ReadOnlyGarmin</text><text x="340.0" y="387" text-anchor="middle" font-size="12" fill="#5E6C84">is the method in READS?</text>
+<rect x="180" y="476" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="500" text-anchor="middle" font-size="14" font-weight="600">garminconnect.Garmin</text><text x="340.0" y="519" text-anchor="middle" font-size="12" fill="#5E6C84">get_sleep_data() checks the date</text>
+<rect x="180" y="608" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="632" text-anchor="middle" font-size="14" font-weight="600">Garmin Connect</text><text x="340.0" y="651" text-anchor="middle" font-size="12" fill="#5E6C84">sends JSON data</text>
+<line x1="280" y1="66" x2="280" y2="126" stroke="#0052CC" stroke-width="2" marker-end="url(#b)"/>
+<line x1="400" y1="128" x2="400" y2="68" stroke="#00875A" stroke-width="2" marker-end="url(#g)"/>
+<line x1="280" y1="184" x2="280" y2="234" stroke="#0052CC" stroke-width="2" marker-end="url(#b)"/>
+<line x1="400" y1="236" x2="400" y2="186" stroke="#00875A" stroke-width="2" marker-end="url(#g)"/>
+<line x1="280" y1="292" x2="280" y2="342" stroke="#0052CC" stroke-width="2" marker-end="url(#b)"/>
+<line x1="400" y1="344" x2="400" y2="294" stroke="#00875A" stroke-width="2" marker-end="url(#g)"/>
+<line x1="280" y1="400" x2="280" y2="474" stroke="#0052CC" stroke-width="2" marker-end="url(#b)"/>
+<line x1="400" y1="476" x2="400" y2="402" stroke="#00875A" stroke-width="2" marker-end="url(#g)"/>
+<line x1="280" y1="532" x2="280" y2="606" stroke="#0052CC" stroke-width="2" marker-end="url(#b)"/>
+<line x1="400" y1="608" x2="400" y2="534" stroke="#00875A" stroke-width="2" marker-end="url(#g)"/>
+<text x="270" y="86" text-anchor="end" font-size="12" fill="#0052CC">command</text>
+<text x="410" y="86" text-anchor="start" font-size="12" fill="#00875A">JSON on stdout</text>
+<text x="270" y="214" text-anchor="end" font-size="12" fill="#0052CC">method and text</text>
+<text x="410" y="214" text-anchor="start" font-size="12" fill="#00875A">library result</text>
+<text x="270" y="322" text-anchor="end" font-size="12" fill="#0052CC">method name</text>
+<text x="410" y="322" text-anchor="start" font-size="12" fill="#00875A">library method</text>
+<text x="270" y="434" text-anchor="end" font-size="12" fill="#0052CC">method call</text>
+<text x="410" y="434" text-anchor="start" font-size="12" fill="#00875A">result, no changes</text>
+<text x="270" y="584" text-anchor="end" font-size="12" fill="#0052CC">GET request</text>
+<text x="410" y="584" text-anchor="start" font-size="12" fill="#00875A">response</text>
+<line x1="500" y1="156" x2="574" y2="156" stroke="#BF2600" stroke-width="2" marker-end="url(#r)" stroke-dasharray="5 3"/>
+<rect x="580" y="132" width="196" height="48" rx="4" fill="#FFEBE6" stroke="#BF2600"/><text x="678" y="152" text-anchor="middle" font-size="12" fill="#BF2600" font-weight="600">Exit code 2</text>
+<text x="678" y="169" text-anchor="middle" font-size="12" fill="#172B4D">name is not in READS</text>
+<rect x="580" y="236" width="196" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="678" y="260" text-anchor="middle" font-size="12" fill="#172B4D" font-weight="600">session.py</text>
+<text x="678" y="279" text-anchor="middle" font-size="12" fill="#5E6C84">opens the saved login</text>
+<line x1="500" y1="254" x2="578" y2="254" stroke="#0052CC" stroke-width="2" marker-end="url(#b)"/>
+<line x1="580" y1="276" x2="502" y2="276" stroke="#00875A" stroke-width="2" marker-end="url(#g)"/>
+<text x="540" y="248" text-anchor="middle" font-size="12" fill="#0052CC">open</text>
+<text x="540" y="291" text-anchor="middle" font-size="12" fill="#00875A">proxy</text>
+<text x="678" y="308" text-anchor="middle" font-size="12" fill="#BF2600">no login: exit code 4</text>
+<line x1="500" y1="372" x2="574" y2="372" stroke="#BF2600" stroke-width="2" marker-end="url(#r)" stroke-dasharray="5 3"/>
+<rect x="580" y="348" width="196" height="48" rx="4" fill="#FFEBE6" stroke="#BF2600"/><text x="678" y="368" text-anchor="middle" font-size="12" fill="#BF2600" font-weight="600">Refused</text>
+<text x="678" y="385" text-anchor="middle" font-size="12" fill="#172B4D">delete_activity, login …</text>
+<line x1="500" y1="504" x2="574" y2="504" stroke="#BF2600" stroke-width="2" marker-end="url(#r)" stroke-dasharray="5 3"/>
+<rect x="580" y="480" width="196" height="48" rx="4" fill="#FFEBE6" stroke="#BF2600"/><text x="678" y="500" text-anchor="middle" font-size="12" fill="#BF2600" font-weight="600">Exit code 2</text>
+<text x="678" y="517" text-anchor="middle" font-size="12" fill="#172B4D">incorrect date or ID</text>
+</svg>
+<figcaption>Blue arrows show the call. Green arrows show the result. Red boxes show where a call stops. <code>get()</code> calls the library with the method that it got from the proxy. The date is an example value.</figcaption>
+</figure>
+<h3>What occurs in each step</h3>
+<ol class="steps">
+<li><p><code>cli.py</code> reads the command. If the method name is not in <code>READS</code>, the CLI stops before it opens the login.</p></li>
+<li><p><code>get()</code> calls <code>open_session()</code>. This function locks the saved login, loads it and returns the proxy. Thus, a command never gets the library client directly.</p></li>
+<li><p><code>get()</code> asks the proxy for the method. The proxy looks in <code>READS</code> again. If the name is there, the proxy returns the method of the library.</p></li>
+<li><p><code>get()</code> reads the signature of the method. It changes text to a number or a boolean only if the library needs that type. Then it calls the method.</p></li>
+<li><p>The library checks the values, sends the request to Garmin and returns the result. The CLI prints this result as JSON.</p></li>
+</ol>
+<div class="panel ok"><div class="icon">✓</div><div class="body"><p><b>Summary.</b> The CLI has no function for each library method. To permit a method, add its name to <code>READS</code> in <code>proxy.py</code>.</p></div></div>
+<h3>Exit codes</h3>
+<table><tr><th>Exit code</th><th>Meaning</th></tr>
+<tr><td>0</td><td>The command was successful.</td></tr>
+<tr><td>2</td><td>The arguments are incorrect, or the method is not permitted.</td></tr>
+<tr><td>4</td><td>There is no saved login, Garmin rejected the login, or <code>login</code> found a saved login.</td></tr>
+<tr><td>5</td><td>Garmin limits the requests. Try again later.</td></tr>
+<tr><td>6</td><td>Garmin is unreachable, the query failed, or a different command uses the login.</td></tr></table>
+<h2 id="usable">3. Methods that you can use</h2>
+<p>These 48 methods operate with <code>get</code>. Each one returned exit code 0 with the live Garmin API. Square brackets show an optional argument.</p>
+<div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-cli get get_sleep_data 2026-01-02</span><span class="ln">garminconnect-cli get get_activities 0 5 running</span></pre></div>
+<div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>get</code> sends arguments by position only. Thus, you cannot use <code>metrics</code> or <code>activitytype</code> with <code>get_training_load_activities</code>.</p></div></div>
+<h3>Activities (18)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>count_activities</code></td><td>none</td><td>Return total number of activities for the current user account</td></tr>
+<tr><td><code>get_activities</code></td><td><code>[start], [limit], [activitytype], [activitysubtype]</code></td><td>Return a page of activities, newest first, optionally filtered by type</td></tr>
+<tr><td><code>get_activities_by_date</code></td><td><code>startdate, [enddate], [activitytype], [sortorder]</code></td><td>Return activities between two dates, optionally filtered by type</td></tr>
+<tr><td><code>get_activities_fordate</code></td><td><code>fordate</code></td><td>Return available activities for date</td></tr>
+<tr><td><code>get_activity</code></td><td><code>activity_id</code></td><td>Return activity summary, including basic splits</td></tr>
+<tr><td><code>get_activity_details</code></td><td><code>activity_id, [maxchart], [maxpoly]</code></td><td>Return activity details</td></tr>
+<tr><td><code>get_activity_exercise_sets</code></td><td><code>activity_id</code></td><td>Return activity exercise sets</td></tr>
+<tr><td><code>get_activity_hr_in_timezones</code></td><td><code>activity_id</code></td><td>Return the time spent in each heart rate zone during an activity</td></tr>
+<tr><td><code>get_activity_laps</code></td><td><code>activity_id</code></td><td>Return the laps of an activity (<code>lapDTOs</code>)</td></tr>
+<tr><td><code>get_activity_power_in_timezones</code></td><td><code>activity_id</code></td><td>Return the time spent in each power zone during an activity</td></tr>
+<tr><td><code>get_activity_split_summaries</code></td><td><code>activity_id</code></td><td>Return activity split summaries</td></tr>
+<tr><td><code>get_activity_splits</code></td><td><code>activity_id</code></td><td>Return activity splits</td></tr>
+<tr><td><code>get_activity_typed_splits</code></td><td><code>activity_id</code></td><td>Return typed activity splits</td></tr>
+<tr><td><code>get_activity_weather</code></td><td><code>activity_id</code></td><td>Return activity weather</td></tr>
+<tr><td><code>get_fastest_splits</code></td><td><code>start, end, [activity_type], [number_of_bests]</code></td><td>Return the fastest splits (best times per distance) in a date range</td></tr>
+<tr><td><code>get_last_activity</code></td><td>none</td><td>Return the most recent activity</td></tr>
+<tr><td><code>get_progress_summary_between_dates</code></td><td><code>startdate, enddate, [metric], [groupbyactivities]</code></td><td>Return progress totals (distance, duration, ...) between two dates</td></tr>
+<tr><td><code>get_training_load_activities</code></td><td><code>startdate, enddate, [metrics], [activitytype]</code></td><td>Fetch individual activities and their training load metrics for a date range</td></tr>
+</table>
+<h3>Daily health (27)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_all_day_stress</code></td><td><code>cdate</code></td><td>Return available all day stress data 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_body_battery</code></td><td><code>startdate, [enddate]</code></td><td>Return body battery values by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_body_battery_events</code></td><td><code>cdate</code></td><td>Return body battery events for date 'cdate' format 'YYYY-MM-DD'. The return value is a list of …</td></tr>
+<tr><td><code>get_calories_daily</code></td><td><code>start, end</code></td><td>Return daily active + resting (BMR) calories for a date range</td></tr>
+<tr><td><code>get_daily_body_battery_stats</code></td><td><code>start, end</code></td><td>Return the daily Body Battery low/high values</td></tr>
+<tr><td><code>get_daily_heart_rate_stats</code></td><td><code>start, end</code></td><td>Return resting / min / max heart rate per day</td></tr>
+<tr><td><code>get_daily_steps</code></td><td><code>start, end</code></td><td>Fetch available steps data 'start' and 'end' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_daily_stress_stats</code></td><td><code>start, end</code></td><td>Return overall stress level and stress durations per day</td></tr>
+<tr><td><code>get_daily_summaries</code></td><td><code>start, end</code></td><td>Return full daily summaries for a date range in one call</td></tr>
+<tr><td><code>get_heart_rates</code></td><td><code>cdate</code></td><td>Fetch available heart rates data 'cDate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_hrv_data</code></td><td><code>cdate</code></td><td>Return HRV (Heart Rate Variability) data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_hrv_data_range</code></td><td><code>start, end</code></td><td>Return HRV (Heart Rate Variability) data for a date range</td></tr>
+<tr><td><code>get_intensity_minutes_data</code></td><td><code>cdate</code></td><td>Return available Intensity Minutes data 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_respiration_data</code></td><td><code>cdate</code></td><td>Return available respiration data 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_rhr_daily</code></td><td><code>start, end</code></td><td>Return daily resting heart rate for a date range ('start'/'end' format 'YYYY-MM-DD')</td></tr>
+<tr><td><code>get_rhr_day</code></td><td><code>cdate</code></td><td>Return resting heart rate data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_sleep_daily</code></td><td><code>start, end</code></td><td>Fetch daily sleep summaries for 'start' and 'end' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_sleep_data</code></td><td><code>cdate</code></td><td>Return sleep data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_sleep_scores_daily</code></td><td><code>start, end</code></td><td>Return the sleep score of each day from <code>start</code> to <code>end</code></td></tr>
+<tr><td><code>get_sleep_stats_overall</code></td><td><code>start, end</code></td><td>Return overall sleep statistics (averages) for a date range</td></tr>
+<tr><td><code>get_spo2_data</code></td><td><code>cdate</code></td><td>Return available SpO2 data 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_stats</code></td><td><code>cdate</code></td><td>Return the daily summary for 'cdate' format 'YYYY-MM-DD' (same as <code>get_user_summary</code>)</td></tr>
+<tr><td><code>get_steps_data</code></td><td><code>cdate</code></td><td>Fetch available steps data 'cDate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_stress_data</code></td><td><code>cdate</code></td><td>Return stress data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_user_summary</code></td><td><code>cdate</code></td><td>Return user activity summary for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_week_average_resting_hr</code></td><td><code>[cdate]</code></td><td>Return the 7-day average resting heart rate as of <code>cdate</code></td></tr>
+<tr><td><code>get_weekly_stress</code></td><td><code>end, [weeks]</code></td><td>Fetch weekly stress aggregates</td></tr>
+</table>
+<h3>Profile and settings (3)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_unit_system</code></td><td>none</td><td>Return the user's unit system (e.g</td></tr>
+<tr><td><code>get_user_timezone</code></td><td>none</td><td>Return the IANA timezone name from the user's Garmin profile</td></tr>
+<tr><td><code>today</code></td><td>none</td><td>Return today's calendar date in the user's Garmin timezone</td></tr>
+</table>
+
+<h2 id="missing">4. Missing methods</h2>
+<p>These 261 read methods are in scope, but they are not in <code>READS</code>. <code>get</code> refuses them. Select a group to see its methods.</p>
+<p>Three of these methods send a POST request, but they do not change data: <code>get_dog_stats</code>, <code>search_training_plans</code> and <code>calculate_nutrition_goals</code>.</p>
+<details><summary>Activities <span class="count">(22)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_activity_connect_iq_fields</code></td><td><code>activity_id</code></td><td>Return display info for the Connect IQ data fields of an activity</td></tr>
+<tr><td><code>get_activity_event_types</code></td><td>none</td><td>Return the activity event types (race, training, recreation, ...)</td></tr>
+<tr><td><code>get_activity_images</code></td><td><code>activity_id</code></td><td>Return the photos attached to an activity</td></tr>
+<tr><td><code>get_activity_jump_details</code></td><td><code>activity_id</code></td><td>Return jump data (jump rope and similar; empty when <code>jumpCount</code> is 0)</td></tr>
+<tr><td><code>get_activity_map_details</code></td><td><code>activity_id, [maxpoly], [max_heat_map]</code></td><td>Return the polyline and heat map of an activity without the charts</td></tr>
+<tr><td><code>get_activity_polyline</code></td><td><code>activity_id</code></td><td>Return the encoded track polyline of an activity (<code>gPolyline</code>)</td></tr>
+<tr><td><code>get_activity_polyline_full_resolution</code></td><td><code>activity_id</code></td><td>Return every recorded track point of an activity</td></tr>
+<tr><td><code>get_activity_rounds</code></td><td><code>activity_id</code></td><td>Return rounds with their exercise sets (HIIT, boxing, ...)</td></tr>
+<tr><td><code>get_activity_segments</code></td><td><code>activity_id</code></td><td>Return the segments matched in an activity</td></tr>
+<tr><td><code>get_activity_stamina_time_in_zones</code></td><td><code>activity_id, [metric]</code></td><td>Return the time spent in each stamina zone, by speed or by power</td></tr>
+<tr><td><code>get_activity_step_details</code></td><td><code>activity_id</code></td><td>Return the per-workout-step details of a structured workout activity</td></tr>
+<tr><td><code>get_activity_subsecond_details</code></td><td><code>activity_id, [maxchart]</code></td><td>Return sub-second samples (only when <code>metadataDTO.hasSubsecondData</code>)</td></tr>
+<tr><td><code>get_activity_swim_details</code></td><td><code>activity_id, [maxchart], [maxpoly]</code></td><td>Return details for a lap-swimming activity</td></tr>
+<tr><td><code>get_activity_time_in_gear</code></td><td><code>activity_id</code></td><td>Return the time spent in each bike gear</td></tr>
+<tr><td><code>get_activity_type_for_fit_sport</code></td><td><code>sport, [sub_sport]</code></td><td>Return the Connect activity type for a FIT sport and sub-sport</td></tr>
+<tr><td><code>get_activity_types</code></td><td>none</td><td>Return all activity types and their parent types</td></tr>
+<tr><td><code>get_activity_workouts</code></td><td><code>activity_id</code></td><td>Return the workouts linked to an activity</td></tr>
+<tr><td><code>get_adjacent_activities</code></td><td><code>activity_id</code></td><td>Return the ids of the previous and next activity (<code>None</code> when absent)</td></tr>
+<tr><td><code>get_available_metrics</code></td><td><code>start, end, [activity_types]</code></td><td>Return which progress-summary metrics have data per activity type</td></tr>
+<tr><td><code>get_favorite_activities</code></td><td><code>[limit]</code></td><td>Return activities marked as favorite (<code>activityList</code>)</td></tr>
+<tr><td><code>get_weekly_activity_stats</code></td><td><code>start, end, [group_by_activity_type]</code></td><td>Return weekly activity aggregates (VO2 max, distance, duration, ...)</td></tr>
+<tr><td><code>search_activities</code></td><td><code>[start], [limit], **filters</code></td><td>Search activities with the full filter set of the web app's activity list</td></tr>
+</table>
+</details>
+<details><summary>Daily health <span class="count">(50)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/10">#10</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_all_day_events</code></td><td><code>cdate</code></td><td>Return available daily events data 'cdate' format 'YYYY-MM-DD'. Includes autodetected activities, even if …</td></tr>
+<tr><td><code>get_body_battery_message</code></td><td>none</td><td>Return the data behind today's Body Battery message in the app</td></tr>
+<tr><td><code>get_calorie_summary</code></td><td><code>start, end, [current_date]</code></td><td>Return daily nutrition totals per meal with goals for a date range</td></tr>
+<tr><td><code>get_daily_floors_stats</code></td><td><code>start, end</code></td><td>Return floors ascended/descended and the floors goal per day</td></tr>
+<tr><td><code>get_daily_hydration_stats</code></td><td><code>start, end</code></td><td>Return hydration intake per day</td></tr>
+<tr><td><code>get_daily_intensity_minutes_stats</code></td><td><code>start, end</code></td><td>Return moderate/vigorous intensity minutes per day with the weekly goal</td></tr>
+<tr><td><code>get_daily_movement</code></td><td><code>[cdate]</code></td><td>Return the daily movement chart (movement per 15-minute block)</td></tr>
+<tr><td><code>get_daily_respiration_stats</code></td><td><code>start, end</code></td><td>Return average waking and sleeping respiration per day</td></tr>
+<tr><td><code>get_daily_sleep</code></td><td><code>[cdate], [non_sleep_buffer_minutes]</code></td><td>Return sleep data for a day from the newer sleep-service endpoint</td></tr>
+<tr><td><code>get_daily_stats</code></td><td><code>start, end, [stats_type], [current_date], [aggregated]</code></td><td>Return a daily series of steps, pushes or calories with aggregations</td></tr>
+<tr><td><code>get_ecg</code></td><td><code>ecg_id</code></td><td>Return one ECG recording with its waveform</td></tr>
+<tr><td><code>get_ecg_daily</code></td><td><code>start, end</code></td><td>Return ECG recordings per day for a date range</td></tr>
+<tr><td><code>get_ecg_list</code></td><td><code>[start], [end], [page_size], [page]</code></td><td>Return a page of ECG recordings</td></tr>
+<tr><td><code>get_floors</code></td><td><code>cdate</code></td><td>Fetch available floors data 'cDate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_health_snapshot</code></td><td><code>cdate, snapshot_uuid</code></td><td>Return one Health Snapshot session summary</td></tr>
+<tr><td><code>get_health_snapshot_epochs</code></td><td><code>snapshot_uuid</code></td><td>Return the per-epoch samples (HR, HRV, SpO2, ...) of a Health Snapshot</td></tr>
+<tr><td><code>get_health_snapshots</code></td><td><code>[cdate]</code></td><td>Return Health Snapshot sessions recorded on a day</td></tr>
+<tr><td><code>get_health_snapshots_range</code></td><td><code>start, end</code></td><td>Return Health Snapshot sessions recorded in a date range</td></tr>
+<tr><td><code>get_health_status</code></td><td><code>[cdate]</code></td><td>Return Health Status for a day (default today)</td></tr>
+<tr><td><code>get_health_status_range</code></td><td><code>start, end</code></td><td>Return Health Status summaries for each day in a date range</td></tr>
+<tr><td><code>get_hourly_intensity_minutes</code></td><td><code>[end], [days]</code></td><td>Return intensity minutes per hour for up to 7 days ending at <code>end</code></td></tr>
+<tr><td><code>get_hydration_all_data</code></td><td><code>[cdate]</code></td><td>Return hydration intake, goal, sweat loss and container settings for a day</td></tr>
+<tr><td><code>get_hydration_data</code></td><td><code>cdate</code></td><td>Return available hydration data 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_jetlag_status</code></td><td><code>[cdate]</code></td><td>Return the Jet Lag Adviser guidance for a day (empty dict without a trip)</td></tr>
+<tr><td><code>get_jetlag_trips</code></td><td>none</td><td>Return all Jet Lag Adviser trips, each with its flights</td></tr>
+<tr><td><code>get_lifestyle_auto_logging</code></td><td>none</td><td>Return the lifestyle auto-logging setting as <code>{"key", "value"}</code></td></tr>
+<tr><td><code>get_lifestyle_behaviors</code></td><td><code>cdate</code></td><td>Return every lifestyle logging behavior, built-in and custom</td></tr>
+<tr><td><code>get_lifestyle_logging_data</code></td><td><code>cdate</code></td><td>Return lifestyle logging data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_lifestyle_logging_stats</code></td><td><code>start, end</code></td><td>Return how many tracked behaviors were logged on each day of a range</td></tr>
+<tr><td><code>get_lifetime_totals</code></td><td>none</td><td>Return lifetime totals (distance, steps, calories, active days, ...)</td></tr>
+<tr><td><code>get_manual_stress_levels</code></td><td><code>start, end</code></td><td>Return the stress levels the user logged by hand in a date range</td></tr>
+<tr><td><code>get_monthly_steps</code></td><td><code>[end], [months]</code></td><td>Return monthly step totals for <code>months</code> months ending at <code>end</code></td></tr>
+<tr><td><code>get_monthly_wellness_stats</code></td><td><code>start, end, [metric_ids]</code></td><td>Return monthly wellness metrics (default: resting heart rate, id 60)</td></tr>
+<tr><td><code>get_naps</code></td><td><code>[cdate], [include_overlaps]</code></td><td>Return naps recorded on a day</td></tr>
+<tr><td><code>get_nutrition_daily_food_log</code></td><td><code>cdate, [include_goals], [include_nutrition], [meal_id]</code></td><td>Return food log summary for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_nutrition_daily_meals</code></td><td><code>cdate</code></td><td>Return meals summary for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_nutrition_daily_settings</code></td><td><code>cdate</code></td><td>Return nutrition settings for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_nutrition_status</code></td><td>none</td><td>Return whether nutrition tracking (or MyFitnessPal) is in use</td></tr>
+<tr><td><code>get_sleep_scores_weekly</code></td><td><code>[end], [weeks]</code></td><td>Return the average sleep score of each of <code>weeks</code> weeks up to <code>end</code></td></tr>
+<tr><td><code>get_sleep_stats_weekly</code></td><td><code>[end], [weeks]</code></td><td>Return weekly sleep statistics (<code>overallStats</code> + per-week values)</td></tr>
+<tr><td><code>get_stats_averages</code></td><td><code>start, end</code></td><td>Return average steps and resting heart rate over a date range</td></tr>
+<tr><td><code>get_sync_timestamp</code></td><td>none</td><td>Return the timestamp (UTC, no offset) of the last device sync</td></tr>
+<tr><td><code>get_user_statistics</code></td><td>none</td><td>Return the profile statistics block (totals per activity type)</td></tr>
+<tr><td><code>get_weekly_calories_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly resting/active/total calories</td></tr>
+<tr><td><code>get_weekly_floors_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly floors totals</td></tr>
+<tr><td><code>get_weekly_heart_rate_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly heart rate averages (incl</td></tr>
+<tr><td><code>get_weekly_hydration_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly hydration totals</td></tr>
+<tr><td><code>get_weekly_intensity_minutes</code></td><td><code>start, end</code></td><td>Fetch weekly intensity minutes aggregates</td></tr>
+<tr><td><code>get_weekly_steps</code></td><td><code>end, [weeks]</code></td><td>Fetch weekly steps aggregates</td></tr>
+<tr><td><code>get_weekly_wellness_stats</code></td><td><code>start, end, [metric_ids]</code></td><td>Return weekly wellness metrics (default: resting heart rate, id 60)</td></tr>
+</table>
+</details>
+<details><summary>Metrics and performance <span class="count">(46)</span></summary>
+<h3>Phase 1, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_cycling_ftp</code></td><td>none</td><td>Return cycling Functional Threshold Power (FTP) information</td></tr>
+<tr><td><code>get_daily_training_status</code></td><td><code>cdate</code></td><td>Return the training status for a single day for the current user</td></tr>
+<tr><td><code>get_endurance_score</code></td><td><code>startdate, [enddate], [aggregation]</code></td><td>Return endurance score by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'. Using a …</td></tr>
+<tr><td><code>get_fitness_age_details</code></td><td><code>[cdate]</code></td><td>Return Fitness Age with its components and achievable targets</td></tr>
+<tr><td><code>get_functional_threshold_power_range</code></td><td><code>start, end, [sport], [aggregation]</code></td><td>Return historic functional threshold power for a Garmin sport</td></tr>
+<tr><td><code>get_heart_rate_zones</code></td><td>none</td><td>Return configured heart rate zones for all sport profiles</td></tr>
+<tr><td><code>get_hill_score</code></td><td><code>startdate, [enddate]</code></td><td>Return hill score by day from 'startdate' format 'YYYY-MM-DD' to enddate 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_lactate_threshold</code></td><td><code>[latest], [start_date], [end_date], [aggregation]</code></td><td>Return running lactate threshold information, including heart rate, power, and speed</td></tr>
+<tr><td><code>get_max_metrics</code></td><td><code>cdate</code></td><td>Return available max metric data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_max_metrics_latest</code></td><td><code>[cdate]</code></td><td>Return the latest VO2 max record as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_max_metrics_range</code></td><td><code>start, end, [aggregation], [sport]</code></td><td>Return max metric data for a date range ('start'/'end' format 'YYYY-MM-DD')</td></tr>
+<tr><td><code>get_morning_training_readiness</code></td><td><code>cdate</code></td><td>Return morning training readiness data for current user</td></tr>
+<tr><td><code>get_power_zones</code></td><td>none</td><td>Return configured power zones for all supported sports</td></tr>
+<tr><td><code>get_race_predictions</code></td><td><code>[startdate], [enddate], [_type]</code></td><td>Return race predictions for the 5k, 10k, half marathon and marathon</td></tr>
+<tr><td><code>get_running_tolerance</code></td><td><code>startdate, enddate, [aggregation]</code></td><td>Return running tolerance data for date range</td></tr>
+<tr><td><code>get_stamina_curve</code></td><td><code>[cdate], [sport_type]</code></td><td>Return the latest stamina curve for <code>sport_type</code> (<code>running</code>/<code>cycling</code>)</td></tr>
+<tr><td><code>get_training_four_week_load_balance</code></td><td><code>cdate</code></td><td>Return training load balance (load focus) data for the current user</td></tr>
+<tr><td><code>get_training_readiness</code></td><td><code>cdate</code></td><td>Return training readiness data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_training_readiness_range</code></td><td><code>start, end</code></td><td>Return training readiness entries for a date range</td></tr>
+<tr><td><code>get_training_status</code></td><td><code>cdate</code></td><td>Return training status data for current user</td></tr>
+<tr><td><code>get_weekly_training_status</code></td><td><code>start, end</code></td><td>Return the weekly training status / load history for a date range</td></tr>
+</table>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/11">#11</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_acclimation_stats</code></td><td><code>start, end</code></td><td>Return SpO2 acclimation statistics over a date range</td></tr>
+<tr><td><code>get_activity_power_curve</code></td><td><code>activity_id</code></td><td>Return the power curve of one activity (empty without power data)</td></tr>
+<tr><td><code>get_biometric_stats</code></td><td><code>start, end, [aggregation], [user_first_day]</code></td><td>Return aggregated biometric statistics (weight, body fat, LT, ...) per period</td></tr>
+<tr><td><code>get_critical_swim_speed</code></td><td><code>[cdate]</code></td><td>Return the latest Critical Swim Speed as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_critical_swim_speed_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return Critical Swim Speed history for a date range</td></tr>
+<tr><td><code>get_current_biometrics</code></td><td>none</td><td>Return the current biometric profile (height, weight, VO2 max, LT, FTP)</td></tr>
+<tr><td><code>get_cycling_ability</code></td><td><code>[cdate]</code></td><td>Return the latest Cycling Ability profile as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_cycling_ability_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return Cycling Ability history (<code>cyclingAbilitiesMap</code> keyed by date)</td></tr>
+<tr><td><code>get_exercise_stats</code></td><td><code>start, end, [aggregation], [activity_type]</code></td><td>Return the totals per exercise of strength (or other set-based) workouts</td></tr>
+<tr><td><code>get_fitness_age_daily</code></td><td><code>start, end</code></td><td>Return daily Fitness Age history (fitness age, RHR, body fat, ...)</td></tr>
+<tr><td><code>get_fitness_age_weekly</code></td><td><code>[end], [weeks]</code></td><td>Return weekly Fitness Age history for <code>weeks</code> weeks ending at <code>end</code></td></tr>
+<tr><td><code>get_fitnessage_data</code></td><td><code>cdate</code></td><td>Return Fitness Age data for current user</td></tr>
+<tr><td><code>get_glucose_data</code></td><td><code>cdate</code></td><td>Return logged glucose readings for a day (<code>glucoseList</code>)</td></tr>
+<tr><td><code>get_glucose_data_range</code></td><td><code>start, end</code></td><td>Return logged glucose readings for a date range</td></tr>
+<tr><td><code>get_heart_rate_zones_v2</code></td><td><code>[generate_defaults]</code></td><td>Return heart rate zones per sport from the v2 endpoint the web app uses</td></tr>
+<tr><td><code>get_heat_altitude_acclimation</code></td><td><code>[cdate]</code></td><td>Return heat and altitude acclimation as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_heat_altitude_acclimation_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return heat and altitude acclimation history for a date range</td></tr>
+<tr><td><code>get_one_rep_max</code></td><td><code>[cdate], [exercise_type]</code></td><td>Return current estimated one-rep-max values (strength training)</td></tr>
+<tr><td><code>get_one_rep_max_history</code></td><td><code>exercise_type, start, end, [aggregation]</code></td><td>Return one-rep-max history for an exercise (<code>daily</code> or <code>monthly</code>)</td></tr>
+<tr><td><code>get_power_curve</code></td><td><code>start, end, [sport]</code></td><td>Return the power curve (best power per duration) for a date range</td></tr>
+<tr><td><code>get_power_zones_for_sport</code></td><td><code>sport</code></td><td>Return configured power zones for a Garmin sport key</td></tr>
+<tr><td><code>get_running_economy</code></td><td><code>[cdate]</code></td><td>Return the latest Running Economy score as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_running_economy_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return Running Economy history for a date range</td></tr>
+<tr><td><code>get_spo2_acclimation_data</code></td><td><code>[cdate]</code></td><td>Return daily pulse ox readings together with acclimation values</td></tr>
+<tr><td><code>get_stamina_curve_change</code></td><td><code>start, end</code></td><td>Return the earliest and latest stamina curves within a date range</td></tr>
+</table>
+</details>
+<details><summary>Body composition and blood pressure <span class="count">(15)</span></summary>
+<h3>Phase 1, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_body_composition</code></td><td><code>startdate, [enddate]</code></td><td>Return available body composition data for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_latest_weight</code></td><td><code>[cdate]</code></td><td>Return the most recent weigh-in as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_weigh_ins</code></td><td><code>startdate, enddate</code></td><td>Get weigh-ins between startdate and enddate using format 'YYYY-MM-DD'</td></tr>
+</table>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/12">#12</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_blood_pressure</code></td><td><code>startdate, [enddate]</code></td><td>Return blood pressure by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_blood_pressure_categories</code></td><td>none</td><td>Return the blood pressure categories used to classify readings</td></tr>
+<tr><td><code>get_blood_pressure_day</code></td><td><code>[cdate]</code></td><td>Return blood pressure readings for one day</td></tr>
+<tr><td><code>get_daily_last_blood_pressure</code></td><td><code>start, end</code></td><td>Return the last blood pressure reading of each day in a range</td></tr>
+<tr><td><code>get_daily_last_weight</code></td><td><code>start, end</code></td><td>Return the last weigh-in of each day in a date range (chart series)</td></tr>
+<tr><td><code>get_daily_weigh_ins</code></td><td><code>cdate</code></td><td>Get weigh-ins for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_first_weight</code></td><td>none</td><td>Return the first weigh-in ever recorded on the account</td></tr>
+<tr><td><code>get_power_to_weight_range</code></td><td><code>start, end, [aggregation], [sport]</code></td><td>Return power-to-weight history, one series per sport</td></tr>
+<tr><td><code>get_stats_and_body</code></td><td><code>cdate</code></td><td>Return the daily summary and body composition for a date</td></tr>
+<tr><td><code>get_weekly_blood_pressure</code></td><td><code>[end]</code></td><td>Return weekly blood pressure aggregates for the 52 weeks ending at <code>end</code></td></tr>
+<tr><td><code>get_weekly_weight</code></td><td><code>[end]</code></td><td>Return weekly weight aggregates for the 52 weeks ending at <code>end</code></td></tr>
+<tr><td><code>get_weight_snapshot</code></td><td><code>start, end</code></td><td>Return all weigh-ins in a range as <code>dateWeightList</code> entries</td></tr>
+</table>
+</details>
+<details><summary>Training, calendar and courses <span class="count">(18)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/13">#13</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>convert_activity_to_course</code></td><td><code>activity_id</code></td><td>Return a course object built from an activity's track (not yet saved)</td></tr>
+<tr><td><code>get_active_training_plans</code></td><td><code>[cdate]</code></td><td>Return the training plans active on a date (<code>trainingPlanList</code>)</td></tr>
+<tr><td><code>get_adaptive_training_plan_by_id</code></td><td><code>plan_id</code></td><td>Return details for a specific adaptive training plan</td></tr>
+<tr><td><code>get_calendar_event</code></td><td><code>event_id</code></td><td>Return one calendar event</td></tr>
+<tr><td><code>get_calendar_events</code></td><td><code>start, end</code></td><td>Return race / goal events between two dates</td></tr>
+<tr><td><code>get_calendar_week</code></td><td><code>[cdate], [first_day_of_week]</code></td><td>Return the calendar items of the week containing <code>cdate</code></td></tr>
+<tr><td><code>get_calendar_year</code></td><td><code>year</code></td><td>Return the year overview (which days have items)</td></tr>
+<tr><td><code>get_course</code></td><td><code>course_id</code></td><td>Return a course with its geo points</td></tr>
+<tr><td><code>get_course_favorites</code></td><td>none</td><td>Return courses marked as favorite</td></tr>
+<tr><td><code>get_courses</code></td><td>none</td><td>Return the user's courses</td></tr>
+<tr><td><code>get_pace_bands</code></td><td>none</td><td>Return the user's PacePro pace bands</td></tr>
+<tr><td><code>get_primary_event</code></td><td>none</td><td>Return the primary (focus) race event, or None when there is none</td></tr>
+<tr><td><code>get_report_status</code></td><td><code>report_id</code></td><td>Return the progress of a report export (<code>progress.status</code>)</td></tr>
+<tr><td><code>get_training_plan_by_id</code></td><td><code>plan_id</code></td><td>Return details for a specific training plan</td></tr>
+<tr><td><code>get_training_plan_tasks</code></td><td><code>plan_id, [locale]</code></td><td>Return the workout tasks of a training plan</td></tr>
+<tr><td><code>get_training_plans</code></td><td><code>[limit], [start], [status]</code></td><td>Return the user's training plans (<code>{"trainingPlanList": [...]}</code>)</td></tr>
+<tr><td><code>get_upcoming_events</code></td><td><code>[days_forward], [limit]</code></td><td>Return upcoming race / goal events</td></tr>
+<tr><td><code>search_training_plans</code></td><td><code>[start], [limit], [locale], **filters</code></td><td>Browse the Garmin training plan catalogue (<code>trainingPlanList</code>)</td></tr>
+</table>
+</details>
+<details><summary>Workouts <span class="count">(10)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/14">#14</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_next_scheduled_workout</code></td><td>none</td><td>Return the earliest upcoming scheduled workout (today or later)</td></tr>
+<tr><td><code>get_scheduled_workout_by_id</code></td><td><code>scheduled_workout_id</code></td><td>Return one scheduled workout</td></tr>
+<tr><td><code>get_scheduled_workouts</code></td><td><code>year, month</code></td><td>Return the scheduled workouts of a calendar month</td></tr>
+<tr><td><code>get_scheduled_workouts_by_period</code></td><td><code>start, end</code></td><td>Return all scheduled workouts between two dates, including adaptive plans</td></tr>
+<tr><td><code>get_strength_benchmarks</code></td><td>none</td><td>Return the strength benchmark exercises (used for 1RM based targets)</td></tr>
+<tr><td><code>get_workout_by_id</code></td><td><code>workout_id</code></td><td>Return one workout from the library</td></tr>
+<tr><td><code>get_workout_count</code></td><td><code>[include_atp]</code></td><td>Return workout counts per sport (<code>totalCount</code>, <code>runningCount</code>, ...)</td></tr>
+<tr><td><code>get_workout_sport_types</code></td><td>none</td><td>Return the sport types that have workouts in the library</td></tr>
+<tr><td><code>get_workout_types</code></td><td>none</td><td>Return the workout dictionaries (step, condition, target, sport, equipment types)</td></tr>
+<tr><td><code>get_workouts</code></td><td><code>[start], [limit], [my_workouts_only], [shared_workouts_only], [include_atp], [order_by], [order_seq], [sport_type_keys]</code></td><td>Return workouts starting at offset <code>start</code> with at most <code>limit</code> results</td></tr>
+</table>
+</details>
+<details><summary>Profile and settings <span class="count">(11)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/15">#15</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_consent_feature</code></td><td><code>feature_type</code></td><td>Return the account's consent record for one feature</td></tr>
+<tr><td><code>get_consent_text</code></td><td><code>[consent_type_id], [locale]</code></td><td>Return the text of a consent, including the version to agree to</td></tr>
+<tr><td><code>get_full_name</code></td><td>none</td><td>Return full name of the authenticated user</td></tr>
+<tr><td><code>get_personal_information</code></td><td><code>[include_biometric], [include_vo2max]</code></td><td>Return personal information: <code>userInfo</code> (birth date, gender, locale, timeZone, country), …</td></tr>
+<tr><td><code>get_privacy_settings</code></td><td>none</td><td>Return the account's activity, profile and wellness privacy settings</td></tr>
+<tr><td><code>get_upload_consent</code></td><td>none</td><td>Return the account's upload consent record</td></tr>
+<tr><td><code>get_usage_indicators</code></td><td>none</td><td>Return which features the account's devices and data support</td></tr>
+<tr><td><code>get_user_profile</code></td><td>none</td><td>Return the user settings (user data, units, formats, sleep times)</td></tr>
+<tr><td><code>get_user_profile_base</code></td><td>none</td><td>Return the base profile record (names, birth date, create date, ...)</td></tr>
+<tr><td><code>get_userprofile_settings</code></td><td>none</td><td>Return the user profile settings (display name, locale, preferences)</td></tr>
+<tr><td><code>has_upload_consent</code></td><td>none</td><td>Return True when the account owner has granted upload consent</td></tr>
+</table>
+</details>
+<details><summary>Goals, badges and records <span class="count">(27)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/16">#16</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_active_adhoc_challenges</code></td><td>none</td><td>Return ad-hoc (friend) challenges that are still running</td></tr>
+<tr><td><code>get_adhoc_challenges</code></td><td><code>start, limit</code></td><td>Return adhoc challenges for the current user</td></tr>
+<tr><td><code>get_available_badge_challenges</code></td><td><code>start, limit</code></td><td>Return available badge challenges</td></tr>
+<tr><td><code>get_available_badges</code></td><td>none</td><td>Return available (not yet earned) badges for the current user</td></tr>
+<tr><td><code>get_available_virtual_challenges</code></td><td><code>[start], [limit]</code></td><td>Return virtual (expedition) challenges that can be joined</td></tr>
+<tr><td><code>get_badge_attributes</code></td><td>none</td><td>Return badge metadata: types, categories, difficulties</td></tr>
+<tr><td><code>get_badge_challenge</code></td><td><code>challenge_uuid</code></td><td>Return one badge challenge</td></tr>
+<tr><td><code>get_badge_challenges</code></td><td><code>start, limit</code></td><td>Return badge challenges for the current user</td></tr>
+<tr><td><code>get_badge_detail</code></td><td><code>badge_id</code></td><td>Return the details of one badge</td></tr>
+<tr><td><code>get_badges_for_activity</code></td><td><code>activity_id</code></td><td>Return badges earned by one activity</td></tr>
+<tr><td><code>get_badges_for_day</code></td><td><code>[cdate]</code></td><td>Return badges earned on a day</td></tr>
+<tr><td><code>get_completed_virtual_challenges</code></td><td><code>[start], [limit]</code></td><td>Return completed virtual (expedition) challenges</td></tr>
+<tr><td><code>get_earned_badges</code></td><td>none</td><td>Return all earned badges for the current user</td></tr>
+<tr><td><code>get_effective_goals</code></td><td><code>[cdate]</code></td><td>Return the daily goals in effect on a day (intensity minutes, floors, hydration, ...)</td></tr>
+<tr><td><code>get_goals</code></td><td><code>[status], [start], [limit]</code></td><td>Return goals by status (active, future or past)</td></tr>
+<tr><td><code>get_in_progress_badges</code></td><td>none</td><td>Return all badges currently in progress for the current user</td></tr>
+<tr><td><code>get_inprogress_virtual_challenges</code></td><td><code>start, limit</code></td><td>Return in-progress virtual challenges for current user</td></tr>
+<tr><td><code>get_latest_earned_badges</code></td><td><code>[limit]</code></td><td>Return the most recently earned badges</td></tr>
+<tr><td><code>get_non_completed_badge_challenges</code></td><td><code>start, limit</code></td><td>Return badge challenges that are not completed yet</td></tr>
+<tr><td><code>get_personal_record</code></td><td><code>[include_history], [months]</code></td><td>Return personal records for current user</td></tr>
+<tr><td><code>get_personal_record_candidates</code></td><td>none</td><td>Return personal-record candidates awaiting confirmation</td></tr>
+<tr><td><code>get_personal_record_types</code></td><td>none</td><td>Return the personal-record type definitions (id, key, sport, bounds)</td></tr>
+<tr><td><code>get_personal_records_for_activity</code></td><td><code>activity_id</code></td><td>Return personal records set by one activity</td></tr>
+<tr><td><code>get_pushes_goal</code></td><td><code>[cdate]</code></td><td>Return the effective wheelchair pushes goal for a day (device vs</td></tr>
+<tr><td><code>get_steps_goal</code></td><td><code>[cdate]</code></td><td>Return the effective step goal for a day (device vs</td></tr>
+<tr><td><code>get_user_goals</code></td><td>none</td><td>Return the user's wellness goals (steps, weight, calories, ...)</td></tr>
+<tr><td><code>get_weight_goal</code></td><td><code>start, end</code></td><td>Return the weight goal(s) in effect over a date range</td></tr>
+</table>
+</details>
+<details><summary>Gear <span class="count">(11)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/17">#17</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_activity_gear</code></td><td><code>activity_id</code></td><td>Return the gear linked to an activity</td></tr>
+<tr><td><code>get_activity_gear_v2</code></td><td><code>activity_id</code></td><td>Return the gear linked to an activity (v2 endpoint)</td></tr>
+<tr><td><code>get_gear</code></td><td><code>userProfileNumber</code></td><td>Return the gear of a user profile number (legacy <code>filterGear</code> endpoint)</td></tr>
+<tr><td><code>get_gear_activities</code></td><td><code>gearUUID, [limit]</code></td><td>Return the activities a piece of gear was used in</td></tr>
+<tr><td><code>get_gear_defaults</code></td><td><code>userProfileNumber</code></td><td>Return the default gear per activity type</td></tr>
+<tr><td><code>get_gear_details</code></td><td><code>gear_uuid</code></td><td>Return one piece of gear (v2, dashed uuid)</td></tr>
+<tr><td><code>get_gear_list</code></td><td><code>[start], [limit], [gear_statuses], [gear_type], [sort_order]</code></td><td>Return the user's gear from the v2 endpoint the web app uses</td></tr>
+<tr><td><code>get_gear_make_models</code></td><td><code>keywords</code></td><td>Search Garmin's make/model catalogue for the gear form's autocomplete</td></tr>
+<tr><td><code>get_gear_stats</code></td><td><code>gearUUID</code></td><td>Return statistics (e.g</td></tr>
+<tr><td><code>get_gear_types</code></td><td>none</td><td>Return the gear types Garmin knows (shoes, bike, ...)</td></tr>
+<tr><td><code>get_user_gear_types</code></td><td>none</td><td>Return the gear types the user actually has (<code>activeGearTypes</code>)</td></tr>
+</table>
+</details>
+<details><summary>Devices <span class="count">(15)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/18">#18</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_active_devices</code></td><td>none</td><td>Return device info for the currently active devices</td></tr>
+<tr><td><code>get_all_devices</code></td><td>none</td><td>Return all registered devices including inactive ones</td></tr>
+<tr><td><code>get_device_alarms</code></td><td>none</td><td>Return the active alarms of all devices</td></tr>
+<tr><td><code>get_device_app_info</code></td><td><code>device_id</code></td><td>Return device type and software information</td></tr>
+<tr><td><code>get_device_displayed_activities</code></td><td><code>device_id</code></td><td>Return which activity profiles are shown on a device</td></tr>
+<tr><td><code>get_device_last_used</code></td><td>none</td><td>Return the device that synced last</td></tr>
+<tr><td><code>get_device_messages</code></td><td>none</td><td>Return the queue of pending device messages (software updates, pushed workouts, ...)</td></tr>
+<tr><td><code>get_device_settings</code></td><td><code>device_id</code></td><td>Return device settings for device with 'device_id'</td></tr>
+<tr><td><code>get_device_solar_data</code></td><td><code>device_id, startdate, [enddate]</code></td><td>Return solar data for compatible device with 'device_id'</td></tr>
+<tr><td><code>get_device_solar_gain</code></td><td><code>device_id, start, end</code></td><td>Return daily solar gain for a device over a date range</td></tr>
+<tr><td><code>get_devices</code></td><td>none</td><td>Return available devices for the current user account</td></tr>
+<tr><td><code>get_historical_devices</code></td><td>none</td><td>Return devices that were registered in the past</td></tr>
+<tr><td><code>get_primary_training_device</code></td><td>none</td><td>Return the primary training device and the priority order of all devices</td></tr>
+<tr><td><code>get_sensors</code></td><td>none</td><td>Return paired external sensors (HRM, power meters, ...)</td></tr>
+<tr><td><code>get_user_device</code></td><td><code>device_id</code></td><td>Return the device's registration record (last upload/download times)</td></tr>
+</table>
+</details>
+<details><summary>Nutrition <span class="count">(19)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/19">#19</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>calculate_nutrition_goals</code></td><td><code>weight_change_type, current_weight_grams, target_weight_grams, [weight_change_rate_grams], [activity_level], [active_daily_calories], [daily_calorie_goal], [macro_percentages], [as_of_date]</code></td><td>Return the calorie and macro goals Garmin recommends; nothing is saved</td></tr>
+<tr><td><code>get_custom_food</code></td><td><code>custom_food_id</code></td><td>Return one custom food by its <code>foodId</code></td></tr>
+<tr><td><code>get_custom_food_serving_units</code></td><td>none</td><td>Return the serving units a custom food can use</td></tr>
+<tr><td><code>get_custom_foods</code></td><td><code>[query], [start], [limit]</code></td><td>List your custom foods (<code>customFoods</code>), optionally filtered by name</td></tr>
+<tr><td><code>get_custom_meal</code></td><td><code>custom_meal_id</code></td><td>Return one custom meal</td></tr>
+<tr><td><code>get_custom_meals</code></td><td><code>[query], [start], [limit]</code></td><td>List your custom meals (<code>customMeals</code>), optionally filtered by name</td></tr>
+<tr><td><code>get_food_autocomplete</code></td><td><code>query, [region_code], [language_code]</code></td><td>Return search suggestions for a partly typed food name</td></tr>
+<tr><td><code>get_micronutrient_guidance</code></td><td><code>age, gender, [is_pregnant]</code></td><td>Return recommended daily micronutrient targets</td></tr>
+<tr><td><code>get_nutrition_countries_and_languages</code></td><td>none</td><td>Return the food-database countries and languages Garmin supports</td></tr>
+<tr><td><code>get_nutrition_favorites</code></td><td><code>[query], [start], [limit]</code></td><td>List favorite foods and meals (<code>consumables</code>)</td></tr>
+<tr><td><code>get_nutrition_meals_range</code></td><td><code>start, end, [enabled_only]</code></td><td>Return the meal definitions in effect for each day of a range</td></tr>
+<tr><td><code>get_nutrition_metadata</code></td><td><code>[metadata_type]</code></td><td>Return nutrition reference data: serving units, regions, meals</td></tr>
+<tr><td><code>get_recent_foods</code></td><td><code>[cdate], [meal_id], [start], [limit], [sort]</code></td><td>Return recently and frequently logged foods as of <code>cdate</code></td></tr>
+<tr><td><code>get_recipe</code></td><td><code>food_id</code></td><td>Return one recipe with its ingredients</td></tr>
+<tr><td><code>get_recipes</code></td><td><code>[query], [start], [limit]</code></td><td>List your recipes (<code>recipes</code>), optionally filtered by name</td></tr>
+<tr><td><code>get_weekly_calorie_summary</code></td><td><code>[end]</code></td><td>Return calories eaten per week, with goals, for the 52 weeks up to <code>end</code></td></tr>
+<tr><td><code>lookup_food_by_barcode</code></td><td><code>barcode, [region_code], [language_code]</code></td><td>Look up a food by its EAN or UPC barcode</td></tr>
+<tr><td><code>parse_food_description</code></td><td><code>text, [region_code], [language_code]</code></td><td>Turn a free-text description such as "2 eggs and toast" into foods</td></tr>
+<tr><td><code>search_foods</code></td><td><code>query, [start], [limit], [region_code], [language_code]</code></td><td>Search Garmin's food database</td></tr>
+</table>
+</details>
+<details><summary>Women&#x27;s health <span class="count">(6)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/20">#20</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_menstrual_calendar_data</code></td><td><code>startdate, enddate</code></td><td>Return summaries of cycles that have days between startdate and enddate</td></tr>
+<tr><td><code>get_menstrual_cycle_summary</code></td><td><code>fordate</code></td><td>Return the menstrual cycle summary for <code>fordate</code></td></tr>
+<tr><td><code>get_menstrual_data_for_date</code></td><td><code>fordate, [today_date]</code></td><td>Return the menstrual day view for a date</td></tr>
+<tr><td><code>get_menstrual_last_confirmed</code></td><td><code>fordate</code></td><td>Return the last confirmed menstrual cycle as of <code>fordate</code></td></tr>
+<tr><td><code>get_menstrual_reports</code></td><td><code>fordate, [number_of_cycles], [next_report], [report_type], [today_calendar_date]</code></td><td>Return menstrual cycle reports for 1, 6, or 12 cycles ending at date</td></tr>
+<tr><td><code>get_pregnancy_summary</code></td><td>none</td><td>Return pregnancy summary for the current user</td></tr>
+</table>
+</details>
+<details><summary>Dogs <span class="count">(6)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_dog</code></td><td><code>dog_id</code></td><td>Return one dog profile</td></tr>
+<tr><td><code>get_dog_activities_enabled</code></td><td>none</td><td>Return whether the dog activities feature is enabled</td></tr>
+<tr><td><code>get_dog_breeds</code></td><td>none</td><td>Return the dog breeds as a map of breed id to breed key</td></tr>
+<tr><td><code>get_dog_lifetime_stats</code></td><td><code>[metrics]</code></td><td>Return lifetime totals of activities with dogs</td></tr>
+<tr><td><code>get_dog_stats</code></td><td><code>dog_ids, start, end</code></td><td>Return per-day activity stats for dogs over a date range</td></tr>
+<tr><td><code>get_dogs</code></td><td><code>[status]</code></td><td>Return the dog profiles on the account (weight in grams)</td></tr>
+</table>
+</details>
+<details><summary>Golf <span class="count">(5)</span></summary>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_golf_club_stats</code></td><td><code>[limit]</code></td><td>Return golf club names and statistics</td></tr>
+<tr><td><code>get_golf_scorecard</code></td><td><code>scorecard_id</code></td><td>Return golf scorecard detail by scorecard ID</td></tr>
+<tr><td><code>get_golf_shot_data</code></td><td><code>scorecard_id, [hole_numbers]</code></td><td>Return golf shot data for a scorecard and specific holes</td></tr>
+<tr><td><code>get_golf_summary</code></td><td><code>[start], [limit]</code></td><td>Return golf scorecard summary</td></tr>
+<tr><td><code>get_golf_user_stats</code></td><td>none</td><td>Return an overview of the user's golf statistics</td></tr>
+</table>
+</details>
+
+<h2 id="scope">5. Methods that are not planned</h2>
+<p>The library has 445 public methods. The proxy does not permit the methods below. Each group has its own reason.</p>
+<details><summary>Writes <span class="count">(120)</span></summary>
+<p>These methods change data, send data or start a task in Garmin. <code>schedule_training_plan</code> sends a GET request, but it changes the calendar.</p><h3>Activities (14)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>create_manual_activity</code></td><td><code>start_datetime, time_zone, type_key, distance_km, duration_min, activity_name</code></td><td>Create a private activity manually with a few basic parameters</td></tr>
+<tr><td><code>create_manual_activity_from_json</code></td><td><code>payload</code></td><td>Create a manual activity from a complete activity payload</td></tr>
+<tr><td><code>delete_activity</code></td><td><code>activity_id</code></td><td>Delete activity with specified id</td></tr>
+<tr><td><code>delete_activity_image</code></td><td><code>activity_id, image_id</code></td><td>Remove a photo from an activity</td></tr>
+<tr><td><code>import_activity</code></td><td><code>activity_path</code></td><td>Upload activity as an import (not re-exported to third parties like Strava)</td></tr>
+<tr><td><code>set_activity_description</code></td><td><code>activity_id, description</code></td><td>Set the description of an activity</td></tr>
+<tr><td><code>set_activity_dogs</code></td><td><code>activity_id, dog_ids</code></td><td>Set which dogs joined an activity (<code>[]</code> removes them all)</td></tr>
+<tr><td><code>set_activity_exercise_sets</code></td><td><code>activity_id, payload</code></td><td>Replace the exercise sets of a strength activity</td></tr>
+<tr><td><code>set_activity_favorite</code></td><td><code>activity_id, [favorite]</code></td><td>Mark or unmark an activity as favorite</td></tr>
+<tr><td><code>set_activity_name</code></td><td><code>activity_id, title</code></td><td>Set the name of an activity</td></tr>
+<tr><td><code>set_activity_type</code></td><td><code>activity_id, type_id, type_key, parent_type_id</code></td><td>Change the activity type of an activity</td></tr>
+<tr><td><code>update_activity</code></td><td><code>activity_id, fields</code></td><td>Change one or more fields of an activity in a single call</td></tr>
+<tr><td><code>upload_activity</code></td><td><code>activity_path</code></td><td>Upload an activity file (FIT, GPX or TCX)</td></tr>
+<tr><td><code>upload_activity_image</code></td><td><code>activity_id, image_path</code></td><td>Add a photo (JPEG or PNG file) to an activity</td></tr>
+</table>
+<h3>Daily health (19)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>add_hydration_data</code></td><td><code>value_in_ml, [timestamp], [cdate]</code></td><td>Log a hydration intake in ml (negative values subtract)</td></tr>
+<tr><td><code>add_jetlag_trip</code></td><td><code>start_date, end_date, flights</code></td><td>Create a Jet Lag Adviser trip</td></tr>
+<tr><td><code>add_nap</code></td><td><code>nap_start, nap_end</code></td><td>Add a nap</td></tr>
+<tr><td><code>clear_lifestyle_behavior_log</code></td><td><code>behavior_id, cdate</code></td><td>Remove a day's log entry for a lifestyle behavior</td></tr>
+<tr><td><code>create_lifestyle_behaviors</code></td><td><code>behaviors</code></td><td>Create custom lifestyle behaviors and return them</td></tr>
+<tr><td><code>create_sleep_window</code></td><td><code>cdate, sleep_start, sleep_end</code></td><td>Add a night of sleep to a day that has none</td></tr>
+<tr><td><code>delete_jetlag_trip</code></td><td><code>trip_id</code></td><td>Delete a Jet Lag Adviser trip</td></tr>
+<tr><td><code>delete_lifestyle_behaviors</code></td><td><code>behavior_ids</code></td><td>Delete custom lifestyle behaviors</td></tr>
+<tr><td><code>delete_nap</code></td><td><code>cdate, nap_start</code></td><td>Delete a nap</td></tr>
+<tr><td><code>delete_sleep_note</code></td><td><code>cdate</code></td><td>Remove the note from a day's sleep</td></tr>
+<tr><td><code>log_lifestyle_behavior</code></td><td><code>behavior_id, cdate, [logged], [amount], [sub_type_amounts]</code></td><td>Log a lifestyle behavior for a day, replacing that day's entry</td></tr>
+<tr><td><code>set_lifestyle_auto_logging</code></td><td><code>enabled</code></td><td>Turn lifestyle auto-logging on or off</td></tr>
+<tr><td><code>set_nap_window</code></td><td><code>cdate, current_start, nap_start, nap_end</code></td><td>Move a nap to new start and end times</td></tr>
+<tr><td><code>set_sleep_note</code></td><td><code>cdate, note</code></td><td>Set the note on a day's sleep</td></tr>
+<tr><td><code>set_sleep_window</code></td><td><code>cdate, sleep_start, sleep_end</code></td><td>Change when the night recorded for a day started and ended</td></tr>
+<tr><td><code>set_steps_goal</code></td><td><code>steps, [cdate]</code></td><td>Set a manual daily step goal, or return to the device's automatic goal</td></tr>
+<tr><td><code>set_tracked_lifestyle_behaviors</code></td><td><code>behavior_ids, [cdate]</code></td><td>Set which lifestyle behaviors are tracked from a date on</td></tr>
+<tr><td><code>update_jetlag_trip</code></td><td><code>trip_id, start_date, end_date, flights</code></td><td>Replace a Jet Lag Adviser trip</td></tr>
+<tr><td><code>update_lifestyle_behavior</code></td><td><code>behavior_id, [name], [measurement_type], [sleep_related]</code></td><td>Edit a custom lifestyle behavior and return it</td></tr>
+</table>
+<h3>Metrics and performance (2)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>update_heart_rate_zones</code></td><td><code>zones</code></td><td>Write heart rate zones for one or more sports</td></tr>
+<tr><td><code>update_power_zones</code></td><td><code>zones</code></td><td>Write power zones for one or more sports</td></tr>
+</table>
+<h3>Body composition and blood pressure (8)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>add_body_composition</code></td><td><code>timestamp, weight, [percent_fat], [percent_hydration], [visceral_fat_mass], [bone_mass], [muscle_mass], [basal_met], [active_met], [physique_rating], [metabolic_age], [visceral_fat_rating], [bmi]</code></td><td>Add a weigh-in with body composition values, uploaded as a FIT file</td></tr>
+<tr><td><code>add_weigh_in</code></td><td><code>weight, [unitKey], [timestamp]</code></td><td>Add a weigh-in (kg by default)</td></tr>
+<tr><td><code>add_weigh_in_with_timestamps</code></td><td><code>weight, [unitKey], [dateTimestamp], [gmtTimestamp]</code></td><td>Add a weigh-in with explicit local and GMT timestamps (kg by default)</td></tr>
+<tr><td><code>delete_blood_pressure</code></td><td><code>version, cdate</code></td><td>Delete one blood pressure reading</td></tr>
+<tr><td><code>delete_weigh_in</code></td><td><code>weight_pk, cdate</code></td><td>Delete one weigh-in</td></tr>
+<tr><td><code>delete_weigh_ins</code></td><td><code>cdate, [delete_all]</code></td><td>Delete the weigh-ins on 'cdate' (all of them only with <code>delete_all=True</code>)</td></tr>
+<tr><td><code>set_blood_pressure</code></td><td><code>systolic, diastolic, [pulse], [timestamp], [notes]</code></td><td>Add a blood pressure reading</td></tr>
+<tr><td><code>update_blood_pressure</code></td><td><code>measurement, notes</code></td><td>Change the note of an existing blood pressure reading</td></tr>
+</table>
+<h3>Training, calendar and courses (15)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>create_calendar_event</code></td><td><code>event</code></td><td>Create a race / goal event from a full event object (see <code>get_calendar_event</code>)</td></tr>
+<tr><td><code>create_calendar_note</code></td><td><code>cdate, name, [content]</code></td><td>Add a note to a calendar day</td></tr>
+<tr><td><code>create_course</code></td><td><code>course</code></td><td>Create a course from a full course object (see <code>get_course</code>)</td></tr>
+<tr><td><code>delete_calendar_event</code></td><td><code>event_id</code></td><td>Delete a calendar event</td></tr>
+<tr><td><code>delete_calendar_note</code></td><td><code>note_id</code></td><td>Delete a calendar note</td></tr>
+<tr><td><code>delete_course</code></td><td><code>course_id</code></td><td>Delete a course</td></tr>
+<tr><td><code>delete_training_plan</code></td><td><code>plan_id</code></td><td>Remove a scheduled training plan from the calendar</td></tr>
+<tr><td><code>import_course</code></td><td><code>file_path</code></td><td>Import a course from a GPX, TCX or FIT file</td></tr>
+<tr><td><code>move_calendar_item</code></td><td><code>item_type, item_id, cdate, [item]</code></td><td>Move a calendar item (workout, note, ...) to another date</td></tr>
+<tr><td><code>request_report</code></td><td><code>category, start, end, [options], [locale]</code></td><td>Start a PDF report export and return <code>{"reportId", "estimatedTimeForStatusCheck"}</code></td></tr>
+<tr><td><code>schedule_training_plan</code></td><td><code>plan_id, start_date</code></td><td>Schedule a training plan from the catalogue starting on <code>start_date</code></td></tr>
+<tr><td><code>set_course_favorite</code></td><td><code>course_id, [favorite]</code></td><td>Mark or unmark a course as favorite</td></tr>
+<tr><td><code>update_calendar_event</code></td><td><code>event_id, event</code></td><td>Update a calendar event with a full event object</td></tr>
+<tr><td><code>update_calendar_note</code></td><td><code>note_id, cdate, name, [content]</code></td><td>Change a calendar note's date, name or content</td></tr>
+<tr><td><code>update_course</code></td><td><code>course_id, course</code></td><td>Update a course with a full course object</td></tr>
+</table>
+<h3>Workouts (11)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>copy_workout</code></td><td><code>workout_id, name</code></td><td>Duplicate a workout under a new name and return the copy</td></tr>
+<tr><td><code>delete_workout</code></td><td><code>workout_id</code></td><td>Delete a workout template from the workout library</td></tr>
+<tr><td><code>reschedule_workout</code></td><td><code>scheduled_workout_id, cdate</code></td><td>Move a scheduled workout to another date</td></tr>
+<tr><td><code>schedule_workout</code></td><td><code>workout_id, date_str</code></td><td>Schedule a workout on a specific date in the Garmin calendar</td></tr>
+<tr><td><code>unschedule_workout</code></td><td><code>scheduled_workout_id</code></td><td>Remove a scheduled workout from the calendar without deleting the template</td></tr>
+<tr><td><code>update_workout</code></td><td><code>workout_id, workout_json</code></td><td>Replace an existing workout in place, keeping its id</td></tr>
+<tr><td><code>upload_cycling_workout</code></td><td><code>workout</code></td><td>Upload a typed cycling workout</td></tr>
+<tr><td><code>upload_running_workout</code></td><td><code>workout</code></td><td>Upload a typed running workout</td></tr>
+<tr><td><code>upload_strength_workout</code></td><td><code>workout</code></td><td>Upload a typed strength training workout</td></tr>
+<tr><td><code>upload_swimming_workout</code></td><td><code>workout</code></td><td>Upload a typed swimming workout</td></tr>
+<tr><td><code>upload_workout</code></td><td><code>workout_json</code></td><td>Upload a workout from a JSON dict or string</td></tr>
+</table>
+<h3>Profile and settings (6)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>decline_upload_consent</code></td><td><code>[consent_version], [locale]</code></td><td>Decline upload consent without deleting any data</td></tr>
+<tr><td><code>grant_upload_consent</code></td><td><code>[consent_version], [locale]</code></td><td>Grant upload consent (storage and processing of uploaded data)</td></tr>
+<tr><td><code>request_reload</code></td><td><code>cdate, [device_id]</code></td><td>Request reload of data for a specific date</td></tr>
+<tr><td><code>set_primary_activity_tracker</code></td><td><code>device_id</code></td><td>Choose which device Garmin treats as the primary wearable</td></tr>
+<tr><td><code>set_primary_training_device</code></td><td><code>device_id</code></td><td>Choose which device Garmin treats as the primary training device</td></tr>
+<tr><td><code>update_user_settings</code></td><td><code>settings</code></td><td>Write user settings (units, formats, sleep times, training days, ...)</td></tr>
+</table>
+<h3>Goals, badges and records (1)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>set_daily_goal</code></td><td><code>goal_type, value, [cdate]</code></td><td>Set a daily wellness goal such as intensity minutes, floors or hydration</td></tr>
+</table>
+<h3>Gear (7)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>add_gear_to_activity</code></td><td><code>gearUUID, activity_id</code></td><td>Link gear to an activity</td></tr>
+<tr><td><code>create_gear</code></td><td><code>gear_type, brand, model, name, first_use_date, [usage_type], [max_usage_distance_km], [max_usage_duration_min], [notes], [activity_type_keys]</code></td><td>Create a new piece of gear (e.g</td></tr>
+<tr><td><code>delete_gear</code></td><td><code>gear_uuid</code></td><td>Delete a piece of gear</td></tr>
+<tr><td><code>remove_gear_from_activity</code></td><td><code>gearUUID, activity_id</code></td><td>Unlink gear from an activity</td></tr>
+<tr><td><code>set_gear_default</code></td><td><code>activityType, gearUUID, [defaultGear]</code></td><td>Make gear the default for an activity type, or remove it as the default</td></tr>
+<tr><td><code>set_gear_status</code></td><td><code>gear_uuid, status</code></td><td>Retire or re-activate gear</td></tr>
+<tr><td><code>update_gear</code></td><td><code>gear_uuid, [name], [brand], [model], [gear_type], [first_use_date], [usage_type], [max_usage_distance_km], [max_usage_duration_min], [notes], [activity_type_keys]</code></td><td>Edit a piece of gear and return the updated gear object</td></tr>
+</table>
+<h3>Devices (3)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>push_workout_to_device</code></td><td><code>[workout_id], [device_id]</code></td><td>Push a workout to a device</td></tr>
+<tr><td><code>send_scheduled_workouts_to_devices</code></td><td>none</td><td>Push all scheduled workouts to the user's devices</td></tr>
+<tr><td><code>update_device_settings</code></td><td><code>device_id, settings</code></td><td>Write (partial) device settings, e.g</td></tr>
+</table>
+<h3>Nutrition (24)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>add_favorite_food</code></td><td><code>food_id, serving_id, [source], [servings], [region_code], [language_code]</code></td><td>Mark a food as a favorite, with the serving to suggest</td></tr>
+<tr><td><code>copy_food_logs</code></td><td><code>from_date, to_dates, log_ids, [target_meal_id], [target_meal_time]</code></td><td>Copy logged foods to one or more other days</td></tr>
+<tr><td><code>create_custom_food</code></td><td><code>name, serving_unit, number_of_units, calories, [nutrients], [brand_name], [region_code], [language_code]</code></td><td>Create a custom food with one serving</td></tr>
+<tr><td><code>create_custom_meal</code></td><td><code>name, foods, [region_code], [language_code]</code></td><td>Create a custom meal from foods in Garmin's database</td></tr>
+<tr><td><code>create_recipe</code></td><td><code>name, servings, ingredients, [serving_unit], [brand_name], [notes], [region_code], [language_code]</code></td><td>Create a recipe from foods in Garmin's database or your custom foods</td></tr>
+<tr><td><code>delete_custom_food</code></td><td><code>custom_food_id</code></td><td>Delete a custom food</td></tr>
+<tr><td><code>delete_custom_meal</code></td><td><code>custom_meal_id</code></td><td>Delete a custom meal</td></tr>
+<tr><td><code>delete_food_logs</code></td><td><code>cdate, log_ids</code></td><td>Remove logged foods (and quick adds) from a day</td></tr>
+<tr><td><code>delete_nutrition_image</code></td><td><code>item_type, item_id</code></td><td>Remove the photo of a custom food, custom meal or recipe</td></tr>
+<tr><td><code>delete_recipe</code></td><td><code>food_id</code></td><td>Delete a recipe by its <code>foodId</code></td></tr>
+<tr><td><code>log_custom_meal</code></td><td><code>cdate, meal_id, custom_meal_id, [meal_time]</code></td><td>Log every food of a custom meal to a meal of the day</td></tr>
+<tr><td><code>log_food</code></td><td><code>cdate, meal_id, food_id, serving_id, [servings], [source], [meal_time], [region_code], [language_code]</code></td><td>Log a food to a meal</td></tr>
+<tr><td><code>move_food_logs</code></td><td><code>from_date, to_date, log_ids, [target_meal_id], [target_meal_time]</code></td><td>Move logged foods to another day (or another meal on the same day)</td></tr>
+<tr><td><code>quick_add_food</code></td><td><code>cdate, meal_id, calories, [name], [carbs], [protein], [fat], [meal_time]</code></td><td>Log calories (and optionally macros in grams) without picking a food</td></tr>
+<tr><td><code>recognize_food_image</code></td><td><code>image_path, [region_code], [language_code]</code></td><td>Ask Garmin which foods are in a meal photo (JPEG)</td></tr>
+<tr><td><code>remove_favorite_food</code></td><td><code>food_id</code></td><td>Unmark a favorite food</td></tr>
+<tr><td><code>set_custom_meal_favorite</code></td><td><code>custom_meal_id, [favorite]</code></td><td>Mark or unmark a custom meal as a favorite</td></tr>
+<tr><td><code>update_custom_food</code></td><td><code>custom_food_id, [name], [brand_name], [serving_unit], [number_of_units], [nutrients]</code></td><td>Change a custom food's name, brand, serving or nutrient amounts</td></tr>
+<tr><td><code>update_custom_meal</code></td><td><code>custom_meal_id, [name], [foods], [region_code], [language_code]</code></td><td>Rename a custom meal or replace its foods</td></tr>
+<tr><td><code>update_food_log</code></td><td><code>cdate, log_id, [servings], [serving_id], [meal_id], [meal_time]</code></td><td>Change the amount, serving, meal or time of a logged food</td></tr>
+<tr><td><code>update_nutrition_meals</code></td><td><code>cdate, changes</code></td><td>Change meal definitions (name, time window, goals, enabled) from <code>cdate</code> on</td></tr>
+<tr><td><code>update_nutrition_settings</code></td><td><code>cdate, changes</code></td><td>Change nutrition goals and settings from <code>cdate</code> on</td></tr>
+<tr><td><code>update_recipe</code></td><td><code>food_id, [name], [servings], [ingredients], [serving_unit], [brand_name], [notes], [region_code], [language_code]</code></td><td>Change a recipe's name, servings, details or ingredients</td></tr>
+<tr><td><code>upload_nutrition_image</code></td><td><code>item_type, item_id, image_path</code></td><td>Add a photo (JPEG or PNG) to a custom food, custom meal or recipe</td></tr>
+</table>
+<h3>Women&#x27;s health (5)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>confirm_menstrual_period_start</code></td><td><code>period_start_date, period_length, cycle_length, [predicted_cycle]</code></td><td>Confirm a menstrual period start date, including a prediction</td></tr>
+<tr><td><code>init_menstrual_cycle_setup</code></td><td><code>period_start_date, period_length, cycle_length</code></td><td>Initialize menstrual cycle tracking with the first confirmed period</td></tr>
+<tr><td><code>update_menstrual_calendar</code></td><td><code>startdate, enddate, cycle_dates_lists, [today_calendar_date]</code></td><td>Replace menstrual period dates in <code>startdate</code>..<code>enddate</code></td></tr>
+<tr><td><code>update_menstrual_daily_log</code></td><td><code>calendar_date, [symptoms], [moods], [flow], [discharge], [sex_drive], [sexual_activity], [notes], [ovulation_day]</code></td><td>Replace the menstrual daily log for <code>calendar_date</code></td></tr>
+<tr><td><code>update_menstrual_settings</code></td><td><code>settings, [user_settings_id]</code></td><td>Update <code>userMenstrualCycleSettings</code> on the user profile</td></tr>
+</table>
+<h3>Dogs (5)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>create_dog</code></td><td><code>name, [primary_breed_id], [secondary_breed_ids], [gender], [is_neutered], [weight_grams], [birthdate]</code></td><td>Create a dog profile and return it</td></tr>
+<tr><td><code>delete_dog</code></td><td><code>dog_id</code></td><td>Delete a dog profile</td></tr>
+<tr><td><code>set_dog_status</code></td><td><code>dog_id, status</code></td><td>Retire or re-activate a dog</td></tr>
+<tr><td><code>update_dog</code></td><td><code>dog_id, [name], [primary_breed_id], [secondary_breed_ids], [gender], [is_neutered], [weight_grams], [birthdate]</code></td><td>Edit a dog profile and return the updated dog</td></tr>
+<tr><td><code>upload_dog_photo</code></td><td><code>dog_id, photo_path</code></td><td>Upload or replace a dog's profile photo (PNG, JPEG or GIF)</td></tr>
+</table>
+</details>
+
+<details><summary>Downloads <span class="count">(6)</span></summary>
+<p>These methods only read, but they return a file and not JSON.</p><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>download_activity</code></td><td><code>activity_id, [dl_fmt]</code></td><td>Download an activity as the original file (zip), TCX, GPX, KML or CSV. For "Original" will return the zip …</td></tr>
+<tr><td><code>download_course</code></td><td><code>course_id, [fmt]</code></td><td>Download a course as GPX or FIT</td></tr>
+<tr><td><code>download_health_snapshot</code></td><td><code>requested_date</code></td><td>Download the Health Snapshot ZIP file for a calendar date</td></tr>
+<tr><td><code>download_health_snapshot_session</code></td><td><code>cdate, snapshot_uuid</code></td><td>Download one Health Snapshot session as a FIT file</td></tr>
+<tr><td><code>download_report</code></td><td><code>report_id</code></td><td>Download a finished report as PDF bytes</td></tr>
+<tr><td><code>download_workout</code></td><td><code>workout_id</code></td><td>Download a workout as a FIT file</td></tr>
+</table>
+</details>
+
+<details><summary>Internal methods <span class="count">(8)</span></summary>
+<table class="long"><tr><th style="width:36%">Method</th><th>Purpose</th></tr>
+<tr><td><code>connectapi</code></td><td>Raw request. It would bypass the list of permitted methods.</td></tr>
+<tr><td><code>connectwebproxy</code></td><td>Raw request. It would bypass the list of permitted methods.</td></tr>
+<tr><td><code>download</code></td><td>Raw request. It would bypass the list of permitted methods.</td></tr>
+<tr><td><code>now</code></td><td>Helper for dates.</td></tr>
+<tr><td><code>query_garmin_graphql</code></td><td>Raw request. It would bypass the list of permitted methods.</td></tr>
+<tr><td><code>resume_login</code></td><td>Part of the sign-in. <code>login</code> asks for the MFA code itself.</td></tr>
+<tr><td><code>upload_hiking_workout</code></td><td>The library always raises an error.</td></tr>
+<tr><td><code>upload_walking_workout</code></td><td>The library always raises an error.</td></tr>
+</table>
+</details>
+
+<p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
+<h2 id="issues">6. GitHub issues</h2>
+<h3>Open (17)</h3><p>The table shows the issues in the recommended order.</p>
+<table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge red">Do next</span></td><td class="num">–</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a></td><td>Expose the phase 1 reads: metrics, body composition and profile</td><td><span class="lozenge blue">Phase 1</span></td><td class="num">24 of 26</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">22 of 22</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">50 of 50</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">25 of 25</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/12">#12</a></td><td>Expose the phase 2 reads: body composition and blood pressure</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">12 of 12</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">18 of 18</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/14">#14</a></td><td>Expose the phase 2 reads: workouts</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">10 of 10</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/15">#15</a></td><td>Expose the phase 2 reads: profile and settings</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 12</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/16">#16</a></td><td>Expose the phase 2 reads: goals, badges and records</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">27 of 27</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/17">#17</a></td><td>Expose the phase 2 reads: gear</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 11</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/18">#18</a></td><td>Expose the phase 2 reads: devices</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">15 of 15</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/19">#19</a></td><td>Expose the phase 2 reads: nutrition</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">19 of 19</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/20">#20</a></td><td>Expose the phase 2 reads: women&#x27;s health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td><td>Add an optional metrics layer on top of the proxy</td><td><span class="lozenge grey">Later</span></td><td class="num">–</td></tr>
+</table>
+<h3>Closed (8)</h3>
+<table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/3">#3</a></td><td>Expose the phase 1 reads: daily health</td><td><span class="lozenge green">Done</span> Pull request 30</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/5">#5</a></td><td>Add the activities command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/6">#6</a></td><td>Add the activity command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/7">#7</a></td><td>Add the recovery and baseline commands</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/8">#8</a></td><td>Add the performance command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/23">#23</a></td><td>Add a read-only proxy around the library client</td><td><span class="lozenge green">Done</span> Pull request 24</td></tr>
+</table>
+<h2 id="todo">7. TODO</h2>
+<ul class="todo">
+<li><h3>☐ 1. Give agents a clear error message (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/29">#29</a>)</h3><p>If Garmin has a server error, the library prints a traceback. An agent needs one short message that tells it if it can try again. Do this first, because it has an effect on all methods.</p><p><b>Decision:</b> Use one exit code with different messages, or use more exit codes?</p></li>
+<li><h3>☐ 2. Complete phase 1 (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a>)</h3><p>Add 24 methods for metrics and body composition. The garmin-connect skill uses these methods now. <code>get_unit_system</code> and <code>get_user_timezone</code> are also in this issue, but they are done.</p><p><b>Decision:</b> <code>get_lactate_threshold</code> and <code>get_functional_threshold_power_range</code> have optional arguments that the library accepts only by name. Does a caller need them?</p></li>
+<li><h3>☐ 3. Add the phase 2 reads (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a> to <a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a>)</h3><p>Add 237 methods in 14 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p><p>Two methods need more than this, because <code>get</code> sends these arguments as text:</p><ul><li><code>calculate_nutrition_goals</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/19">#19</a>) needs decimal numbers.</li><li><code>get_dog_stats</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a>) needs a list of IDs.</li></ul></li>
+<li class="last"><h3>☐ 4. Discuss the metrics layer (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a>)</h3><p>This layer changes and combines data for Coach Claudio, so it is not part of the proxy. Start it only after the proxy is complete.</p><p>The planned commands are <code>activities</code>, <code>activity</code>, <code>recovery</code>, <code>baseline</code> and <code>performance</code>.</p><p><b>Decisions:</b> Does the layer belong in this project? Which fields does Coach Claudio use?</p></li>
+</ul>
+<h2 id="update">8. How to update this page</h2>
+<p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
+<ol class="steps">
+<li><p>Move the rows of the new methods from section 4 to section 3.</p></li>
+<li><p>Change the numbers in sections 1, 3, 4 and 6.</p></li>
+<li><p>Move the issue from the open table to the closed table.</p></li>
+<li><p>Remove the completed item from the TODO section.</p></li>
+<li><p>Change the date in section 1.</p></li>
+</ol>
+<div class="footer">Sources: <code>READS</code> in <code>src/garminconnect_cli/proxy.py</code>, the <a href="https://github.com/Escoto/python-garminconnect-cli/issues">GitHub issues</a> and garminconnect 0.3.22. The text in the Purpose columns comes from the library.</div>
+</main>
+</body>
+</html>

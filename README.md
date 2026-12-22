@@ -17,9 +17,9 @@ This is an early version. You can sign in, check the saved login, and read activ
 | Command | Available |
 |---|---|
 | `login`, `logout`, `status` | Yes |
-| `methods`, `get` | Yes, for the methods that have the status Done in [TODO.md](TODO.md) |
+| `methods`, `get` | Yes, for the methods that the `methods` command prints |
 
-[TODO.md](TODO.md) lists each method of the library and its status.
+The [status page](docs/status.html) lists each method of the library, the open issues and the TODO list. GitHub shows the source of this page. To read the page, open the file in a browser.
 
 ## Install
 
@@ -70,7 +70,7 @@ garminconnect-cli get get_activities_by_date 2026-01-01 2026-01-31 running
 garminconnect-cli get get_activity 12345678901
 ```
 
-- Give the arguments in the order of the library. [TODO.md](TODO.md) lists them. Square brackets show an optional argument.
+- Give the arguments in the order of the library. The [status page](docs/status.html) lists them. Square brackets show an optional argument.
 - Write a boolean as `true` or `false`.
 - `get` does not accept arguments that the library accepts only by name, for example `metrics` of `get_training_load_activities`.
 - The output has the field names and units of the library.
