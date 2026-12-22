@@ -21,13 +21,14 @@ Only the sign-in and the reads are in scope for now. Each part of the work has a
 | To do | Planned. There is no code yet. |
 | Part | The `status` command shows the value. `get` does not expose the method yet. |
 | Done | The method is exposed and has a test. |
+| Later | Not part of the proxy. A separate issue has the details. |
 | Not planned | Out of scope for now. |
 
 When you finish a method, change its status in the same branch.
 
 ## Commands
 
-These are the phase 1 commands. All except `logout` come from `garmin_query.py` in [python-garminconnect-skill](https://github.com/Escoto/python-garminconnect-skill).
+The proxy needs only the first five commands. The commands with the status Later change or combine data, so they are not part of the proxy.
 
 | Command | Purpose | Issue | Status |
 |---|---|---|---|
@@ -36,11 +37,11 @@ These are the phase 1 commands. All except `logout` come from `garmin_query.py` 
 | `logout` | Delete the saved login from this computer. Only the user runs it. | [#1](https://github.com/Escoto/python-garminconnect-cli/issues/1) | Done |
 | `methods` | List the permitted methods. | [#2](https://github.com/Escoto/python-garminconnect-cli/issues/2) | To do |
 | `get METHOD [ARG ...]` | Call one permitted method and print its JSON. | [#2](https://github.com/Escoto/python-garminconnect-cli/issues/2) | To do |
-| `activities` | List activities in a date range. | [#5](https://github.com/Escoto/python-garminconnect-cli/issues/5) | To do |
-| `activity` | Show laps and zones of one activity. | [#6](https://github.com/Escoto/python-garminconnect-cli/issues/6) | To do |
-| `recovery` | Show daily recovery values. | [#7](https://github.com/Escoto/python-garminconnect-cli/issues/7) | To do |
-| `baseline` | Show mean recovery values. | [#7](https://github.com/Escoto/python-garminconnect-cli/issues/7) | To do |
-| `performance` | Show VO2 max, race predictions, training status and lactate threshold. | [#8](https://github.com/Escoto/python-garminconnect-cli/issues/8) | To do |
+| `activities` | List activities in a date range. | [#26](https://github.com/Escoto/python-garminconnect-cli/issues/26) | Later |
+| `activity` | Show laps and zones of one activity. | [#26](https://github.com/Escoto/python-garminconnect-cli/issues/26) | Later |
+| `recovery` | Show daily recovery values. | [#26](https://github.com/Escoto/python-garminconnect-cli/issues/26) | Later |
+| `baseline` | Show mean recovery values. | [#26](https://github.com/Escoto/python-garminconnect-cli/issues/26) | Later |
+| `performance` | Show VO2 max, race predictions, training status and lactate threshold. | [#26](https://github.com/Escoto/python-garminconnect-cli/issues/26) | Later |
 
 ## Reads
 
