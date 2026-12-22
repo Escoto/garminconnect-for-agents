@@ -79,7 +79,7 @@ def open_session() -> Iterator[ReadOnlyGarmin]:
     """Yield a read-only proxy for the saved login and keep the login locked until the block ends."""
     folder = token_folder()
     if not (folder / TOKEN_FILE).is_file():
-        raise CliError(EXIT_AUTH, "No saved Garmin login.")
+        raise CliError(EXIT_AUTH, "No saved Garmin login. Run the login command in your terminal.")
     with token_lock(folder):
         client = garminconnect.Garmin()
         client.login(str(folder))
