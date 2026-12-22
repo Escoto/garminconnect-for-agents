@@ -8,7 +8,7 @@ This project is a pure proxy. Add functionality only when it is really required.
 
 | Path | Contents |
 |---|---|
-| `TODO.md` | All library methods, their scope and their status. Read it before you add a method. |
+| `docs/status.html` | The status page: all library methods, their scope and status, the issues and the TODO list. Read it before you add a method. |
 | [GitHub issues](https://github.com/Escoto/python-garminconnect-cli/issues) | The work, in parts that fit one branch. |
 | `src/garminconnect_cli/cli.py` | The command line: arguments, output and exit. |
 | `src/garminconnect_cli/commands.py` | One function for each command. |
@@ -70,7 +70,7 @@ If you work on Windows and Poetry is only in WSL, run these commands in WSL.
 
 ## Documentation rules
 
-- Write all documentation in ASD-STE100 Simplified Technical English. This includes the README, this file, `TODO.md`, docstrings and issues.
+- Write all documentation in ASD-STE100 Simplified Technical English. This includes the README, this file, `docs/status.html`, docstrings and issues.
 - Use short sentences, the active voice and one word for each thing.
 - When a rule or requirement changes, update this file in the same branch.
 
