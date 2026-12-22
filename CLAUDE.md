@@ -27,6 +27,7 @@ A command calls the proxy. The proxy calls the library. The library calls Garmin
 - To permit a method, add its name to `READS`. Do not write a function for each library method.
 - Print the result of the library without changes. Do not rename fields, convert units, combine calls or calculate values.
 - Do not check the values of arguments or add limits. The library does these checks.
+- `get` sends arguments by position. It changes text to a number or a boolean only if the signature of the library method needs that type. Do not add conversion rules for one method.
 - The exceptions are `login`, `logout`, `status` and the login lock. They protect the saved login or make the CLI usable.
 - Do not copy functions from `garmin_query.py` in python-garminconnect-skill. That script does more than a proxy.
 - A layer that changes or combines data is a different task. See [issue 26](https://github.com/Escoto/python-garminconnect-cli/issues/26). The proxy must not import or need it.

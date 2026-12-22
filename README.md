@@ -78,7 +78,7 @@ garminconnect-cli get get_activity 12345678901
 | Exit code | Meaning |
 |---|---|
 | 0 | The command was successful. |
-| 2 | The arguments are incorrect. |
+| 2 | The arguments are incorrect, or `get` does not permit the method. |
 | 4 | There is no saved login, Garmin rejected the login, or `login` found a saved login. |
 | 5 | Garmin is limiting requests. Try again later. |
 | 6 | Garmin is unreachable, the query failed, or another query is using the login. |
