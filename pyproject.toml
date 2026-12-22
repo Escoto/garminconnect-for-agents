@@ -1,0 +1,30 @@
+[project]
+name = "python-garminconnect-cli"
+version = "0.1.0"
+description = "Read-only command line wrapper around the python-garminconnect library. Prints JSON."
+authors = [{ name = "Escoto" }]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["garmin", "garmin-connect", "python-garminconnect", "cli", "fitness"]
+dependencies = ["garminconnect (>=0.3.22,<0.4)"]
+
+[project.urls]
+Repository = "https://github.com/Escoto/python-garminconnect-cli"
+"Wrapped library" = "https://github.com/cyberjunky/python-garminconnect"
+
+[project.scripts]
+garminconnect-cli = "garminconnect_cli.cli:main"
+
+[dependency-groups]
+dev = ["pytest (>=8.4)"]
+
+[tool.poetry]
+packages = [{ include = "garminconnect_cli", from = "src" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["poetry-core>=2.0,<3.0"]
+build-backend = "poetry.core.masonry.api"
