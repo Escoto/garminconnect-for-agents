@@ -5,7 +5,31 @@ from typing import Any
 import garminconnect
 
 # The library methods that the commands can call. Read the library source before you add one.
-READS = frozenset({"get_unit_system", "get_user_timezone", "today"})
+READS = frozenset(
+    {
+        "count_activities",
+        "get_activities",
+        "get_activities_by_date",
+        "get_activities_fordate",
+        "get_activity",
+        "get_activity_details",
+        "get_activity_exercise_sets",
+        "get_activity_hr_in_timezones",
+        "get_activity_laps",
+        "get_activity_power_in_timezones",
+        "get_activity_split_summaries",
+        "get_activity_splits",
+        "get_activity_typed_splits",
+        "get_activity_weather",
+        "get_fastest_splits",
+        "get_last_activity",
+        "get_progress_summary_between_dates",
+        "get_training_load_activities",
+        "get_unit_system",
+        "get_user_timezone",
+        "today",
+    }
+)
 
 
 class ReadOnlyGarmin:

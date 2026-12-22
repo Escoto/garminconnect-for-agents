@@ -19,7 +19,6 @@ Only the sign-in and the reads are in scope for now. Each part of the work has a
 | Status | Meaning |
 |---|---|
 | To do | Planned. There is no code yet. |
-| Part | The `status` command shows the value. `get` does not expose the method yet. |
 | Done | The method is exposed and has a test. |
 | Later | Not part of the proxy. A separate issue has the details. |
 | Not planned | Out of scope for now. |
@@ -35,8 +34,8 @@ The proxy needs only the first five commands. The commands with the status Later
 | `status` | Check the saved login. |  | Done |
 | `login` | Sign in and save the login. Only the user runs it. | [#1](https://github.com/Escoto/python-garminconnect-cli/issues/1) | Done |
 | `logout` | Delete the saved login from this computer. Only the user runs it. | [#1](https://github.com/Escoto/python-garminconnect-cli/issues/1) | Done |
-| `methods` | List the permitted methods. | [#2](https://github.com/Escoto/python-garminconnect-cli/issues/2) | To do |
-| `get METHOD [ARG ...]` | Call one permitted method and print its JSON. | [#2](https://github.com/Escoto/python-garminconnect-cli/issues/2) | To do |
+| `methods` | List the permitted methods. | [#2](https://github.com/Escoto/python-garminconnect-cli/issues/2) | Done |
+| `get METHOD [ARG ...]` | Call one permitted method and print its JSON. | [#2](https://github.com/Escoto/python-garminconnect-cli/issues/2) | Done |
 | `activities` | List activities in a date range. | [#26](https://github.com/Escoto/python-garminconnect-cli/issues/26) | Later |
 | `activity` | Show laps and zones of one activity. | [#26](https://github.com/Escoto/python-garminconnect-cli/issues/26) | Later |
 | `recovery` | Show daily recovery values. | [#26](https://github.com/Escoto/python-garminconnect-cli/issues/26) | Later |
@@ -53,24 +52,24 @@ Issues: phase 1 in [#2](https://github.com/Escoto/python-garminconnect-cli/issue
 
 | Method | Arguments | Purpose | Phase | Status |
 |---|---|---|---|---|
-| `count_activities` | none | Return total number of activities for the current user account | 1 | To do |
-| `get_activities` | `[start], [limit], [activitytype], [activitysubtype]` | Return a page of activities, newest first, optionally filtered by type | 1 | To do |
-| `get_activities_by_date` | `startdate, [enddate], [activitytype], [sortorder]` | Return activities between two dates, optionally filtered by type | 1 | To do |
-| `get_activities_fordate` | `fordate` | Return available activities for date | 1 | To do |
-| `get_activity` | `activity_id` | Return activity summary, including basic splits | 1 | To do |
-| `get_activity_details` | `activity_id, [maxchart], [maxpoly]` | Return activity details | 1 | To do |
-| `get_activity_exercise_sets` | `activity_id` | Return activity exercise sets | 1 | To do |
-| `get_activity_hr_in_timezones` | `activity_id` | Return the time spent in each heart rate zone during an activity | 1 | To do |
-| `get_activity_laps` | `activity_id` | Return the laps of an activity (`lapDTOs`) | 1 | To do |
-| `get_activity_power_in_timezones` | `activity_id` | Return the time spent in each power zone during an activity | 1 | To do |
-| `get_activity_split_summaries` | `activity_id` | Return activity split summaries | 1 | To do |
-| `get_activity_splits` | `activity_id` | Return activity splits | 1 | To do |
-| `get_activity_typed_splits` | `activity_id` | Return typed activity splits | 1 | To do |
-| `get_activity_weather` | `activity_id` | Return activity weather | 1 | To do |
-| `get_fastest_splits` | `start, end, [activity_type], [number_of_bests]` | Return the fastest splits (best times per distance) in a date range | 1 | To do |
-| `get_last_activity` | none | Return the most recent activity | 1 | To do |
-| `get_progress_summary_between_dates` | `startdate, enddate, [metric], [groupbyactivities]` | Return progress totals (distance, duration, ...) between two dates | 1 | To do |
-| `get_training_load_activities` | `startdate, enddate, [metrics], [activitytype]` | Fetch individual activities and their training load metrics for a date range | 1 | To do |
+| `count_activities` | none | Return total number of activities for the current user account | 1 | Done |
+| `get_activities` | `[start], [limit], [activitytype], [activitysubtype]` | Return a page of activities, newest first, optionally filtered by type | 1 | Done |
+| `get_activities_by_date` | `startdate, [enddate], [activitytype], [sortorder]` | Return activities between two dates, optionally filtered by type | 1 | Done |
+| `get_activities_fordate` | `fordate` | Return available activities for date | 1 | Done |
+| `get_activity` | `activity_id` | Return activity summary, including basic splits | 1 | Done |
+| `get_activity_details` | `activity_id, [maxchart], [maxpoly]` | Return activity details | 1 | Done |
+| `get_activity_exercise_sets` | `activity_id` | Return activity exercise sets | 1 | Done |
+| `get_activity_hr_in_timezones` | `activity_id` | Return the time spent in each heart rate zone during an activity | 1 | Done |
+| `get_activity_laps` | `activity_id` | Return the laps of an activity (`lapDTOs`) | 1 | Done |
+| `get_activity_power_in_timezones` | `activity_id` | Return the time spent in each power zone during an activity | 1 | Done |
+| `get_activity_split_summaries` | `activity_id` | Return activity split summaries | 1 | Done |
+| `get_activity_splits` | `activity_id` | Return activity splits | 1 | Done |
+| `get_activity_typed_splits` | `activity_id` | Return typed activity splits | 1 | Done |
+| `get_activity_weather` | `activity_id` | Return activity weather | 1 | Done |
+| `get_fastest_splits` | `start, end, [activity_type], [number_of_bests]` | Return the fastest splits (best times per distance) in a date range | 1 | Done |
+| `get_last_activity` | none | Return the most recent activity | 1 | Done |
+| `get_progress_summary_between_dates` | `startdate, enddate, [metric], [groupbyactivities]` | Return progress totals (distance, duration, ...) between two dates | 1 | Done |
+| `get_training_load_activities` | `startdate, enddate, [metrics], [activitytype]` | Fetch individual activities and their training load metrics for a date range | 1 | Done |
 | `get_activity_connect_iq_fields` | `activity_id` | Return display info for the Connect IQ data fields of an activity | 2 | To do |
 | `get_activity_event_types` | none | Return the activity event types (race, training, recreation, ...) | 2 | To do |
 | `get_activity_images` | `activity_id` | Return the photos attached to an activity | 2 | To do |
@@ -301,8 +300,8 @@ Issues: phase 1 in [#4](https://github.com/Escoto/python-garminconnect-cli/issue
 
 | Method | Arguments | Purpose | Phase | Status |
 |---|---|---|---|---|
-| `get_unit_system` | none | Return the user's unit system (e.g | 1 | Part |
-| `get_user_timezone` | none | Return the IANA timezone name from the user's Garmin profile | 1 | Part |
+| `get_unit_system` | none | Return the user's unit system (e.g | 1 | Done |
+| `get_user_timezone` | none | Return the IANA timezone name from the user's Garmin profile | 1 | Done |
 | `get_consent_feature` | `feature_type` | Return the account's consent record for one feature | 2 | To do |
 | `get_consent_text` | `[consent_type_id], [locale]` | Return the text of a consent, including the version to agree to | 2 | To do |
 | `get_full_name` | none | Return full name of the authenticated user | 2 | To do |
@@ -314,7 +313,7 @@ Issues: phase 1 in [#4](https://github.com/Escoto/python-garminconnect-cli/issue
 | `get_user_profile_base` | none | Return the base profile record (names, birth date, create date, ...) | 2 | To do |
 | `get_userprofile_settings` | none | Return the user profile settings (display name, locale, preferences) | 2 | To do |
 | `has_upload_consent` | none | Return True when the account owner has granted upload consent | 2 | To do |
-| `today` | none | Return today's calendar date in the user's Garmin timezone | 2 | Part |
+| `today` | none | Return today's calendar date in the user's Garmin timezone | 2 | Done |
 
 ### Goals, badges and records (27)
 

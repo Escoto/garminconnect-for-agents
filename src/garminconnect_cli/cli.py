@@ -8,6 +8,7 @@ from typing import NoReturn
 
 from . import commands
 from .errors import EXIT_USAGE, describe
+from .proxy import READS
 
 
 class Parser(argparse.ArgumentParser):
@@ -36,6 +37,11 @@ def build_parser() -> Parser:
     login.add_argument("--replace", action="store_true", help="Replace the saved login")
     login.set_defaults(run=commands.login)
     subparsers.add_parser("logout", help="Delete the saved login (run it yourself)").set_defaults(run=commands.logout)
+    subparsers.add_parser("methods", help="List the methods that get can call").set_defaults(run=commands.methods)
+    get = subparsers.add_parser("get", help="Call one library method and print its result")
+    get.add_argument("method", metavar="METHOD", choices=READS, help="A name from the methods command")
+    get.add_argument("arguments", metavar="ARG", nargs="*", help="The arguments of the method, in the library order")
+    get.set_defaults(run=commands.get)
     return parser
 
 
@@ -43,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     """Run one command and return its exit code."""
     args = build_parser().parse_args(argv)
     try:
-        output = json.dumps(args.run(args))
+        output = json.dumps(args.run(args), default=str)
     except KeyboardInterrupt:
         return 130
     except Exception as error:

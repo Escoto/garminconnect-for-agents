@@ -1,16 +1,20 @@
 """The commands of the CLI. Each one receives the parsed arguments and returns the data to print."""
 
 import getpass
+import inspect
+import json
 import os
 import sys
 import tempfile
 from argparse import Namespace
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import garminconnect
 
 from .errors import EXIT_AUTH, EXIT_USAGE, CliError
+from .proxy import READS
 from .session import TOKEN_FILE, open_session, token_folder, token_lock, token_writable
 
 
@@ -68,3 +72,31 @@ def status(args: Namespace) -> dict[str, Any]:
             "time_zone": garmin.get_user_timezone(),
             "today": garmin.today().isoformat(),
         }
+
+
+def methods(args: Namespace) -> list[str]:
+    """Return the names of the permitted library methods."""
+    return sorted(READS)
+
+
+def convert(method: Callable[..., Any], texts: list[str]) -> list[Any]:
+    """Change the typed text to a number or a boolean where the library method needs one."""
+    signature = inspect.signature(method)
+    try:
+        arguments = signature.bind(*texts).arguments
+    except TypeError:
+        raise ValueError("Incorrect number of arguments") from None
+    return [
+        json.loads(text) if signature.parameters[name].annotation in (int, bool) else text
+        for name, text in arguments.items()
+    ]
+
+
+def get(args: Namespace) -> Any:
+    """Call one permitted library method and return its result without changes."""
+    with open_session() as garmin:
+        method = getattr(garmin, args.method)
+        try:
+            return method(*convert(method, args.arguments))
+        except ValueError:
+            raise CliError(EXIT_USAGE, "Incorrect arguments for this method.") from None
