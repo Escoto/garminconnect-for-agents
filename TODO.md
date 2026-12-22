@@ -99,33 +99,33 @@ Issues: phase 1 in [#3](https://github.com/Escoto/python-garminconnect-cli/issue
 
 | Method | Arguments | Purpose | Phase | Status |
 |---|---|---|---|---|
-| `get_all_day_stress` | `cdate` | Return available all day stress data 'cdate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_body_battery` | `startdate, [enddate]` | Return body battery values by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD' | 1 | To do |
-| `get_body_battery_events` | `cdate` | Return body battery events for date 'cdate' format 'YYYY-MM-DD'. The return value is a list of … | 1 | To do |
-| `get_calories_daily` | `start, end` | Return daily active + resting (BMR) calories for a date range | 1 | To do |
-| `get_daily_body_battery_stats` | `start, end` | Return the daily Body Battery low/high values | 1 | To do |
-| `get_daily_heart_rate_stats` | `start, end` | Return resting / min / max heart rate per day | 1 | To do |
-| `get_daily_steps` | `start, end` | Fetch available steps data 'start' and 'end' format 'YYYY-MM-DD' | 1 | To do |
-| `get_daily_stress_stats` | `start, end` | Return overall stress level and stress durations per day | 1 | To do |
-| `get_daily_summaries` | `start, end` | Return full daily summaries for a date range in one call | 1 | To do |
-| `get_heart_rates` | `cdate` | Fetch available heart rates data 'cDate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_hrv_data` | `cdate` | Return HRV (Heart Rate Variability) data for 'cdate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_hrv_data_range` | `start, end` | Return HRV (Heart Rate Variability) data for a date range | 1 | To do |
-| `get_intensity_minutes_data` | `cdate` | Return available Intensity Minutes data 'cdate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_respiration_data` | `cdate` | Return available respiration data 'cdate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_rhr_daily` | `start, end` | Return daily resting heart rate for a date range ('start'/'end' format 'YYYY-MM-DD') | 1 | To do |
-| `get_rhr_day` | `cdate` | Return resting heart rate data for 'cdate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_sleep_daily` | `start, end` | Fetch daily sleep summaries for 'start' and 'end' format 'YYYY-MM-DD' | 1 | To do |
-| `get_sleep_data` | `cdate` | Return sleep data for 'cdate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_sleep_scores_daily` | `start, end` | Return the sleep score of each day from `start` to `end` | 1 | To do |
-| `get_sleep_stats_overall` | `start, end` | Return overall sleep statistics (averages) for a date range | 1 | To do |
-| `get_spo2_data` | `cdate` | Return available SpO2 data 'cdate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_stats` | `cdate` | Return the daily summary for 'cdate' format 'YYYY-MM-DD' (same as `get_user_summary`) | 1 | To do |
-| `get_steps_data` | `cdate` | Fetch available steps data 'cDate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_stress_data` | `cdate` | Return stress data for 'cdate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_user_summary` | `cdate` | Return user activity summary for 'cdate' format 'YYYY-MM-DD' | 1 | To do |
-| `get_week_average_resting_hr` | `[cdate]` | Return the 7-day average resting heart rate as of `cdate` | 1 | To do |
-| `get_weekly_stress` | `end, [weeks]` | Fetch weekly stress aggregates | 1 | To do |
+| `get_all_day_stress` | `cdate` | Return available all day stress data 'cdate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_body_battery` | `startdate, [enddate]` | Return body battery values by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD' | 1 | Done |
+| `get_body_battery_events` | `cdate` | Return body battery events for date 'cdate' format 'YYYY-MM-DD'. The return value is a list of … | 1 | Done |
+| `get_calories_daily` | `start, end` | Return daily active + resting (BMR) calories for a date range | 1 | Done |
+| `get_daily_body_battery_stats` | `start, end` | Return the daily Body Battery low/high values | 1 | Done |
+| `get_daily_heart_rate_stats` | `start, end` | Return resting / min / max heart rate per day | 1 | Done |
+| `get_daily_steps` | `start, end` | Fetch available steps data 'start' and 'end' format 'YYYY-MM-DD' | 1 | Done |
+| `get_daily_stress_stats` | `start, end` | Return overall stress level and stress durations per day | 1 | Done |
+| `get_daily_summaries` | `start, end` | Return full daily summaries for a date range in one call | 1 | Done |
+| `get_heart_rates` | `cdate` | Fetch available heart rates data 'cDate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_hrv_data` | `cdate` | Return HRV (Heart Rate Variability) data for 'cdate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_hrv_data_range` | `start, end` | Return HRV (Heart Rate Variability) data for a date range | 1 | Done |
+| `get_intensity_minutes_data` | `cdate` | Return available Intensity Minutes data 'cdate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_respiration_data` | `cdate` | Return available respiration data 'cdate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_rhr_daily` | `start, end` | Return daily resting heart rate for a date range ('start'/'end' format 'YYYY-MM-DD') | 1 | Done |
+| `get_rhr_day` | `cdate` | Return resting heart rate data for 'cdate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_sleep_daily` | `start, end` | Fetch daily sleep summaries for 'start' and 'end' format 'YYYY-MM-DD' | 1 | Done |
+| `get_sleep_data` | `cdate` | Return sleep data for 'cdate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_sleep_scores_daily` | `start, end` | Return the sleep score of each day from `start` to `end` | 1 | Done |
+| `get_sleep_stats_overall` | `start, end` | Return overall sleep statistics (averages) for a date range | 1 | Done |
+| `get_spo2_data` | `cdate` | Return available SpO2 data 'cdate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_stats` | `cdate` | Return the daily summary for 'cdate' format 'YYYY-MM-DD' (same as `get_user_summary`) | 1 | Done |
+| `get_steps_data` | `cdate` | Fetch available steps data 'cDate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_stress_data` | `cdate` | Return stress data for 'cdate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_user_summary` | `cdate` | Return user activity summary for 'cdate' format 'YYYY-MM-DD' | 1 | Done |
+| `get_week_average_resting_hr` | `[cdate]` | Return the 7-day average resting heart rate as of `cdate` | 1 | Done |
+| `get_weekly_stress` | `end, [weeks]` | Fetch weekly stress aggregates | 1 | Done |
 | `get_all_day_events` | `cdate` | Return available daily events data 'cdate' format 'YYYY-MM-DD'. Includes autodetected activities, even if … | 2 | To do |
 | `get_body_battery_message` | none | Return the data behind today's Body Battery message in the app | 2 | To do |
 | `get_calorie_summary` | `start, end, [current_date]` | Return daily nutrition totals per meal with goals for a date range | 2 | To do |
