@@ -12,12 +12,12 @@ This project is not affiliated with Garmin or with python-garminconnect.
 
 ## Status of this project
 
-This is an early version. You can sign in and check the saved login. The next step is `get`, which calls one read method of the library.
+This is an early version. You can sign in, check the saved login and read activities. The next step is to permit more read methods of the library.
 
 | Command | Available |
 |---|---|
 | `login`, `logout`, `status` | Yes |
-| `get`, `methods` | Not yet |
+| `methods`, `get` | Yes, for the methods that have the status Done in [TODO.md](TODO.md) |
 
 [TODO.md](TODO.md) lists each method of the library and its status.
 
@@ -57,8 +57,23 @@ The library saves the login in `~/.garminconnect/garmin_tokens.json`. The CLI do
 | `login --replace` | Sign in again. If the sign-in fails, the old login stays. |
 | `logout` | Delete the saved login from this computer. This does not cancel the login at Garmin. |
 | `status` | Check the saved login. |
+| `methods` | List the library methods that `get` can call. |
+| `get METHOD [ARG ...]` | Call one library method and print its result. |
 
 Run `login` and `logout` yourself. They stop if there is no interactive terminal, so that an LLM agent does not run them by accident.
+
+To read data, give `get` the name of a library method and its arguments:
+
+```text
+garminconnect-cli get get_activities 0 5
+garminconnect-cli get get_activities_by_date 2026-01-01 2026-01-31 running
+garminconnect-cli get get_activity 12345678901
+```
+
+- Give the arguments in the order of the library. [TODO.md](TODO.md) lists them. Square brackets show an optional argument.
+- Write a boolean as `true` or `false`.
+- `get` does not accept arguments that the library accepts only by name, for example `metrics` of `get_training_load_activities`.
+- The output has the field names and units of the library.
 
 | Exit code | Meaning |
 |---|---|
