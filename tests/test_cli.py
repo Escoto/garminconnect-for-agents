@@ -16,8 +16,13 @@ def test_parser_error_hides_typed_text(capsys, argv):
     assert "made-up-secret" not in capsys.readouterr().err
 
 
-def test_build_parser_selects_the_command():
-    assert cli.build_parser().parse_args(["status"]).run is commands.status
+@pytest.mark.parametrize("name", ["status", "login", "logout"])
+def test_build_parser_selects_the_command(name):
+    assert cli.build_parser().parse_args([name]).run is getattr(commands, name)
+
+
+def test_build_parser_reads_replace():
+    assert cli.build_parser().parse_args(["login", "--replace"]).replace is True
 
 
 def test_build_parser_shows_both_versions(capsys):

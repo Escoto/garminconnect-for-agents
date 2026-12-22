@@ -32,8 +32,8 @@ These are the phase 1 commands. All except `logout` come from `garmin_query.py` 
 | Command | Purpose | Issue | Status |
 |---|---|---|---|
 | `status` | Check the saved login. |  | Done |
-| `login` | Sign in and save the login. Only the user runs it. | [#1](https://github.com/Escoto/python-garminconnect-cli/issues/1) | To do |
-| `logout` | Delete the saved login from this computer. Only the user runs it. | [#1](https://github.com/Escoto/python-garminconnect-cli/issues/1) | To do |
+| `login` | Sign in and save the login. Only the user runs it. | [#1](https://github.com/Escoto/python-garminconnect-cli/issues/1) | Done |
+| `logout` | Delete the saved login from this computer. Only the user runs it. | [#1](https://github.com/Escoto/python-garminconnect-cli/issues/1) | Done |
 | `methods` | List the permitted methods. | [#2](https://github.com/Escoto/python-garminconnect-cli/issues/2) | To do |
 | `get METHOD [ARG ...]` | Call one permitted method and print its JSON. | [#2](https://github.com/Escoto/python-garminconnect-cli/issues/2) | To do |
 | `activities` | List activities in a date range. | [#5](https://github.com/Escoto/python-garminconnect-cli/issues/5) | To do |
@@ -461,8 +461,8 @@ Issue: [#1](https://github.com/Escoto/python-garminconnect-cli/issues/1).
 
 | Method | Purpose | Status |
 |---|---|---|
-| `login` | Sign in, or load the saved login. `status` already loads the saved login. | To do |
-| `logout` | Delete the saved login from this computer. | To do |
+| `login` | Sign in, or load the saved login. | Done |
+| `logout` | Delete the saved login from this computer. | Done |
 
 ## Downloads
 

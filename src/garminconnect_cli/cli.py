@@ -32,6 +32,10 @@ def build_parser() -> Parser:
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("status", help="Check the saved Garmin login").set_defaults(run=commands.status)
+    login = subparsers.add_parser("login", help="Sign in and save the login (run it yourself)")
+    login.add_argument("--replace", action="store_true", help="Replace the saved login")
+    login.set_defaults(run=commands.login)
+    subparsers.add_parser("logout", help="Delete the saved login (run it yourself)").set_defaults(run=commands.logout)
     return parser
 
 

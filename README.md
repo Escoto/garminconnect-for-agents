@@ -12,12 +12,12 @@ This project is not affiliated with Garmin or with python-garminconnect.
 
 ## Status of this project
 
-This is an early version with one data command, `status`. The other commands will come from the script in [python-garminconnect-skill](https://github.com/Escoto/python-garminconnect-skill). When they are complete, that skill will use this project instead of its own script.
+This is an early version. You can sign in and check the saved login. The other commands will come from the script in [python-garminconnect-skill](https://github.com/Escoto/python-garminconnect-skill). When they are complete, that skill will use this project instead of its own script.
 
 | Command | Available |
 |---|---|
-| `status` | Yes |
-| `login`, `logout`, `activities`, `activity`, `recovery`, `baseline`, `performance`, `get`, `methods` | Not yet |
+| `login`, `logout`, `status` | Yes |
+| `activities`, `activity`, `recovery`, `baseline`, `performance`, `get`, `methods` | Not yet |
 
 [TODO.md](TODO.md) lists each method of the library and its status.
 
@@ -33,6 +33,14 @@ This also installs the `garminconnect` library.
 
 ## Use
 
+Sign in one time. Run this command yourself in a terminal. It asks for your email, your password and, if necessary, an MFA code:
+
+```text
+garminconnect-cli login
+```
+
+Then check the saved login:
+
 ```text
 garminconnect-cli status
 ```
@@ -41,13 +49,22 @@ garminconnect-cli status
 {"logged_in": true, "token_writable": true, "unit_system": "metric", "time_zone": "Europe/Madrid", "today": "2026-01-02"}
 ```
 
-The command uses the login that python-garminconnect saves in `~/.garminconnect/garmin_tokens.json`. This version cannot sign in. To make the login, use the [garmin-connect skill](https://github.com/Escoto/python-garminconnect-skill/blob/main/skills/garmin-connect/docs/SETUP.md#user-only-sign-in).
+The library saves the login in `~/.garminconnect/garmin_tokens.json`. The CLI does not save your password. The [garmin-connect skill](https://github.com/Escoto/python-garminconnect-skill) uses the same login.
+
+| Command | What it does |
+|---|---|
+| `login` | Sign in and save the login. |
+| `login --replace` | Sign in again. If the sign-in fails, the old login stays. |
+| `logout` | Delete the saved login from this computer. This does not cancel the login at Garmin. |
+| `status` | Check the saved login. |
+
+Run `login` and `logout` yourself. They stop if there is no interactive terminal, so that an LLM agent does not run them by accident.
 
 | Exit code | Meaning |
 |---|---|
 | 0 | The command was successful. |
 | 2 | The arguments are incorrect. |
-| 4 | There is no saved login, or Garmin rejected it. |
+| 4 | There is no saved login, Garmin rejected the login, or `login` found a saved login. |
 | 5 | Garmin is limiting requests. Try again later. |
 | 6 | Garmin is unreachable, the query failed, or another query is using the login. |
 

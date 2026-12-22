@@ -23,7 +23,7 @@ The code comes from `skills/garmin-connect/tools/garmin_query.py` in [python-gar
 A command calls the proxy. The proxy calls the library. The library calls Garmin.
 
 - `ReadOnlyGarmin` is a standard protection proxy. It passes the calls in `READS` to the library and refuses all other calls.
-- `open_session()` returns this proxy. Thus, a command can only read.
+- `open_session()` returns this proxy. Thus, a data command can only read.
 - To permit a method, add its name to `READS`. Do not write a function for each library method.
 - Keep the code minimal. If you think that a different pattern is necessary, ask the user first.
 
@@ -51,7 +51,7 @@ If you work on Windows and Poetry is only in WSL, run these commands in WSL.
 - Python 3.12 or newer. The only runtime dependency is `garminconnect`.
 - Query results are JSON on stdout. Messages go to stderr.
 - Exit codes: 0 success, 2 incorrect arguments, 4 no login or rejected login, 5 rate limit, 6 Garmin error or busy login.
-- Open Garmin only through `open_session()`, because it holds the lock on the saved login.
+- Open Garmin only through `open_session()`, because it holds the lock on the saved login. Only `login` and `logout` use the library client directly.
 - Write the minimum code that the issue needs. Do not add options or layers for possible future use.
 - Write a docstring for each module, class and function. Use one sentence. Add more only if the reader needs it.
 - Commit text files with LF line endings.
