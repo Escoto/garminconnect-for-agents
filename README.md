@@ -12,7 +12,7 @@ This project is not affiliated with Garmin or with python-garminconnect.
 
 ## Status of this project
 
-This is an early version. You can sign in, check the saved login and read activities. The next step is to permit more read methods of the library.
+This is an early version. You can sign in, check the saved login, and read activities and daily health data. The next step is to permit more read methods of the library.
 
 | Command | Available |
 |---|---|
