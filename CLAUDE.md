@@ -10,10 +10,22 @@ The code comes from `skills/garmin-connect/tools/garmin_query.py` in [python-gar
 |---|---|
 | `TODO.md` | All library methods, their scope and their status. Read it before you add a method. |
 | [GitHub issues](https://github.com/Escoto/python-garminconnect-cli/issues) | The work, in parts that fit one branch. |
-| `src/garminconnect_cli/cli.py` | The commands, exit codes and error messages. |
+| `src/garminconnect_cli/cli.py` | The command line: arguments, output and exit. |
+| `src/garminconnect_cli/commands.py` | One function for each command. |
+| `src/garminconnect_cli/proxy.py` | The read-only proxy and `READS`, the list of permitted methods. |
+| `src/garminconnect_cli/errors.py` | The exit codes and error messages. |
 | `src/garminconnect_cli/session.py` | The saved login and its lock. |
-| `tests/` | Offline tests with a fake client. |
+| `tests/` | Offline tests. `conftest.py` has the fake client. |
 | `.github/workflows/tests.yml` | Runs pytest on Ubuntu and Windows for each push. |
+
+## Design
+
+A command calls the proxy. The proxy calls the library. The library calls Garmin.
+
+- `ReadOnlyGarmin` is a standard protection proxy. It passes the calls in `READS` to the library and refuses all other calls.
+- `open_session()` returns this proxy. Thus, a command can only read.
+- To permit a method, add its name to `READS`. Do not write a function for each library method.
+- Keep the code minimal. If you think that a different pattern is necessary, ask the user first.
 
 ## Commands
 
@@ -29,10 +41,10 @@ If you work on Windows and Poetry is only in WSL, run these commands in WSL.
 
 1. **Scope:** only the sign-in and the reads. Do not add downloads, writes or raw requests (`connectapi`, `query_garmin_graphql`).
 2. **Check the library source before you expose a method.** The name and the request type are not proof that a method only reads. For example, `schedule_training_plan` sends a GET request, but it changes the calendar.
-3. **Use an explicit list of permitted methods.** Do not accept a method because its name starts with `get_`.
+3. **Use `READS` as the only list of permitted methods.** Do not permit a method because its name starts with `get_`.
 4. **Credentials:** only the user runs `login` and `logout`. Do not run them, do not ask for a password or MFA code, and do not open files in `~/.garminconnect`.
 5. **Private data:** do not commit tokens or real Garmin responses. Use made-up values in tests, issues and examples.
-6. **Messages:** do not print library error text, because it can contain private data. Print a short message of our own.
+6. **Messages:** do not print library error text or the text that the user typed, because they can contain private data. Print a short message of our own.
 
 ## Code rules
 
@@ -40,9 +52,22 @@ If you work on Windows and Poetry is only in WSL, run these commands in WSL.
 - Query results are JSON on stdout. Messages go to stderr.
 - Exit codes: 0 success, 2 incorrect arguments, 4 no login or rejected login, 5 rate limit, 6 Garmin error or busy login.
 - Open Garmin only through `open_session()`, because it holds the lock on the saved login.
-- Tests must run offline and must not use the real home folder. Use the `saved_login` and `home` fixtures.
-- Keep the code small. Add only what the issue needs.
+- Write the minimum code that the issue needs. Do not add options or layers for possible future use.
+- Write a docstring for each module, class and function. Use one sentence. Add more only if the reader needs it.
 - Commit text files with LF line endings.
+
+## Test rules
+
+- The test files have the same structure as the source files. For example, `src/garminconnect_cli/proxy.py` has `tests/test_proxy.py`. A subfolder in the source has the same subfolder in `tests/`.
+- Each function has a test with its name, for example `test_describe` or `test_describe_hides_the_text`.
+- Tests run offline. Use the `client`, `home` and `saved_login` fixtures. Do not use the real home folder.
+- The fake client comes from the real class with `create_autospec`. Thus, a test fails if the library removes a method.
+
+## Documentation rules
+
+- Write all documentation in ASD-STE100 Simplified Technical English. This includes the README, this file, `TODO.md`, docstrings and issues.
+- Use short sentences, the active voice and one word for each thing.
+- When a rule or requirement changes, update this file in the same branch.
 
 ## Work on an issue
 

@@ -1,4 +1,4 @@
-"""Open a Garmin session from the saved login. This module never handles a password."""
+"""The saved Garmin login and the session that uses it."""
 
 import contextlib
 import errno
@@ -9,32 +9,28 @@ from pathlib import Path
 
 import garminconnect
 
+from .errors import EXIT_AUTH, EXIT_GARMIN, CliError
+from .proxy import ReadOnlyGarmin
+
 TOKEN_FILE = "garmin_tokens.json"
 LOCK_FILE = ".garmin_tokens.lock"
 LOCK_WAIT_SECONDS = 60
 BUSY_ERRNOS = {errno.EAGAIN, errno.EWOULDBLOCK, errno.EACCES, errno.EDEADLK}
 
 
-class NoLoginError(Exception):
-    """There is no saved Garmin login."""
-
-
-class LoginBusyError(Exception):
-    """Another process is using the saved login."""
-
-
 def token_folder() -> Path:
-    """The default location of python-garminconnect, in the current user's home."""
+    """Return the default login folder of python-garminconnect."""
     return Path.home() / ".garminconnect"
 
 
 def token_writable(folder: Path) -> bool:
-    """The library can refresh the login during any request and then rewrites the token file."""
+    """Return True if the library can save a login that Garmin refreshes during a query."""
     token = folder / TOKEN_FILE
     return os.access(folder, os.W_OK) and (not token.exists() or os.access(token, os.W_OK))
 
 
-def _set_lock(fd: int, locked: bool) -> None:
+def set_lock(fd: int, locked: bool) -> None:
+    """Lock or unlock an open file, or raise OSError if another process holds the lock."""
     if os.name == "nt":
         import msvcrt
 
@@ -48,10 +44,10 @@ def _set_lock(fd: int, locked: bool) -> None:
 
 @contextlib.contextmanager
 def token_lock(folder: Path, wait: float = LOCK_WAIT_SECONDS) -> Iterator[None]:
-    """Let one process at a time use the login, so concurrent refreshes cannot overwrite each other.
+    """Let one process at a time use the saved login.
 
-    The garmin-connect skill uses the same lock file. If the folder or file system does not
-    support a lock, the query continues without this protection.
+    The garmin-connect skill uses the same lock file. If the file system does not support
+    locks, the command continues without one.
     """
     try:
         fd = os.open(folder / LOCK_FILE, os.O_RDWR | os.O_CREAT, 0o600)
@@ -63,28 +59,28 @@ def token_lock(folder: Path, wait: float = LOCK_WAIT_SECONDS) -> Iterator[None]:
         deadline = time.monotonic() + wait
         while not locked:
             try:
-                _set_lock(fd, True)
+                set_lock(fd, True)
                 locked = True
             except OSError as error:
                 if error.errno not in BUSY_ERRNOS:
                     break
                 if time.monotonic() >= deadline:
-                    raise LoginBusyError from None
+                    raise CliError(EXIT_GARMIN, "Another command is using the login. Try again shortly.") from None
                 time.sleep(0.2)
         yield
     finally:
         if locked:
-            _set_lock(fd, False)
+            set_lock(fd, False)
         os.close(fd)
 
 
 @contextlib.contextmanager
-def open_session() -> Iterator[garminconnect.Garmin]:
-    """Yield a client that uses the saved login. The login stays locked until the block ends."""
+def open_session() -> Iterator[ReadOnlyGarmin]:
+    """Yield a read-only proxy for the saved login and keep the login locked until the block ends."""
     folder = token_folder()
     if not (folder / TOKEN_FILE).is_file():
-        raise NoLoginError
+        raise CliError(EXIT_AUTH, "No saved Garmin login.")
     with token_lock(folder):
         client = garminconnect.Garmin()
         client.login(str(folder))
-        yield client
+        yield ReadOnlyGarmin(client)

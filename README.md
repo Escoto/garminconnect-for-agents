@@ -4,7 +4,7 @@ This project is a command line **wrapper around an existing library**: [python-g
 
 The library does all the work with Garmin Connect: the sign-in, the tokens, the requests and the responses. This project does not replace it, copy it or connect to Garmin in a different way. It adds only a small command line interface:
 
-- **Read-only commands.** The commands do not change data in your Garmin account.
+- **A read-only proxy.** The commands call the library through a small proxy. The proxy passes a fixed list of read methods to the library and refuses all other methods. Thus, a command cannot change data in your Garmin account.
 - **JSON output**, so that scripts and LLM agents can read the results.
 - **Fixed exit codes**, so that a caller knows why a command failed.
 
@@ -60,7 +60,7 @@ poetry install
 poetry run pytest
 ```
 
-The tests run offline. They do not use a Garmin account.
+The tests run offline. They do not use a Garmin account. Each source file has a test file with the same name, for example `proxy.py` and `test_proxy.py`.
 
 ## Report a problem
 
