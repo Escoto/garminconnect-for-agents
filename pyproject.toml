@@ -2,7 +2,8 @@
 name = "python-garminconnect-cli"
 version = "0.1.0"
 description = "Read-only command line wrapper around the python-garminconnect library. Prints JSON."
-authors = [{ name = "Escoto" }]
+authors = [{ name = "Escoto", email = "ra.escoto@gmail.com" }]
+maintainers = [{ name = "Escoto", email = "ra.escoto@gmail.com" }]
 license = "MIT"
 readme = "README.md"
 requires-python = ">=3.12"
