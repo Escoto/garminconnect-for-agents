@@ -1,0 +1,49 @@
+# python-garminconnect-cli
+
+A read-only command line wrapper around the open-source library [python-garminconnect](https://github.com/cyberjunky/python-garminconnect). It prints JSON for scripts and LLM agents. The library does all the work with Garmin. Do not copy its code or connect to Garmin in a different way.
+
+The code comes from `skills/garmin-connect/tools/garmin_query.py` in [python-garminconnect-skill](https://github.com/Escoto/python-garminconnect-skill). When phase 1 is complete, that skill will use this CLI instead of its own script. Thus, keep the same commands, arguments, output fields and exit codes.
+
+## Where to find things
+
+| Path | Contents |
+|---|---|
+| `TODO.md` | All library methods, their scope and their status. Read it before you add a method. |
+| [GitHub issues](https://github.com/Escoto/python-garminconnect-cli/issues) | The work, in parts that fit one branch. |
+| `src/garminconnect_cli/cli.py` | The commands, exit codes and error messages. |
+| `src/garminconnect_cli/session.py` | The saved login and its lock. |
+| `tests/` | Offline tests with a fake client. |
+| `.github/workflows/tests.yml` | Runs pytest on Ubuntu and Windows for each push. |
+
+## Commands
+
+```text
+poetry install
+poetry run pytest
+poetry run garminconnect-cli status
+```
+
+If you work on Windows and Poetry is only in WSL, run these commands in WSL.
+
+## Safety rules
+
+1. **Scope:** only the sign-in and the reads. Do not add downloads, writes or raw requests (`connectapi`, `query_garmin_graphql`).
+2. **Check the library source before you expose a method.** The name and the request type are not proof that a method only reads. For example, `schedule_training_plan` sends a GET request, but it changes the calendar.
+3. **Use an explicit list of permitted methods.** Do not accept a method because its name starts with `get_`.
+4. **Credentials:** only the user runs `login` and `logout`. Do not run them, do not ask for a password or MFA code, and do not open files in `~/.garminconnect`.
+5. **Private data:** do not commit tokens or real Garmin responses. Use made-up values in tests, issues and examples.
+6. **Messages:** do not print library error text, because it can contain private data. Print a short message of our own.
+
+## Code rules
+
+- Python 3.12 or newer. The only runtime dependency is `garminconnect`.
+- Query results are JSON on stdout. Messages go to stderr.
+- Exit codes: 0 success, 2 incorrect arguments, 4 no login or rejected login, 5 rate limit, 6 Garmin error or busy login.
+- Open Garmin only through `open_session()`, because it holds the lock on the saved login.
+- Tests must run offline and must not use the real home folder. Use the `saved_login` and `home` fixtures.
+- Keep the code small. Add only what the issue needs.
+- Commit text files with LF line endings.
+
+## Work on an issue
+
+Use the `work-on-issue` skill. Use one branch for each issue, with the name `issue-<number>-<short-name>`. Do not commit directly to `main` for issue work.

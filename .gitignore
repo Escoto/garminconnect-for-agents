@@ -7,3 +7,7 @@ dist/
 # Never commit Garmin tokens or real responses
 garmin_tokens.json
 .garminconnect/
+
+# Local agent settings
+.claude/settings.local.json
+CLAUDE.local.md

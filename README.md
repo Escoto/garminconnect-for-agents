@@ -17,7 +17,9 @@ This is an early version with one data command, `status`. The other commands wil
 | Command | Available |
 |---|---|
 | `status` | Yes |
-| `login`, `activities`, `activity`, `recovery`, `baseline`, `performance`, `get`, `methods` | Not yet |
+| `login`, `logout`, `activities`, `activity`, `recovery`, `baseline`, `performance`, `get`, `methods` | Not yet |
+
+[TODO.md](TODO.md) lists each method of the library and its status.
 
 ## Install
 

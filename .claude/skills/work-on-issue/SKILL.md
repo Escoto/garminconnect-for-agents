@@ -1,0 +1,17 @@
+---
+name: work-on-issue
+description: Work on a GitHub issue of python-garminconnect-cli in its own branch, from the first read of the issue to a pull request. Use when the user asks to start, continue or finish an issue, or to expose a library method or command.
+---
+
+# Work on an issue
+
+1. Read the issue with `gh issue view <number>`. If it needs another issue first, make sure that the other issue is closed.
+2. Update `main`. Create the branch `issue-<number>-<short-name>` from it.
+3. For each library method, read its source in the installed `garminconnect` package. Follow the helper methods that it calls. If it changes data, stop and tell the user. Do not expose it.
+4. For a command that exists in `garmin_query.py`, read that code first. Keep its arguments, output fields and exit codes.
+5. Write the code and the offline tests.
+6. Run `poetry run pytest`. All tests must pass.
+7. If a saved login exists, run the new read commands one time. Report only the result and the field names, not the user's values.
+8. Change the status in `TODO.md`. If a command changed, update the README.
+9. Show the user the result. Commit, push and open a pull request only when the user asks. Put `Closes #<number>` in the pull request.
+10. After the push, make sure that the Tests workflow passes on Ubuntu and Windows.
