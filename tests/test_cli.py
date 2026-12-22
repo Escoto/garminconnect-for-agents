@@ -1,99 +1,41 @@
-"""Offline tests. A fake client replaces Garmin, and a temporary folder replaces the user's home."""
+"""Tests for cli.py."""
 
 import json
-from datetime import date
 
-import garminconnect
 import pytest
 
-from garminconnect_cli import cli, session
+from garminconnect_cli import cli, commands
+from garminconnect_cli.errors import EXIT_GARMIN, EXIT_USAGE
 
 
-class FakeGarmin:
-    login_error = None
-
-    def login(self, tokenstore):
-        self.tokenstore = tokenstore
-        if self.login_error:
-            raise self.login_error
-
-    def get_unit_system(self):
-        return "metric"
-
-    def get_user_timezone(self):
-        return "Europe/Madrid"
-
-    def today(self):
-        return date(2026, 1, 2)
+@pytest.mark.parametrize("argv", [["made-up-secret"], ["status", "made-up-secret"]])
+def test_parser_error_hides_typed_text(capsys, argv):
+    with pytest.raises(SystemExit) as stop:
+        cli.main(argv)
+    assert stop.value.code == EXIT_USAGE
+    assert "made-up-secret" not in capsys.readouterr().err
 
 
-@pytest.fixture
-def home(tmp_path, monkeypatch):
-    monkeypatch.setattr(session.Path, "home", lambda: tmp_path)
-    monkeypatch.setattr(garminconnect, "Garmin", FakeGarmin)
-    return tmp_path
+def test_build_parser_selects_the_command():
+    assert cli.build_parser().parse_args(["status"]).run is commands.status
 
 
-@pytest.fixture
-def saved_login(home):
-    folder = home / ".garminconnect"
-    folder.mkdir()
-    (folder / session.TOKEN_FILE).write_text("{}")
-    return folder
+def test_build_parser_shows_both_versions(capsys):
+    with pytest.raises(SystemExit) as stop:
+        cli.build_parser().parse_args(["--version"])
+    assert stop.value.code == 0
+    assert "(garminconnect " in capsys.readouterr().out
 
 
-def test_status_prints_json(saved_login, capsys):
+def test_main_prints_json(client, saved_login, capsys):
     assert cli.main(["status"]) == 0
-    assert json.loads(capsys.readouterr().out) == {
-        "logged_in": True,
-        "token_writable": True,
-        "unit_system": "metric",
-        "time_zone": "Europe/Madrid",
-        "today": "2026-01-02",
-    }
+    assert json.loads(capsys.readouterr().out)["logged_in"] is True
 
 
-def test_status_without_login(home, capsys):
-    assert cli.main(["status"]) == cli.EXIT_AUTH
-    output = capsys.readouterr()
-    assert output.out == ""
-    assert "No saved Garmin login" in output.err
-
-
-@pytest.mark.parametrize(
-    ("error", "code"),
-    [
-        (garminconnect.GarminConnectAuthenticationError, cli.EXIT_AUTH),
-        (garminconnect.GarminConnectTooManyRequestsError, cli.EXIT_RATE),
-        (garminconnect.GarminConnectConnectionError, cli.EXIT_GARMIN),
-        (garminconnect.GarminConnectNotFoundError, cli.EXIT_GARMIN),
-    ],
-)
-def test_garmin_errors_become_exit_codes(saved_login, monkeypatch, capsys, error, code):
-    monkeypatch.setattr(FakeGarmin, "login_error", error("private detail"))
+@pytest.mark.parametrize(("error", "code"), [(TypeError("private detail"), EXIT_GARMIN), (KeyboardInterrupt, 130)])
+def test_main_returns_an_exit_code_for_an_error(client, saved_login, capsys, error, code):
+    client.today.side_effect = error
     assert cli.main(["status"]) == code
     output = capsys.readouterr()
     assert output.out == ""
     assert "private detail" not in output.err
-
-
-def test_login_is_locked_during_a_query(saved_login):
-    with session.open_session():
-        with pytest.raises(session.LoginBusyError):
-            with session.token_lock(saved_login, wait=0):
-                pass
-    with session.token_lock(saved_login, wait=0):
-        pass
-
-
-def test_version_names_the_wrapped_library(capsys):
-    with pytest.raises(SystemExit) as stop:
-        cli.main(["--version"])
-    assert stop.value.code == 0
-    assert "garminconnect " in capsys.readouterr().out
-
-
-def test_unknown_command_is_a_usage_error():
-    with pytest.raises(SystemExit) as stop:
-        cli.main(["delete_activity"])
-    assert stop.value.code == 2

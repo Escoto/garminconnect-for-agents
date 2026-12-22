@@ -1,43 +1,26 @@
-"""Command line entry point. Query results are JSON on stdout. Messages go to stderr."""
+"""The command line entry point. Results are JSON on stdout. Messages go to stderr."""
 
 import argparse
 import json
 import sys
 from importlib.metadata import version
+from typing import NoReturn
 
-from garminconnect import (
-    GarminConnectAuthenticationError,
-    GarminConnectConnectionError,
-    GarminConnectTooManyRequestsError,
-)
-
-from .session import LoginBusyError, NoLoginError, open_session, token_folder, token_writable
-
-# The same exit codes as garmin_query.py in python-garminconnect-skill. argparse uses 2.
-EXIT_AUTH, EXIT_RATE, EXIT_GARMIN = 4, 5, 6
-
-ERRORS = {
-    NoLoginError: (EXIT_AUTH, "No saved Garmin login."),
-    GarminConnectAuthenticationError: (EXIT_AUTH, "Garmin rejected the saved login."),
-    GarminConnectTooManyRequestsError: (EXIT_RATE, "Garmin is limiting requests. Try again later."),
-    GarminConnectConnectionError: (EXIT_GARMIN, "Garmin is unreachable or the query failed."),
-    LoginBusyError: (EXIT_GARMIN, "Another query is using this Garmin login. Try again shortly."),
-}
+from . import commands
+from .errors import EXIT_USAGE, describe
 
 
-def status() -> dict:
-    with open_session() as client:
-        return {
-            "logged_in": True,
-            "token_writable": token_writable(token_folder()),
-            "unit_system": client.get_unit_system(),
-            "time_zone": client.get_user_timezone(),
-            "today": client.today().isoformat(),
-        }
+class Parser(argparse.ArgumentParser):
+    """An argument parser that keeps typed values out of its error messages."""
+
+    def error(self, message: str) -> NoReturn:
+        """Stop without the typed text, because it can be a password."""
+        self.exit(EXIT_USAGE, f"{self.prog}: Incorrect arguments. See --help.\n")
 
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
+def build_parser() -> Parser:
+    """Return the parser with all commands."""
+    parser = Parser(
         prog="garminconnect-cli",
         description="Read-only command line wrapper around the python-garminconnect library.",
     )
@@ -47,18 +30,21 @@ def build_parser() -> argparse.ArgumentParser:
         version=f"python-garminconnect-cli {version('python-garminconnect-cli')} "
         f"(garminconnect {version('garminconnect')})",
     )
-    commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("status", help="Check the saved Garmin login").set_defaults(run=status)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser("status", help="Check the saved Garmin login").set_defaults(run=commands.status)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run one command and return its exit code."""
     args = build_parser().parse_args(argv)
     try:
-        result = args.run()
-    except tuple(ERRORS) as error:
-        code, message = next(value for kind, value in ERRORS.items() if isinstance(error, kind))
+        output = json.dumps(args.run(args))
+    except KeyboardInterrupt:
+        return 130
+    except Exception as error:
+        code, message = describe(error)
         print(f"garminconnect-cli: {message}", file=sys.stderr)
         return code
-    print(json.dumps(result))
+    print(output)
     return 0
