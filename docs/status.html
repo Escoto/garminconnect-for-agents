@@ -192,9 +192,10 @@
 <p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 23 December 2026, with library version 0.3.22.</p>
 <ul>
 <li>All five commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>get</code>.</li>
+<li>The separate command <code>garminconnect-metrics</code> has five custom metrics.</li>
 <li><code>get</code> can call <b>72 of the 309</b> read methods that are in scope. <b>237</b> methods are missing.</li>
 <li>Phase 1 is complete, with 71 methods. In phase 2, 1 of 238 methods is done.</li>
-<li>GitHub has <b>15 open issues</b> and 10 closed issues. Of the open issues, 14 only add missing read methods.</li>
+<li>GitHub has <b>14 open issues</b> and 11 closed issues. The open issues only add missing read methods.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
 <tr><td>Activities</td><td class="num">18</td><td class="num">22</td><td><div class="bar"><i style="width:45%"></i></div></td></tr>
@@ -272,6 +273,14 @@
 <li><p>The library checks the values, sends the request to Garmin and returns the result. The CLI prints this result as JSON.</p></li>
 </ol>
 <div class="panel ok"><div class="icon">✓</div><div class="body"><p><b>Summary.</b> The CLI has no function for each library method. To permit a method, add its name to <code>READS</code> in <code>proxy.py</code>.</p></div></div>
+<h3>Custom metrics</h3>
+<p>A metric is a function that uses the proxy. It reads data, does an operation and returns a short result. The library methods stay available through <code>get</code>. The proxy does not import the metrics.</p>
+<table><tr><th style="width:26%">Metric</th><th>Library methods</th><th>Result</th></tr>
+<tr><td><code>activities</code></td><td><code>get_activities_by_date</code></td><td>One row for each activity</td></tr>
+<tr><td><code>activity</code></td><td><code>get_activity_laps</code>, <code>get_activity_hr_in_timezones</code>, <code>get_activity_power_in_timezones</code></td><td>Laps and time in zones</td></tr>
+<tr><td><code>recovery</code></td><td><code>get_training_readiness_range</code>, <code>get_daily_summaries</code>, <code>get_hrv_data_range</code>, <code>get_sleep_daily</code></td><td>One row for each day</td></tr>
+<tr><td><code>baseline</code></td><td>None. It uses <code>recovery</code>.</td><td>Mean recovery values</td></tr>
+<tr><td><code>performance</code></td><td><code>get_max_metrics_latest</code> or <code>get_max_metrics_range</code>, <code>get_race_predictions</code></td><td>VO2 max and race times</td></tr></table>
 <h3>Exit codes</h3>
 <table><tr><th>Exit code</th><th>Meaning</th></tr>
 <tr><td>0</td><td>The command was successful.</td></tr>
@@ -840,7 +849,7 @@
 
 <p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
 <h2 id="issues">6. GitHub issues</h2>
-<h3>Open (15)</h3><p>The table shows the issues in the recommended order.</p>
+<h3>Open (14)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">22 of 22</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">50 of 50</td></tr>
@@ -856,9 +865,8 @@
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/20">#20</a></td><td>Expose the phase 2 reads: women&#x27;s health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td><td>Add an optional metrics layer on top of the proxy</td><td><span class="lozenge grey">Later</span></td><td class="num">–</td></tr>
 </table>
-<h3>Closed (10)</h3>
+<h3>Closed (11)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
@@ -869,12 +877,12 @@
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/7">#7</a></td><td>Add the recovery and baseline commands</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/8">#8</a></td><td>Add the performance command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/23">#23</a></td><td>Add a read-only proxy around the library client</td><td><span class="lozenge green">Done</span> Pull request 24</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td><td>Add custom metrics on top of the proxy</td><td><span class="lozenge green">Done</span> Pull request 34</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge green">Done</span> Pull request 33</td></tr>
 </table>
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
 <li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a> to <a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a>)</h3><p>Add 237 methods in 14 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p><p>Two methods need more than this, because <code>get</code> sends these arguments as text:</p><ul><li><code>calculate_nutrition_goals</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/19">#19</a>) needs decimal numbers.</li><li><code>get_dog_stats</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a>) needs a list of IDs.</li></ul></li>
-<li class="last"><h3>☐ 2. Discuss the metrics layer (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a>)</h3><p>This layer changes and combines data for Coach Claudio, so it is not part of the proxy. Start it only after the proxy is complete.</p><p>The planned commands are <code>activities</code>, <code>activity</code>, <code>recovery</code>, <code>baseline</code> and <code>performance</code>.</p><p><b>Decisions:</b> Does the layer belong in this project? Which fields does Coach Claudio use?</p></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
