@@ -83,6 +83,15 @@ garminconnect-cli get get_activity 12345678901
 | 5 | Garmin is limiting requests. Try again later. |
 | 6 | Garmin is unreachable, the query failed, or another query is using the login. |
 
+If a command fails, stdout is empty and stderr has one short message. For exit code 6, the message of a failed query tells the caller if it can try again:
+
+| Message | Try again |
+|---|---|
+| `Garmin is unreachable or sent no data. Try again later.` | Yes |
+| `Garmin has a server error. Try again later.` | Yes |
+| `Garmin has no data for this request. Do not try again.` | No |
+| `Garmin refused the request. Do not try again with the same arguments.` | No |
+
 ## Development
 
 The project uses [Poetry](https://python-poetry.org/) and [pytest](https://pytest.org/).
