@@ -3,8 +3,8 @@
 import pytest
 from garminconnect import GarminConnectAuthenticationError, GarminConnectConnectionError
 
-from garminconnect_cli.errors import CliError
-from garminconnect_cli.metrics.recovery import baseline, by_day, recovery
+from garminconnect_for_agents.errors import CliError
+from garminconnect_for_agents.metrics.recovery import baseline, by_day, recovery
 
 DAY = {"calendarDate": "2026-01-01"}
 

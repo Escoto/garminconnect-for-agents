@@ -1,13 +1,13 @@
-# python-garminconnect-cli
+# garminconnect-for-agents
 
-This project is a command line **wrapper around an existing library**: [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) by cyberjunky.
+This project gives LLM agents and scripts read-only access to Garmin Connect data. It is a command line **wrapper around an existing library**: [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) by cyberjunky.
 
 The library does all the work with Garmin Connect: the sign-in, the tokens, the requests and the responses. This project does not replace it, copy it or connect to Garmin in a different way. It is a pure proxy: it passes a call to the library and prints the result without changes. It adds only a small command line interface:
 
 - **A read-only proxy.** The commands call the library through a small proxy. The proxy passes a fixed list of read methods to the library and refuses all other methods. Thus, a command cannot change data in your Garmin account.
 - **JSON output**, so that scripts and LLM agents can read the results.
 - **Fixed exit codes**, so that a caller knows why a command failed.
-- **A few custom metrics.** The separate command `garminconnect-metrics` uses the proxy to read data and gives a short result. It does not change the results of the proxy.
+- **A few custom metrics.** The `metrics` command uses the proxy to read data and gives a short result. It does not change the results of the proxy.
 
 This project is not affiliated with Garmin or with python-garminconnect.
 
@@ -18,8 +18,8 @@ This is an early version. You can sign in, check the saved login, and read activ
 | Command | Available |
 |---|---|
 | `login`, `logout`, `status` | Yes |
-| `methods`, `get` | Yes, for the methods that the `methods` command prints |
-| `garminconnect-metrics` | Yes, five metrics |
+| `methods`, `call` | Yes, for the methods that the `methods` command prints |
+| `metrics` | Yes, five metrics |
 
 The [status page](docs/status.html) lists each method of the library, the open issues and the TODO list. GitHub shows the source of this page. To read the page, open the file in a browser.
 
@@ -28,7 +28,7 @@ The [status page](docs/status.html) lists each method of the library, the open i
 You need Python 3.12 or newer. The package is not on PyPI. Install it from GitHub in a virtual environment:
 
 ```text
-pip install git+https://github.com/Escoto/python-garminconnect-cli.git
+pip install git+https://github.com/Escoto/garminconnect-for-agents.git
 ```
 
 This also installs the `garminconnect` library.
@@ -38,13 +38,13 @@ This also installs the `garminconnect` library.
 Sign in one time. Run this command yourself in a terminal. It asks for your email, your password and, if necessary, an MFA code:
 
 ```text
-garminconnect-cli login
+garminconnect-for-agents login
 ```
 
 Then check the saved login:
 
 ```text
-garminconnect-cli status
+garminconnect-for-agents status
 ```
 
 ```json
@@ -59,28 +59,29 @@ The library saves the login in `~/.garminconnect/garmin_tokens.json`. The CLI do
 | `login --replace` | Sign in again. If the sign-in fails, the old login stays. |
 | `logout` | Delete the saved login from this computer. This does not cancel the login at Garmin. |
 | `status` | Check the saved login. |
-| `methods` | List the library methods that `get` can call. |
-| `get METHOD [ARG ...]` | Call one library method and print its result. |
+| `methods` | List the library methods that `call` can use. |
+| `call METHOD [ARG ...]` | Call one library method and print its result. |
+| `metrics METRIC [ARG ...]` | Calculate one [custom metric](#custom-metrics). |
 
 Run `login` and `logout` yourself. They stop if there is no interactive terminal, so that an LLM agent does not run them by accident.
 
-To read data, give `get` the name of a library method and its arguments:
+To read data, give `call` the name of a library method and its arguments:
 
 ```text
-garminconnect-cli get get_activities 0 5
-garminconnect-cli get get_activities_by_date 2026-01-01 2026-01-31 running
-garminconnect-cli get get_activity 12345678901
+garminconnect-for-agents call get_activities 0 5
+garminconnect-for-agents call get_activities_by_date 2026-01-01 2026-01-31 running
+garminconnect-for-agents call get_activity 12345678901
 ```
 
 - Give the arguments in the order of the library. The [status page](docs/status.html) lists them. Square brackets show an optional argument.
 - Write a boolean as `true` or `false`.
-- `get` does not accept arguments that the library accepts only by name, for example `metrics` of `get_training_load_activities`.
+- `call` does not accept arguments that the library accepts only by name, for example `metrics` of `get_training_load_activities`.
 - The output has the field names and units of the library.
 
 | Exit code | Meaning |
 |---|---|
 | 0 | The command was successful. |
-| 2 | The arguments are incorrect, or `get` does not permit the method. |
+| 2 | The arguments are incorrect, or `call` does not permit the method. |
 | 4 | There is no saved login, Garmin rejected the login, or `login` found a saved login. |
 | 5 | Garmin is limiting requests. Try again later. |
 | 6 | Garmin is unreachable, the query failed, or another query is using the login. |
@@ -96,15 +97,15 @@ If a command fails, stdout is empty and stderr has one short message. For exit c
 
 ## Custom metrics
 
-`get` prints the data of the library without changes. `garminconnect-metrics` uses the same saved login and read methods, but it selects fields, changes units and calculates values.
+`call` prints the data of the library without changes. `metrics` uses the same saved login and read methods, but it selects fields, changes units and calculates values.
 
 | Command | Result |
 |---|---|
-| `garminconnect-metrics activities START [END]` | One row for each activity, oldest first. |
-| `garminconnect-metrics activity ID` | The laps of one activity and the seconds in each heart rate and power zone. |
-| `garminconnect-metrics recovery START [END]` | One row for each day: HRV, resting heart rate, sleep, readiness, body battery and stress. |
-| `garminconnect-metrics baseline START END` | The mean and the number of measured days for each recovery value. |
-| `garminconnect-metrics performance [DAY]` | VO2 max and race times. Without a day, it gives the latest values. |
+| `garminconnect-for-agents metrics activities START [END]` | One row for each activity, oldest first. |
+| `garminconnect-for-agents metrics activity ID` | The laps of one activity and the seconds in each heart rate and power zone. |
+| `garminconnect-for-agents metrics recovery START [END]` | One row for each day: HRV, resting heart rate, sleep, readiness, body battery and stress. |
+| `garminconnect-for-agents metrics baseline START END` | The mean and the number of measured days for each recovery value. |
+| `garminconnect-for-agents metrics performance [DAY]` | VO2 max and race times. Without a day, it gives the latest values. |
 
 - Write a date as `YYYY-MM-DD`. If you do not give END, the metric uses only START.
 - The field names show the unit, for example `duration_min`, `distance_km` and `sleep_hours`.
@@ -128,7 +129,7 @@ The tests run offline. They do not use a Garmin account. Each source file has a 
 ## Report a problem
 
 - **Sign-in, missing data or changed Garmin responses:** [python-garminconnect issues](https://github.com/cyberjunky/python-garminconnect/issues).
-- **Commands, output or exit codes:** [issues for this repository](https://github.com/Escoto/python-garminconnect-cli/issues).
+- **Commands, output or exit codes:** [issues for this repository](https://github.com/Escoto/garminconnect-for-agents/issues).
 
 ## License
 

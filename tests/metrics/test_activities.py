@@ -3,8 +3,8 @@
 import pytest
 from garminconnect import GarminConnectConnectionError
 
-from garminconnect_cli.errors import CliError
-from garminconnect_cli.metrics.activities import activities, activity, activity_row, zones
+from garminconnect_for_agents.errors import CliError
+from garminconnect_for_agents.metrics.activities import activities, activity, activity_row, zones
 
 RUN = {
     "startTimeLocal": "2026-01-02 07:00:00",

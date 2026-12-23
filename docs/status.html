@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>python-garminconnect-cli: status and TODO</title>
+<title>garminconnect-for-agents: status and TODO</title>
 <style>
   :root {
     --text: #172B4D;
@@ -183,7 +183,7 @@
 </head>
 <body>
 <main class="page">
-<h1 class="title">python-garminconnect-cli: status and TODO</h1>
+<h1 class="title">garminconnect-for-agents: status and TODO</h1>
 <div class="byline"><div class="avatar">E</div><span>Created By Escoto</span></div>
 <div class="toc"><div class="toc-title">On this page</div><ol>
 <li><a href="#state">Current state</a></li><li><a href="#proxy">How the proxy works</a></li><li><a href="#usable">Methods that you can use</a></li><li><a href="#missing">Missing methods</a></li><li><a href="#scope">Methods that are not planned</a></li><li><a href="#issues">GitHub issues</a></li><li><a href="#todo">TODO</a></li><li><a href="#update">How to update this page</a></li>
@@ -191,11 +191,11 @@
 <h2 id="state">1. Current state</h2>
 <p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 23 December 2026, with library version 0.3.22.</p>
 <ul>
-<li>All five commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>get</code>.</li>
-<li>The separate command <code>garminconnect-metrics</code> has five custom metrics.</li>
-<li><code>get</code> can call <b>72 of the 309</b> read methods that are in scope. <b>237</b> methods are missing.</li>
+<li>All commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>call</code>.</li>
+<li>The <code>metrics</code> command has five custom metrics.</li>
+<li><code>call</code> can call <b>72 of the 309</b> read methods that are in scope. <b>237</b> methods are missing.</li>
 <li>Phase 1 is complete, with 71 methods. In phase 2, 1 of 238 methods is done.</li>
-<li>GitHub has <b>14 open issues</b> and 11 closed issues. The open issues only add missing read methods.</li>
+<li>GitHub has <b>14 open issues</b> and 12 closed issues. The open issues only add missing read methods.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
 <tr><td>Activities</td><td class="num">18</td><td class="num">22</td><td><div class="bar"><i style="width:45%"></i></div></td></tr>
@@ -219,9 +219,9 @@
 <svg viewBox="0 0 800 676" role="img" aria-label="A call goes from the caller through cli.py, commands.py and the read-only proxy to the python-garminconnect library and to Garmin. The result goes back without changes. The proxy refuses a method that is not in READS." fill="#172B4D" font-family="Segoe UI, Roboto, sans-serif"><defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0052CC"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00875A"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#BF2600"/></marker></defs>
 <rect x="12" y="100" width="776" height="318" rx="6" fill="#F4F5F7" stroke="#C1C7D0" stroke-dasharray="4 3"/><text x="24" y="120" font-size="12" font-weight="600" fill="#42526E">This project</text>
 <rect x="12" y="444" width="776" height="106" rx="6" fill="#F4F5F7" stroke="#C1C7D0" stroke-dasharray="4 3"/><text x="24" y="464" font-size="12" font-weight="600" fill="#42526E">The library: python-garminconnect</text>
-<rect x="180" y="10" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="34" text-anchor="middle" font-size="14" font-weight="600">Script or LLM agent</text><text x="340.0" y="53" text-anchor="middle" font-size="12" fill="#5E6C84">get get_sleep_data 2026-01-02</text>
+<rect x="180" y="10" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="34" text-anchor="middle" font-size="14" font-weight="600">Script or LLM agent</text><text x="340.0" y="53" text-anchor="middle" font-size="12" fill="#5E6C84">call get_sleep_data 2026-01-02</text>
 <rect x="180" y="128" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="152" text-anchor="middle" font-size="14" font-weight="600">cli.py</text><text x="340.0" y="171" text-anchor="middle" font-size="12" fill="#5E6C84">reads the command and its arguments</text>
-<rect x="180" y="236" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="260" text-anchor="middle" font-size="14" font-weight="600">commands.py: get()</text><text x="340.0" y="279" text-anchor="middle" font-size="12" fill="#5E6C84">changes text to a number or a boolean</text>
+<rect x="180" y="236" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="260" text-anchor="middle" font-size="14" font-weight="600">commands.py: call()</text><text x="340.0" y="279" text-anchor="middle" font-size="12" fill="#5E6C84">changes text to a number or a boolean</text>
 <rect x="180" y="344" width="320" height="56" rx="4" fill="#fff" stroke="#0052CC" stroke-width="2.5"/><text x="340.0" y="368" text-anchor="middle" font-size="14" font-weight="600">proxy.py: ReadOnlyGarmin</text><text x="340.0" y="387" text-anchor="middle" font-size="12" fill="#5E6C84">is the method in READS?</text>
 <rect x="180" y="476" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="500" text-anchor="middle" font-size="14" font-weight="600">garminconnect.Garmin</text><text x="340.0" y="519" text-anchor="middle" font-size="12" fill="#5E6C84">get_sleep_data() checks the date</text>
 <rect x="180" y="608" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="632" text-anchor="middle" font-size="14" font-weight="600">Garmin Connect</text><text x="340.0" y="651" text-anchor="middle" font-size="12" fill="#5E6C84">sends JSON data</text>
@@ -262,19 +262,20 @@
 <rect x="580" y="480" width="196" height="48" rx="4" fill="#FFEBE6" stroke="#BF2600"/><text x="678" y="500" text-anchor="middle" font-size="12" fill="#BF2600" font-weight="600">Exit code 2</text>
 <text x="678" y="517" text-anchor="middle" font-size="12" fill="#172B4D">incorrect date or ID</text>
 </svg>
-<figcaption>Blue arrows show the call. Green arrows show the result. Red boxes show where a call stops. <code>get()</code> calls the library with the method that it got from the proxy. The date is an example value.</figcaption>
+<figcaption>Blue arrows show the call. Green arrows show the result. Red boxes show where a call stops. <code>call()</code> calls the library with the method that it got from the proxy. The date is an example value.</figcaption>
 </figure>
 <h3>What occurs in each step</h3>
 <ol class="steps">
 <li><p><code>cli.py</code> reads the command. If the method name is not in <code>READS</code>, the CLI stops before it opens the login.</p></li>
-<li><p><code>get()</code> calls <code>open_session()</code>. This function locks the saved login, loads it and returns the proxy. Thus, a command never gets the library client directly.</p></li>
-<li><p><code>get()</code> asks the proxy for the method. The proxy looks in <code>READS</code> again. If the name is there, the proxy returns the method of the library.</p></li>
-<li><p><code>get()</code> reads the signature of the method. It changes text to a number or a boolean only if the library needs that type. Then it calls the method.</p></li>
+<li><p><code>call()</code> calls <code>open_session()</code>. This function locks the saved login, loads it and returns the proxy. Thus, a command never gets the library client directly.</p></li>
+<li><p><code>call()</code> asks the proxy for the method. The proxy looks in <code>READS</code> again. If the name is there, the proxy returns the method of the library.</p></li>
+<li><p><code>call()</code> reads the signature of the method. It changes text to a number or a boolean only if the library needs that type. Then it calls the method.</p></li>
 <li><p>The library checks the values, sends the request to Garmin and returns the result. The CLI prints this result as JSON.</p></li>
 </ol>
 <div class="panel ok"><div class="icon">✓</div><div class="body"><p><b>Summary.</b> The CLI has no function for each library method. To permit a method, add its name to <code>READS</code> in <code>proxy.py</code>.</p></div></div>
 <h3>Custom metrics</h3>
-<p>A metric is a function that uses the proxy. It reads data, does an operation and returns a short result. The library methods stay available through <code>get</code>. The proxy does not import the metrics.</p>
+<p>A metric is a function that uses the proxy. It reads data, does an operation and returns a short result. The library methods stay available through <code>call</code>. The proxy does not import the metrics.</p>
+<div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-for-agents metrics recovery 2026-01-01 2026-01-07</span></pre></div>
 <table><tr><th style="width:26%">Metric</th><th>Library methods</th><th>Result</th></tr>
 <tr><td><code>activities</code></td><td><code>get_activities_by_date</code></td><td>One row for each activity</td></tr>
 <tr><td><code>activity</code></td><td><code>get_activity_laps</code>, <code>get_activity_hr_in_timezones</code>, <code>get_activity_power_in_timezones</code></td><td>Laps and time in zones</td></tr>
@@ -289,9 +290,9 @@
 <tr><td>5</td><td>Garmin limits the requests. Try again later.</td></tr>
 <tr><td>6</td><td>Garmin is unreachable, the query failed, or a different command uses the login. The message tells the caller if it can try again.</td></tr></table>
 <h2 id="usable">3. Methods that you can use</h2>
-<p>These 72 methods operate with <code>get</code>. Each one returned exit code 0 with the live Garmin API. Square brackets show an optional argument.</p>
-<div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-cli get get_sleep_data 2026-01-02</span><span class="ln">garminconnect-cli get get_activities 0 5 running</span></pre></div>
-<div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>get</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li></ul><p>The library uses its default values.</p></div></div>
+<p>These 72 methods operate with <code>call</code>. Each one returned exit code 0 with the live Garmin API. Square brackets show an optional argument.</p>
+<div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-for-agents call get_sleep_data 2026-01-02</span><span class="ln">garminconnect-for-agents call get_activities 0 5 running</span></pre></div>
+<div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>call</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li></ul><p>The library uses its default values.</p></div></div>
 <h3>Activities (18)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>count_activities</code></td><td>none</td><td>Return total number of activities for the current user account</td></tr>
 <tr><td><code>get_activities</code></td><td><code>[start], [limit], [activitytype], [activitysubtype]</code></td><td>Return a page of activities, newest first, optionally filtered by type</td></tr>
@@ -376,10 +377,10 @@
 </table>
 
 <h2 id="missing">4. Missing methods</h2>
-<p>These 237 read methods are in scope, but they are not in <code>READS</code>. <code>get</code> refuses them. Select a group to see its methods.</p>
+<p>These 237 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
 <p>Three of these methods send a POST request, but they do not change data: <code>get_dog_stats</code>, <code>search_training_plans</code> and <code>calculate_nutrition_goals</code>.</p>
 <details><summary>Activities <span class="count">(22)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_activity_connect_iq_fields</code></td><td><code>activity_id</code></td><td>Return display info for the Connect IQ data fields of an activity</td></tr>
 <tr><td><code>get_activity_event_types</code></td><td>none</td><td>Return the activity event types (race, training, recreation, ...)</td></tr>
 <tr><td><code>get_activity_images</code></td><td><code>activity_id</code></td><td>Return the photos attached to an activity</td></tr>
@@ -405,7 +406,7 @@
 </table>
 </details>
 <details><summary>Daily health <span class="count">(50)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/10">#10</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_all_day_events</code></td><td><code>cdate</code></td><td>Return available daily events data 'cdate' format 'YYYY-MM-DD'. Includes autodetected activities, even if …</td></tr>
 <tr><td><code>get_body_battery_message</code></td><td>none</td><td>Return the data behind today's Body Battery message in the app</td></tr>
 <tr><td><code>get_calorie_summary</code></td><td><code>start, end, [current_date]</code></td><td>Return daily nutrition totals per meal with goals for a date range</td></tr>
@@ -459,7 +460,7 @@
 </table>
 </details>
 <details><summary>Metrics and performance <span class="count">(25)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/11">#11</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_acclimation_stats</code></td><td><code>start, end</code></td><td>Return SpO2 acclimation statistics over a date range</td></tr>
 <tr><td><code>get_activity_power_curve</code></td><td><code>activity_id</code></td><td>Return the power curve of one activity (empty without power data)</td></tr>
 <tr><td><code>get_biometric_stats</code></td><td><code>start, end, [aggregation], [user_first_day]</code></td><td>Return aggregated biometric statistics (weight, body fat, LT, ...) per period</td></tr>
@@ -488,7 +489,7 @@
 </table>
 </details>
 <details><summary>Body composition and blood pressure <span class="count">(12)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/12">#12</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_blood_pressure</code></td><td><code>startdate, [enddate]</code></td><td>Return blood pressure by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_blood_pressure_categories</code></td><td>none</td><td>Return the blood pressure categories used to classify readings</td></tr>
 <tr><td><code>get_blood_pressure_day</code></td><td><code>[cdate]</code></td><td>Return blood pressure readings for one day</td></tr>
@@ -504,7 +505,7 @@
 </table>
 </details>
 <details><summary>Training, calendar and courses <span class="count">(18)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/13">#13</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>convert_activity_to_course</code></td><td><code>activity_id</code></td><td>Return a course object built from an activity's track (not yet saved)</td></tr>
 <tr><td><code>get_active_training_plans</code></td><td><code>[cdate]</code></td><td>Return the training plans active on a date (<code>trainingPlanList</code>)</td></tr>
 <tr><td><code>get_adaptive_training_plan_by_id</code></td><td><code>plan_id</code></td><td>Return details for a specific adaptive training plan</td></tr>
@@ -526,7 +527,7 @@
 </table>
 </details>
 <details><summary>Workouts <span class="count">(10)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/14">#14</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/14">#14</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_next_scheduled_workout</code></td><td>none</td><td>Return the earliest upcoming scheduled workout (today or later)</td></tr>
 <tr><td><code>get_scheduled_workout_by_id</code></td><td><code>scheduled_workout_id</code></td><td>Return one scheduled workout</td></tr>
 <tr><td><code>get_scheduled_workouts</code></td><td><code>year, month</code></td><td>Return the scheduled workouts of a calendar month</td></tr>
@@ -540,7 +541,7 @@
 </table>
 </details>
 <details><summary>Profile and settings <span class="count">(11)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/15">#15</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/15">#15</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_consent_feature</code></td><td><code>feature_type</code></td><td>Return the account's consent record for one feature</td></tr>
 <tr><td><code>get_consent_text</code></td><td><code>[consent_type_id], [locale]</code></td><td>Return the text of a consent, including the version to agree to</td></tr>
 <tr><td><code>get_full_name</code></td><td>none</td><td>Return full name of the authenticated user</td></tr>
@@ -555,7 +556,7 @@
 </table>
 </details>
 <details><summary>Goals, badges and records <span class="count">(27)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/16">#16</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_active_adhoc_challenges</code></td><td>none</td><td>Return ad-hoc (friend) challenges that are still running</td></tr>
 <tr><td><code>get_adhoc_challenges</code></td><td><code>start, limit</code></td><td>Return adhoc challenges for the current user</td></tr>
 <tr><td><code>get_available_badge_challenges</code></td><td><code>start, limit</code></td><td>Return available badge challenges</td></tr>
@@ -586,7 +587,7 @@
 </table>
 </details>
 <details><summary>Gear <span class="count">(11)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/17">#17</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/17">#17</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_activity_gear</code></td><td><code>activity_id</code></td><td>Return the gear linked to an activity</td></tr>
 <tr><td><code>get_activity_gear_v2</code></td><td><code>activity_id</code></td><td>Return the gear linked to an activity (v2 endpoint)</td></tr>
 <tr><td><code>get_gear</code></td><td><code>userProfileNumber</code></td><td>Return the gear of a user profile number (legacy <code>filterGear</code> endpoint)</td></tr>
@@ -601,7 +602,7 @@
 </table>
 </details>
 <details><summary>Devices <span class="count">(15)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/18">#18</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/18">#18</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_active_devices</code></td><td>none</td><td>Return device info for the currently active devices</td></tr>
 <tr><td><code>get_all_devices</code></td><td>none</td><td>Return all registered devices including inactive ones</td></tr>
 <tr><td><code>get_device_alarms</code></td><td>none</td><td>Return the active alarms of all devices</td></tr>
@@ -620,7 +621,7 @@
 </table>
 </details>
 <details><summary>Nutrition <span class="count">(19)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/19">#19</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>calculate_nutrition_goals</code></td><td><code>weight_change_type, current_weight_grams, target_weight_grams, [weight_change_rate_grams], [activity_level], [active_daily_calories], [daily_calorie_goal], [macro_percentages], [as_of_date]</code></td><td>Return the calorie and macro goals Garmin recommends; nothing is saved</td></tr>
 <tr><td><code>get_custom_food</code></td><td><code>custom_food_id</code></td><td>Return one custom food by its <code>foodId</code></td></tr>
 <tr><td><code>get_custom_food_serving_units</code></td><td>none</td><td>Return the serving units a custom food can use</td></tr>
@@ -643,7 +644,7 @@
 </table>
 </details>
 <details><summary>Women&#x27;s health <span class="count">(6)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/20">#20</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/20">#20</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_menstrual_calendar_data</code></td><td><code>startdate, enddate</code></td><td>Return summaries of cycles that have days between startdate and enddate</td></tr>
 <tr><td><code>get_menstrual_cycle_summary</code></td><td><code>fordate</code></td><td>Return the menstrual cycle summary for <code>fordate</code></td></tr>
 <tr><td><code>get_menstrual_data_for_date</code></td><td><code>fordate, [today_date]</code></td><td>Return the menstrual day view for a date</td></tr>
@@ -653,7 +654,7 @@
 </table>
 </details>
 <details><summary>Dogs <span class="count">(6)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_dog</code></td><td><code>dog_id</code></td><td>Return one dog profile</td></tr>
 <tr><td><code>get_dog_activities_enabled</code></td><td>none</td><td>Return whether the dog activities feature is enabled</td></tr>
 <tr><td><code>get_dog_breeds</code></td><td>none</td><td>Return the dog breeds as a map of breed id to breed key</td></tr>
@@ -663,7 +664,7 @@
 </table>
 </details>
 <details><summary>Golf <span class="count">(5)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_golf_club_stats</code></td><td><code>[limit]</code></td><td>Return golf club names and statistics</td></tr>
 <tr><td><code>get_golf_scorecard</code></td><td><code>scorecard_id</code></td><td>Return golf scorecard detail by scorecard ID</td></tr>
 <tr><td><code>get_golf_shot_data</code></td><td><code>scorecard_id, [hole_numbers]</code></td><td>Return golf shot data for a scorecard and specific holes</td></tr>
@@ -851,38 +852,39 @@
 <h2 id="issues">6. GitHub issues</h2>
 <h3>Open (14)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">22 of 22</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">50 of 50</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">25 of 25</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/12">#12</a></td><td>Expose the phase 2 reads: body composition and blood pressure</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">12 of 12</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">18 of 18</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/14">#14</a></td><td>Expose the phase 2 reads: workouts</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">10 of 10</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/15">#15</a></td><td>Expose the phase 2 reads: profile and settings</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 12</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/16">#16</a></td><td>Expose the phase 2 reads: goals, badges and records</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">27 of 27</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/17">#17</a></td><td>Expose the phase 2 reads: gear</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 11</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/18">#18</a></td><td>Expose the phase 2 reads: devices</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">15 of 15</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/19">#19</a></td><td>Expose the phase 2 reads: nutrition</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">19 of 19</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/20">#20</a></td><td>Expose the phase 2 reads: women&#x27;s health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">22 of 22</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">50 of 50</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">25 of 25</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a></td><td>Expose the phase 2 reads: body composition and blood pressure</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">12 of 12</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">18 of 18</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/14">#14</a></td><td>Expose the phase 2 reads: workouts</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">10 of 10</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/15">#15</a></td><td>Expose the phase 2 reads: profile and settings</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 12</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a></td><td>Expose the phase 2 reads: goals, badges and records</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">27 of 27</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/17">#17</a></td><td>Expose the phase 2 reads: gear</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 11</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/18">#18</a></td><td>Expose the phase 2 reads: devices</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">15 of 15</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a></td><td>Expose the phase 2 reads: nutrition</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">19 of 19</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/20">#20</a></td><td>Expose the phase 2 reads: women&#x27;s health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
 </table>
-<h3>Closed (11)</h3>
+<h3>Closed (12)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/3">#3</a></td><td>Expose the phase 1 reads: daily health</td><td><span class="lozenge green">Done</span> Pull request 30</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a></td><td>Expose the phase 1 reads: metrics, body composition and profile</td><td><span class="lozenge green">Done</span> Pull request 32</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/5">#5</a></td><td>Add the activities command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/6">#6</a></td><td>Add the activity command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/7">#7</a></td><td>Add the recovery and baseline commands</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/8">#8</a></td><td>Add the performance command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/23">#23</a></td><td>Add a read-only proxy around the library client</td><td><span class="lozenge green">Done</span> Pull request 24</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td><td>Add custom metrics on top of the proxy</td><td><span class="lozenge green">Done</span> Pull request 34</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge green">Done</span> Pull request 33</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/3">#3</a></td><td>Expose the phase 1 reads: daily health</td><td><span class="lozenge green">Done</span> Pull request 30</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/4">#4</a></td><td>Expose the phase 1 reads: metrics, body composition and profile</td><td><span class="lozenge green">Done</span> Pull request 32</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/5">#5</a></td><td>Add the activities command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/6">#6</a></td><td>Add the activity command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/7">#7</a></td><td>Add the recovery and baseline commands</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/8">#8</a></td><td>Add the performance command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/23">#23</a></td><td>Add a read-only proxy around the library client</td><td><span class="lozenge green">Done</span> Pull request 24</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td><td>Add custom metrics on top of the proxy</td><td><span class="lozenge green">Done</span> Pull request 34</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge green">Done</span> Pull request 33</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/35">#35</a></td><td>Rename the project to garminconnect-for-agents and use one command</td><td><span class="lozenge green">Done</span> Pull request 36</td></tr>
 </table>
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
-<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a> to <a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a>)</h3><p>Add 237 methods in 14 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p><p>Two methods need more than this, because <code>get</code> sends these arguments as text:</p><ul><li><code>calculate_nutrition_goals</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/19">#19</a>) needs decimal numbers.</li><li><code>get_dog_stats</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a>) needs a list of IDs.</li></ul></li>
+<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 237 methods in 14 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p><p>Two methods need more than this, because <code>call</code> sends these arguments as text:</p><ul><li><code>calculate_nutrition_goals</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a>) needs decimal numbers.</li><li><code>get_dog_stats</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a>) needs a list of IDs.</li></ul></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
@@ -893,7 +895,7 @@
 <li><p>Remove the completed item from the TODO section.</p></li>
 <li><p>Change the date in section 1.</p></li>
 </ol>
-<div class="footer">Sources: <code>READS</code> in <code>src/garminconnect_cli/proxy.py</code>, the <a href="https://github.com/Escoto/python-garminconnect-cli/issues">GitHub issues</a> and garminconnect 0.3.22. The text in the Purpose columns comes from the library.</div>
+<div class="footer">Sources: <code>READS</code> in <code>src/garminconnect_for_agents/proxy.py</code>, the <a href="https://github.com/Escoto/garminconnect-for-agents/issues">GitHub issues</a> and garminconnect 0.3.22. The text in the Purpose columns comes from the library.</div>
 </main>
 </body>
 </html>

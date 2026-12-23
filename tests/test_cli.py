@@ -2,18 +2,19 @@
 
 import json
 import logging
-from argparse import Namespace
+import subprocess
+import sys
 from types import SimpleNamespace
 
 import garminconnect
 import pytest
 import requests
 
-from garminconnect_cli import cli, commands
-from garminconnect_cli.errors import EXIT_GARMIN, EXIT_USAGE
+from garminconnect_for_agents import cli, commands
+from garminconnect_for_agents.errors import EXIT_GARMIN, EXIT_USAGE
 
 
-@pytest.mark.parametrize("argv", [["made-up-secret"], ["status", "made-up-secret"], ["get", "made-up-secret"]])
+@pytest.mark.parametrize("argv", [["made-up-secret"], ["status", "made-up-secret"], ["call", "made-up-secret"]])
 def test_parser_error_hides_typed_text(capsys, argv):
     with pytest.raises(SystemExit) as stop:
         cli.main(argv)
@@ -26,14 +27,14 @@ def test_build_parser_selects_the_command(name):
     assert cli.build_parser().parse_args([name]).run is getattr(commands, name)
 
 
-def test_build_parser_reads_get():
-    args = cli.build_parser().parse_args(["get", "get_activities", "0", "5"])
-    assert (args.run, args.method, args.arguments) == (commands.get, "get_activities", ["0", "5"])
+def test_build_parser_reads_call():
+    args = cli.build_parser().parse_args(["call", "get_activities", "0", "5"])
+    assert (args.run, args.method, args.arguments) == (commands.call, "get_activities", ["0", "5"])
 
 
 def test_build_parser_refuses_a_method_that_is_not_permitted():
     with pytest.raises(SystemExit) as stop:
-        cli.build_parser().parse_args(["get", "delete_activity", "1"])
+        cli.build_parser().parse_args(["call", "delete_activity", "1"])
     assert stop.value.code == EXIT_USAGE
 
 
@@ -48,11 +49,9 @@ def test_build_parser_shows_both_versions(capsys):
     assert "(garminconnect " in capsys.readouterr().out
 
 
-def test_run_uses_the_name_of_the_parser(capsys):
-    parser = cli.Parser(prog="made-up")
-    parser.set_defaults(run=lambda args: Namespace().missing)
-    assert cli.run(parser, []) == EXIT_GARMIN
-    assert capsys.readouterr().err.startswith("made-up: ")
+def test_only_the_command_line_imports_the_metrics():
+    code = "import sys, garminconnect_for_agents.commands; sys.exit('garminconnect_for_agents.metrics' in sys.modules)"
+    assert subprocess.run([sys.executable, "-c", code]).returncode == 0
 
 
 def test_main_prints_json(client, saved_login, capsys):
@@ -61,7 +60,7 @@ def test_main_prints_json(client, saved_login, capsys):
 
 
 def test_main_prints_a_date_as_text(client, saved_login, capsys):
-    assert cli.main(["get", "today"]) == 0
+    assert cli.main(["call", "today"]) == 0
     assert json.loads(capsys.readouterr().out) == "2026-01-02"
 
 
@@ -99,7 +98,7 @@ def test_main_prints_only_our_message(saved_login, monkeypatch, capsys, failure,
         raise failure
 
     monkeypatch.setattr("garminconnect.client.Client.connectapi", fail)
-    assert cli.main(["get", "get_activity", "1"]) == EXIT_GARMIN
+    assert cli.main(["call", "get_activity", "1"]) == EXIT_GARMIN
     output = capsys.readouterr()
     assert output.out == ""
-    assert output.err == f"garminconnect-cli: {message}\n"
+    assert output.err == f"garminconnect-for-agents: {message}\n"

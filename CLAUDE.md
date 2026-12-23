@@ -1,4 +1,4 @@
-# python-garminconnect-cli
+# garminconnect-for-agents
 
 A read-only command line wrapper around the open-source library [python-garminconnect](https://github.com/cyberjunky/python-garminconnect). It prints JSON for scripts and LLM agents. The library does all the work with Garmin. Do not copy its code or connect to Garmin in a different way.
 
@@ -9,13 +9,13 @@ The core of this project is a pure proxy. A small `metrics` subpackage extends i
 | Path | Contents |
 |---|---|
 | `docs/status.html` | The status page: all library methods, their scope and status, the issues and the TODO list. Read it before you add a method. |
-| [GitHub issues](https://github.com/Escoto/python-garminconnect-cli/issues) | The work, in parts that fit one branch. |
-| `src/garminconnect_cli/cli.py` | The command line: arguments, output and exit. |
-| `src/garminconnect_cli/commands.py` | One function for each command. |
-| `src/garminconnect_cli/proxy.py` | The read-only proxy and `READS`, the list of permitted methods. |
-| `src/garminconnect_cli/errors.py` | The exit codes and error messages. |
-| `src/garminconnect_cli/session.py` | The saved login and its lock. |
-| `src/garminconnect_cli/metrics/` | The custom metrics and their command, `garminconnect-metrics`. |
+| [GitHub issues](https://github.com/Escoto/garminconnect-for-agents/issues) | The work, in parts that fit one branch. |
+| `src/garminconnect_for_agents/cli.py` | The command line: arguments, output and exit. |
+| `src/garminconnect_for_agents/commands.py` | One function for each command. |
+| `src/garminconnect_for_agents/proxy.py` | The read-only proxy and `READS`, the list of permitted methods. |
+| `src/garminconnect_for_agents/errors.py` | The exit codes and error messages. |
+| `src/garminconnect_for_agents/session.py` | The saved login and its lock. |
+| `src/garminconnect_for_agents/metrics/` | The custom metrics and the `metrics` command. |
 | `tests/` | Offline tests. `conftest.py` has the fake client. |
 | `.github/workflows/tests.yml` | Runs pytest on Ubuntu and Windows for each push. |
 
@@ -28,10 +28,10 @@ A command calls the proxy. The proxy calls the library. The library calls Garmin
 - To permit a method, add its name to `READS`. Do not write a function for each library method.
 - Print the result of the library without changes. Do not rename fields, convert units, combine calls or calculate values.
 - Do not check the values of arguments or add limits. The library does these checks.
-- `get` sends arguments by position. It changes text to a number or a boolean only if the signature of the library method needs that type. Do not add conversion rules for one method.
+- `call` sends arguments by position. It changes text to a number or a boolean only if the signature of the library method needs that type. Do not add conversion rules for one method.
 - The exceptions are `login`, `logout`, `status` and the login lock. They protect the saved login or make the CLI usable.
 - Do not copy functions from `garmin_query.py` in python-garminconnect-skill. That script does more than a proxy.
-- Only the metrics can change or combine data. The proxy must not import or need the metrics.
+- Only the metrics can change or combine data. Only `cli.py` imports the metrics. The proxy, the session and the other commands must not import or need them.
 - Keep the code minimal. If you think that a different pattern is necessary, ask the user first.
 
 ## Metrics
@@ -46,9 +46,9 @@ def new_metric(garmin, start, end):
     return result
 ```
 
-- Extend the library methods. Do not replace them. They stay available through `get`.
+- Extend the library methods. Do not replace them. They stay available through `call`.
 - The first argument is the proxy from `open_session()`. Thus, `READS` controls each call.
-- To add the command, add the function to `METRICS` in `metrics/main.py`.
+- To add the command, add the function to `METRICS` in `metrics/command.py`.
 - Use `attempt()` if a metric has more than one source. It keeps the other data if one source fails.
 - Return `None` for a missing value. Do not use zero or a different value in its place.
 - Callers use the field names. Do not change them without a request from the user.
@@ -59,7 +59,7 @@ def new_metric(garmin, start, end):
 ```text
 poetry install
 poetry run pytest
-poetry run garminconnect-cli status
+poetry run garminconnect-for-agents status
 ```
 
 If you work on Windows and Poetry is only in WSL, run these commands in WSL.
@@ -75,6 +75,7 @@ If you work on Windows and Poetry is only in WSL, run these commands in WSL.
 
 ## Code rules
 
+- The package, the command and the repository have the name `garminconnect-for-agents`.
 - Python 3.12 or newer. The only runtime dependency is `garminconnect`.
 - Query results are JSON on stdout. Messages go to stderr.
 - Exit codes: 0 success, 2 incorrect arguments, 4 no login or rejected login, 5 rate limit, 6 Garmin error or busy login.
@@ -85,7 +86,7 @@ If you work on Windows and Poetry is only in WSL, run these commands in WSL.
 
 ## Test rules
 
-- The test files have the same structure as the source files. For example, `src/garminconnect_cli/proxy.py` has `tests/test_proxy.py`. A subfolder in the source has the same subfolder in `tests/`.
+- The test files have the same structure as the source files. For example, `src/garminconnect_for_agents/proxy.py` has `tests/test_proxy.py`. A subfolder in the source has the same subfolder in `tests/`.
 - Each function has a test with its name, for example `test_describe` or `test_describe_hides_the_text`.
 - Tests run offline. Use the `client`, `home` and `saved_login` fixtures. Do not use the real home folder.
 - The fake client comes from the real class with `create_autospec`. Thus, a test fails if the library removes a method.

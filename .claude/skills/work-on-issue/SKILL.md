@@ -1,6 +1,6 @@
 ---
 name: work-on-issue
-description: Work on a GitHub issue of python-garminconnect-cli in its own branch, from the first read of the issue to a pull request. Use when the user asks to start, continue or finish an issue, or to expose a library method or command.
+description: Work on a GitHub issue of garminconnect-for-agents in its own branch, from the first read of the issue to a pull request. Use when the user asks to start, continue or finish an issue, or to expose a library method or command.
 ---
 
 # Work on an issue
