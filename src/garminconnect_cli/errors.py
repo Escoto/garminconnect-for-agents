@@ -3,6 +3,7 @@
 from garminconnect import (
     GarminConnectAuthenticationError,
     GarminConnectConnectionError,
+    GarminConnectNotFoundError,
     GarminConnectTooManyRequestsError,
 )
 
@@ -27,7 +28,13 @@ def describe(error: Exception) -> tuple[int, str]:
             return EXIT_AUTH, "Garmin rejected the login."
         case GarminConnectTooManyRequestsError():
             return EXIT_RATE, "Garmin is limiting requests. Try again later."
+        case GarminConnectNotFoundError():
+            return EXIT_GARMIN, "Garmin has no data for this request. Do not try again."
+        case GarminConnectConnectionError(response=None):
+            return EXIT_GARMIN, "Garmin is unreachable or sent no data. Try again later."
+        case GarminConnectConnectionError() if error.response.status_code < 500:
+            return EXIT_GARMIN, "Garmin refused the request. Do not try again with the same arguments."
         case GarminConnectConnectionError():
-            return EXIT_GARMIN, "Garmin is unreachable or the query failed."
+            return EXIT_GARMIN, "Garmin has a server error. Try again later."
         case _:
             return EXIT_GARMIN, f"The command failed ({type(error).__name__})."

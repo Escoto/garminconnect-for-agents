@@ -1,8 +1,12 @@
 """Tests for cli.py."""
 
 import json
+import logging
+from types import SimpleNamespace
 
+import garminconnect
 import pytest
+import requests
 
 from garminconnect_cli import cli, commands
 from garminconnect_cli.errors import EXIT_GARMIN, EXIT_USAGE
@@ -60,3 +64,34 @@ def test_main_returns_an_exit_code_for_an_error(client, saved_login, capsys, err
     output = capsys.readouterr()
     assert output.out == ""
     assert "private detail" not in output.err
+
+
+def api_error(status):
+    """Return the error that the library raises for an HTTP status."""
+    error = garminconnect.GarminConnectConnectionError(f"API Error {status} - private detail")
+    error.response = SimpleNamespace(status_code=status)
+    return error
+
+
+@pytest.mark.parametrize(
+    ("failure", "message"),
+    [
+        (api_error(503), "Garmin has a server error. Try again later."),
+        (api_error(404), "Garmin has no data for this request. Do not try again."),
+        (requests.ConnectionError("private detail"), "Garmin is unreachable or sent no data. Try again later."),
+    ],
+)
+def test_main_prints_only_our_message(saved_login, monkeypatch, capsys, failure, message):
+    # The real library handles the error. Without log handlers, Python prints log records to stderr.
+    monkeypatch.setattr(logging.root, "handlers", [])
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
+    monkeypatch.setattr(garminconnect.Garmin, "login", lambda self, folder: None)
+
+    def fail(*args, **kwargs):
+        raise failure
+
+    monkeypatch.setattr("garminconnect.client.Client.connectapi", fail)
+    assert cli.main(["get", "get_activity", "1"]) == EXIT_GARMIN
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert output.err == f"garminconnect-cli: {message}\n"

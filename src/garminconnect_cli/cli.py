@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import logging
 import sys
 from importlib.metadata import version
 from typing import NoReturn
@@ -48,6 +49,8 @@ def build_parser() -> Parser:
 def main(argv: list[str] | None = None) -> int:
     """Run one command and return its exit code."""
     args = build_parser().parse_args(argv)
+    # Without a handler, Python prints the log records of the library to stderr.
+    logging.getLogger().addHandler(logging.NullHandler())
     try:
         output = json.dumps(args.run(args), default=str)
     except KeyboardInterrupt:

@@ -1,5 +1,7 @@
 """Tests for errors.py."""
 
+from types import SimpleNamespace
+
 import garminconnect
 import pytest
 
@@ -29,3 +31,12 @@ def test_describe_hides_the_text_of_other_errors(error, code):
     result, message = describe(error("private detail"))
     assert result == code
     assert "private detail" not in message
+
+
+@pytest.mark.parametrize(("status", "text"), [(500, "Try again later"), (403, "Do not try again")])
+def test_describe_tells_if_the_caller_can_try_again(status, text):
+    error = garminconnect.GarminConnectConnectionError("private detail")
+    error.response = SimpleNamespace(status_code=status)
+    code, message = describe(error)
+    assert code == EXIT_GARMIN
+    assert text in message
