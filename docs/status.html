@@ -189,18 +189,18 @@
 <li><a href="#state">Current state</a></li><li><a href="#proxy">How the proxy works</a></li><li><a href="#usable">Methods that you can use</a></li><li><a href="#missing">Missing methods</a></li><li><a href="#scope">Methods that are not planned</a></li><li><a href="#issues">GitHub issues</a></li><li><a href="#todo">TODO</a></li><li><a href="#update">How to update this page</a></li>
 </ol></div>
 <h2 id="state">1. Current state</h2>
-<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 22 December 2026, with library version 0.3.22.</p>
+<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 23 December 2026, with library version 0.3.22.</p>
 <ul>
 <li>All five commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>get</code>.</li>
-<li><code>get</code> can call <b>48 of the 309</b> read methods that are in scope. <b>261</b> methods are missing.</li>
-<li>In phase 1, 47 of 71 methods are done. In phase 2, 1 of 238 methods is done.</li>
-<li>GitHub has <b>17 open issues</b> and 8 closed issues. Of the open issues, 15 only add missing read methods.</li>
+<li><code>get</code> can call <b>72 of the 309</b> read methods that are in scope. <b>237</b> methods are missing.</li>
+<li>Phase 1 is complete, with 71 methods. In phase 2, 1 of 238 methods is done.</li>
+<li>GitHub has <b>16 open issues</b> and 9 closed issues. Of the open issues, 14 only add missing read methods.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
 <tr><td>Activities</td><td class="num">18</td><td class="num">22</td><td><div class="bar"><i style="width:45%"></i></div></td></tr>
 <tr><td>Daily health</td><td class="num">27</td><td class="num">50</td><td><div class="bar"><i style="width:35%"></i></div></td></tr>
-<tr><td>Metrics and performance</td><td class="num">0</td><td class="num">46</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
-<tr><td>Body composition and blood pressure</td><td class="num">0</td><td class="num">15</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Metrics and performance</td><td class="num">21</td><td class="num">25</td><td><div class="bar"><i style="width:46%"></i></div></td></tr>
+<tr><td>Body composition and blood pressure</td><td class="num">3</td><td class="num">12</td><td><div class="bar"><i style="width:20%"></i></div></td></tr>
 <tr><td>Training, calendar and courses</td><td class="num">0</td><td class="num">18</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Workouts</td><td class="num">0</td><td class="num">10</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Profile and settings</td><td class="num">3</td><td class="num">11</td><td><div class="bar"><i style="width:21%"></i></div></td></tr>
@@ -211,7 +211,7 @@
 <tr><td>Women&#x27;s health</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Dogs</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Golf</td><td class="num">0</td><td class="num">5</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
-<tr><th>Total</th><th class="num">48</th><th class="num">261</th><th>16%</th></tr></table>
+<tr><th>Total</th><th class="num">72</th><th class="num">237</th><th>23%</th></tr></table>
 <h2 id="proxy">2. How the proxy works</h2>
 <p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
 <figure>
@@ -280,9 +280,9 @@
 <tr><td>5</td><td>Garmin limits the requests. Try again later.</td></tr>
 <tr><td>6</td><td>Garmin is unreachable, the query failed, or a different command uses the login.</td></tr></table>
 <h2 id="usable">3. Methods that you can use</h2>
-<p>These 48 methods operate with <code>get</code>. Each one returned exit code 0 with the live Garmin API. Square brackets show an optional argument.</p>
+<p>These 72 methods operate with <code>get</code>. Each one returned exit code 0 with the live Garmin API. Square brackets show an optional argument.</p>
 <div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-cli get get_sleep_data 2026-01-02</span><span class="ln">garminconnect-cli get get_activities 0 5 running</span></pre></div>
-<div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>get</code> sends arguments by position only. Thus, you cannot use <code>metrics</code> or <code>activitytype</code> with <code>get_training_load_activities</code>.</p></div></div>
+<div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>get</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li></ul><p>The library uses its default values.</p></div></div>
 <h3>Activities (18)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>count_activities</code></td><td>none</td><td>Return total number of activities for the current user account</td></tr>
 <tr><td><code>get_activities</code></td><td><code>[start], [limit], [activitytype], [activitysubtype]</code></td><td>Return a page of activities, newest first, optionally filtered by type</td></tr>
@@ -332,6 +332,34 @@
 <tr><td><code>get_week_average_resting_hr</code></td><td><code>[cdate]</code></td><td>Return the 7-day average resting heart rate as of <code>cdate</code></td></tr>
 <tr><td><code>get_weekly_stress</code></td><td><code>end, [weeks]</code></td><td>Fetch weekly stress aggregates</td></tr>
 </table>
+<h3>Metrics and performance (21)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_cycling_ftp</code></td><td>none</td><td>Return cycling Functional Threshold Power (FTP) information</td></tr>
+<tr><td><code>get_daily_training_status</code></td><td><code>cdate</code></td><td>Return the training status for a single day for the current user</td></tr>
+<tr><td><code>get_endurance_score</code></td><td><code>startdate, [enddate], [aggregation]</code></td><td>Return endurance score by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'. Using a …</td></tr>
+<tr><td><code>get_fitness_age_details</code></td><td><code>[cdate]</code></td><td>Return Fitness Age with its components and achievable targets</td></tr>
+<tr><td><code>get_functional_threshold_power_range</code></td><td><code>start, end, [sport], [aggregation]</code></td><td>Return historic functional threshold power for a Garmin sport</td></tr>
+<tr><td><code>get_heart_rate_zones</code></td><td>none</td><td>Return configured heart rate zones for all sport profiles</td></tr>
+<tr><td><code>get_hill_score</code></td><td><code>startdate, [enddate]</code></td><td>Return hill score by day from 'startdate' format 'YYYY-MM-DD' to enddate 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_lactate_threshold</code></td><td><code>[latest], [start_date], [end_date], [aggregation]</code></td><td>Return running lactate threshold information, including heart rate, power, and speed</td></tr>
+<tr><td><code>get_max_metrics</code></td><td><code>cdate</code></td><td>Return available max metric data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_max_metrics_latest</code></td><td><code>[cdate]</code></td><td>Return the latest VO2 max record as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_max_metrics_range</code></td><td><code>start, end, [aggregation], [sport]</code></td><td>Return max metric data for a date range ('start'/'end' format 'YYYY-MM-DD')</td></tr>
+<tr><td><code>get_morning_training_readiness</code></td><td><code>cdate</code></td><td>Return morning training readiness data for current user</td></tr>
+<tr><td><code>get_power_zones</code></td><td>none</td><td>Return configured power zones for all supported sports</td></tr>
+<tr><td><code>get_race_predictions</code></td><td><code>[startdate], [enddate], [_type]</code></td><td>Return race predictions for the 5k, 10k, half marathon and marathon</td></tr>
+<tr><td><code>get_running_tolerance</code></td><td><code>startdate, enddate, [aggregation]</code></td><td>Return running tolerance data for date range</td></tr>
+<tr><td><code>get_stamina_curve</code></td><td><code>[cdate], [sport_type]</code></td><td>Return the latest stamina curve for <code>sport_type</code> (<code>running</code>/<code>cycling</code>)</td></tr>
+<tr><td><code>get_training_four_week_load_balance</code></td><td><code>cdate</code></td><td>Return training load balance (load focus) data for the current user</td></tr>
+<tr><td><code>get_training_readiness</code></td><td><code>cdate</code></td><td>Return training readiness data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_training_readiness_range</code></td><td><code>start, end</code></td><td>Return training readiness entries for a date range</td></tr>
+<tr><td><code>get_training_status</code></td><td><code>cdate</code></td><td>Return training status data for current user</td></tr>
+<tr><td><code>get_weekly_training_status</code></td><td><code>start, end</code></td><td>Return the weekly training status / load history for a date range</td></tr>
+</table>
+<h3>Body composition and blood pressure (3)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_body_composition</code></td><td><code>startdate, [enddate]</code></td><td>Return available body composition data for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_latest_weight</code></td><td><code>[cdate]</code></td><td>Return the most recent weigh-in as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_weigh_ins</code></td><td><code>startdate, enddate</code></td><td>Get weigh-ins between startdate and enddate using format 'YYYY-MM-DD'</td></tr>
+</table>
 <h3>Profile and settings (3)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_unit_system</code></td><td>none</td><td>Return the user's unit system (e.g</td></tr>
 <tr><td><code>get_user_timezone</code></td><td>none</td><td>Return the IANA timezone name from the user's Garmin profile</td></tr>
@@ -339,7 +367,7 @@
 </table>
 
 <h2 id="missing">4. Missing methods</h2>
-<p>These 261 read methods are in scope, but they are not in <code>READS</code>. <code>get</code> refuses them. Select a group to see its methods.</p>
+<p>These 237 read methods are in scope, but they are not in <code>READS</code>. <code>get</code> refuses them. Select a group to see its methods.</p>
 <p>Three of these methods send a POST request, but they do not change data: <code>get_dog_stats</code>, <code>search_training_plans</code> and <code>calculate_nutrition_goals</code>.</p>
 <details><summary>Activities <span class="count">(22)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
@@ -421,30 +449,7 @@
 <tr><td><code>get_weekly_wellness_stats</code></td><td><code>start, end, [metric_ids]</code></td><td>Return weekly wellness metrics (default: resting heart rate, id 60)</td></tr>
 </table>
 </details>
-<details><summary>Metrics and performance <span class="count">(46)</span></summary>
-<h3>Phase 1, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
-<tr><td><code>get_cycling_ftp</code></td><td>none</td><td>Return cycling Functional Threshold Power (FTP) information</td></tr>
-<tr><td><code>get_daily_training_status</code></td><td><code>cdate</code></td><td>Return the training status for a single day for the current user</td></tr>
-<tr><td><code>get_endurance_score</code></td><td><code>startdate, [enddate], [aggregation]</code></td><td>Return endurance score by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'. Using a …</td></tr>
-<tr><td><code>get_fitness_age_details</code></td><td><code>[cdate]</code></td><td>Return Fitness Age with its components and achievable targets</td></tr>
-<tr><td><code>get_functional_threshold_power_range</code></td><td><code>start, end, [sport], [aggregation]</code></td><td>Return historic functional threshold power for a Garmin sport</td></tr>
-<tr><td><code>get_heart_rate_zones</code></td><td>none</td><td>Return configured heart rate zones for all sport profiles</td></tr>
-<tr><td><code>get_hill_score</code></td><td><code>startdate, [enddate]</code></td><td>Return hill score by day from 'startdate' format 'YYYY-MM-DD' to enddate 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_lactate_threshold</code></td><td><code>[latest], [start_date], [end_date], [aggregation]</code></td><td>Return running lactate threshold information, including heart rate, power, and speed</td></tr>
-<tr><td><code>get_max_metrics</code></td><td><code>cdate</code></td><td>Return available max metric data for 'cdate' format 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_max_metrics_latest</code></td><td><code>[cdate]</code></td><td>Return the latest VO2 max record as of <code>cdate</code> (default today)</td></tr>
-<tr><td><code>get_max_metrics_range</code></td><td><code>start, end, [aggregation], [sport]</code></td><td>Return max metric data for a date range ('start'/'end' format 'YYYY-MM-DD')</td></tr>
-<tr><td><code>get_morning_training_readiness</code></td><td><code>cdate</code></td><td>Return morning training readiness data for current user</td></tr>
-<tr><td><code>get_power_zones</code></td><td>none</td><td>Return configured power zones for all supported sports</td></tr>
-<tr><td><code>get_race_predictions</code></td><td><code>[startdate], [enddate], [_type]</code></td><td>Return race predictions for the 5k, 10k, half marathon and marathon</td></tr>
-<tr><td><code>get_running_tolerance</code></td><td><code>startdate, enddate, [aggregation]</code></td><td>Return running tolerance data for date range</td></tr>
-<tr><td><code>get_stamina_curve</code></td><td><code>[cdate], [sport_type]</code></td><td>Return the latest stamina curve for <code>sport_type</code> (<code>running</code>/<code>cycling</code>)</td></tr>
-<tr><td><code>get_training_four_week_load_balance</code></td><td><code>cdate</code></td><td>Return training load balance (load focus) data for the current user</td></tr>
-<tr><td><code>get_training_readiness</code></td><td><code>cdate</code></td><td>Return training readiness data for 'cdate' format 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_training_readiness_range</code></td><td><code>start, end</code></td><td>Return training readiness entries for a date range</td></tr>
-<tr><td><code>get_training_status</code></td><td><code>cdate</code></td><td>Return training status data for current user</td></tr>
-<tr><td><code>get_weekly_training_status</code></td><td><code>start, end</code></td><td>Return the weekly training status / load history for a date range</td></tr>
-</table>
+<details><summary>Metrics and performance <span class="count">(25)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/11">#11</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_acclimation_stats</code></td><td><code>start, end</code></td><td>Return SpO2 acclimation statistics over a date range</td></tr>
 <tr><td><code>get_activity_power_curve</code></td><td><code>activity_id</code></td><td>Return the power curve of one activity (empty without power data)</td></tr>
@@ -473,12 +478,7 @@
 <tr><td><code>get_stamina_curve_change</code></td><td><code>start, end</code></td><td>Return the earliest and latest stamina curves within a date range</td></tr>
 </table>
 </details>
-<details><summary>Body composition and blood pressure <span class="count">(15)</span></summary>
-<h3>Phase 1, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
-<tr><td><code>get_body_composition</code></td><td><code>startdate, [enddate]</code></td><td>Return available body composition data for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_latest_weight</code></td><td><code>[cdate]</code></td><td>Return the most recent weigh-in as of <code>cdate</code> (default today)</td></tr>
-<tr><td><code>get_weigh_ins</code></td><td><code>startdate, enddate</code></td><td>Get weigh-ins between startdate and enddate using format 'YYYY-MM-DD'</td></tr>
-</table>
+<details><summary>Body composition and blood pressure <span class="count">(12)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/python-garminconnect-cli/issues/12">#12</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_blood_pressure</code></td><td><code>startdate, [enddate]</code></td><td>Return blood pressure by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_blood_pressure_categories</code></td><td>none</td><td>Return the blood pressure categories used to classify readings</td></tr>
@@ -840,10 +840,9 @@
 
 <p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
 <h2 id="issues">6. GitHub issues</h2>
-<h3>Open (17)</h3><p>The table shows the issues in the recommended order.</p>
+<h3>Open (16)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge red">Do next</span></td><td class="num">–</td></tr>
-<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a></td><td>Expose the phase 1 reads: metrics, body composition and profile</td><td><span class="lozenge blue">Phase 1</span></td><td class="num">24 of 26</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">22 of 22</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">50 of 50</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">25 of 25</td></tr>
@@ -860,11 +859,12 @@
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td><td>Add an optional metrics layer on top of the proxy</td><td><span class="lozenge grey">Later</span></td><td class="num">–</td></tr>
 </table>
-<h3>Closed (8)</h3>
+<h3>Closed (9)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/3">#3</a></td><td>Expose the phase 1 reads: daily health</td><td><span class="lozenge green">Done</span> Pull request 30</td></tr>
+<tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a></td><td>Expose the phase 1 reads: metrics, body composition and profile</td><td><span class="lozenge green">Done</span> Pull request 32</td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/5">#5</a></td><td>Add the activities command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/6">#6</a></td><td>Add the activity command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/python-garminconnect-cli/issues/7">#7</a></td><td>Add the recovery and baseline commands</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a></td></tr>
@@ -874,9 +874,8 @@
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
 <li><h3>☐ 1. Give agents a clear error message (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/29">#29</a>)</h3><p>If Garmin has a server error, the library prints a traceback. An agent needs one short message that tells it if it can try again. Do this first, because it has an effect on all methods.</p><p><b>Decision:</b> Use one exit code with different messages, or use more exit codes?</p></li>
-<li><h3>☐ 2. Complete phase 1 (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/4">#4</a>)</h3><p>Add 24 methods for metrics and body composition. The garmin-connect skill uses these methods now. <code>get_unit_system</code> and <code>get_user_timezone</code> are also in this issue, but they are done.</p><p><b>Decision:</b> <code>get_lactate_threshold</code> and <code>get_functional_threshold_power_range</code> have optional arguments that the library accepts only by name. Does a caller need them?</p></li>
-<li><h3>☐ 3. Add the phase 2 reads (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a> to <a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a>)</h3><p>Add 237 methods in 14 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p><p>Two methods need more than this, because <code>get</code> sends these arguments as text:</p><ul><li><code>calculate_nutrition_goals</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/19">#19</a>) needs decimal numbers.</li><li><code>get_dog_stats</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a>) needs a list of IDs.</li></ul></li>
-<li class="last"><h3>☐ 4. Discuss the metrics layer (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a>)</h3><p>This layer changes and combines data for Coach Claudio, so it is not part of the proxy. Start it only after the proxy is complete.</p><p>The planned commands are <code>activities</code>, <code>activity</code>, <code>recovery</code>, <code>baseline</code> and <code>performance</code>.</p><p><b>Decisions:</b> Does the layer belong in this project? Which fields does Coach Claudio use?</p></li>
+<li><h3>☐ 2. Add the phase 2 reads (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/9">#9</a> to <a href="https://github.com/Escoto/python-garminconnect-cli/issues/22">#22</a>)</h3><p>Add 237 methods in 14 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p><p>Two methods need more than this, because <code>get</code> sends these arguments as text:</p><ul><li><code>calculate_nutrition_goals</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/19">#19</a>) needs decimal numbers.</li><li><code>get_dog_stats</code> (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/21">#21</a>) needs a list of IDs.</li></ul></li>
+<li class="last"><h3>☐ 3. Discuss the metrics layer (<a href="https://github.com/Escoto/python-garminconnect-cli/issues/26">#26</a>)</h3><p>This layer changes and combines data for Coach Claudio, so it is not part of the proxy. Start it only after the proxy is complete.</p><p>The planned commands are <code>activities</code>, <code>activity</code>, <code>recovery</code>, <code>baseline</code> and <code>performance</code>.</p><p><b>Decisions:</b> Does the layer belong in this project? Which fields does Coach Claudio use?</p></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
