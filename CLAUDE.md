@@ -2,7 +2,7 @@
 
 A read-only command line wrapper around the open-source library [python-garminconnect](https://github.com/cyberjunky/python-garminconnect). It prints JSON for scripts and LLM agents. The library does all the work with Garmin. Do not copy its code or connect to Garmin in a different way.
 
-This project is a pure proxy. Add functionality only when it is really required. The library already has the functionality.
+The core of this project is a pure proxy. A small `metrics` subpackage extends it with custom metrics. Add functionality only when it is really required. The library already has most of the functionality.
 
 ## Where to find things
 
@@ -15,6 +15,7 @@ This project is a pure proxy. Add functionality only when it is really required.
 | `src/garminconnect_cli/proxy.py` | The read-only proxy and `READS`, the list of permitted methods. |
 | `src/garminconnect_cli/errors.py` | The exit codes and error messages. |
 | `src/garminconnect_cli/session.py` | The saved login and its lock. |
+| `src/garminconnect_cli/metrics/` | The custom metrics and their command, `garminconnect-metrics`. |
 | `tests/` | Offline tests. `conftest.py` has the fake client. |
 | `.github/workflows/tests.yml` | Runs pytest on Ubuntu and Windows for each push. |
 
@@ -30,8 +31,28 @@ A command calls the proxy. The proxy calls the library. The library calls Garmin
 - `get` sends arguments by position. It changes text to a number or a boolean only if the signature of the library method needs that type. Do not add conversion rules for one method.
 - The exceptions are `login`, `logout`, `status` and the login lock. They protect the saved login or make the CLI usable.
 - Do not copy functions from `garmin_query.py` in python-garminconnect-skill. That script does more than a proxy.
-- A layer that changes or combines data is a different task. See [issue 26](https://github.com/Escoto/python-garminconnect-cli/issues/26). The proxy must not import or need it.
+- Only the metrics can change or combine data. The proxy must not import or need the metrics.
 - Keep the code minimal. If you think that a different pattern is necessary, ask the user first.
+
+## Metrics
+
+A metric is a plain function. It gets data through the proxy, does its operation and returns the result:
+
+```python
+def new_metric(garmin, start, end):
+    """Say in one sentence what the metric gives."""
+    data = garmin.get_library_method(start, end)
+    result = ...  # the operation
+    return result
+```
+
+- Extend the library methods. Do not replace them. They stay available through `get`.
+- The first argument is the proxy from `open_session()`. Thus, `READS` controls each call.
+- To add the command, add the function to `METRICS` in `metrics/main.py`.
+- Use `attempt()` if a metric has more than one source. It keeps the other data if one source fails.
+- Return `None` for a missing value. Do not use zero or a different value in its place.
+- Callers use the field names. Do not change them without a request from the user.
+- Add a metric only when a caller needs it.
 
 ## Commands
 

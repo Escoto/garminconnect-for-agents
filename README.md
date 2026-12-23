@@ -7,6 +7,7 @@ The library does all the work with Garmin Connect: the sign-in, the tokens, the 
 - **A read-only proxy.** The commands call the library through a small proxy. The proxy passes a fixed list of read methods to the library and refuses all other methods. Thus, a command cannot change data in your Garmin account.
 - **JSON output**, so that scripts and LLM agents can read the results.
 - **Fixed exit codes**, so that a caller knows why a command failed.
+- **A few custom metrics.** The separate command `garminconnect-metrics` uses the proxy to read data and gives a short result. It does not change the results of the proxy.
 
 This project is not affiliated with Garmin or with python-garminconnect.
 
@@ -18,6 +19,7 @@ This is an early version. You can sign in, check the saved login, and read activ
 |---|---|
 | `login`, `logout`, `status` | Yes |
 | `methods`, `get` | Yes, for the methods that the `methods` command prints |
+| `garminconnect-metrics` | Yes, five metrics |
 
 The [status page](docs/status.html) lists each method of the library, the open issues and the TODO list. GitHub shows the source of this page. To read the page, open the file in a browser.
 
@@ -91,6 +93,26 @@ If a command fails, stdout is empty and stderr has one short message. For exit c
 | `Garmin has a server error. Try again later.` | Yes |
 | `Garmin has no data for this request. Do not try again.` | No |
 | `Garmin refused the request. Do not try again with the same arguments.` | No |
+
+## Custom metrics
+
+`get` prints the data of the library without changes. `garminconnect-metrics` uses the same saved login and read methods, but it selects fields, changes units and calculates values.
+
+| Command | Result |
+|---|---|
+| `garminconnect-metrics activities START [END]` | One row for each activity, oldest first. |
+| `garminconnect-metrics activity ID` | The laps of one activity and the seconds in each heart rate and power zone. |
+| `garminconnect-metrics recovery START [END]` | One row for each day: HRV, resting heart rate, sleep, readiness, body battery and stress. |
+| `garminconnect-metrics baseline START END` | The mean and the number of measured days for each recovery value. |
+| `garminconnect-metrics performance [DAY]` | VO2 max and race times. Without a day, it gives the latest values. |
+
+- Write a date as `YYYY-MM-DD`. If you do not give END, the metric uses only START.
+- The field names show the unit, for example `duration_min`, `distance_km` and `sleep_hours`.
+- `null` means that Garmin has no value. It does not mean zero.
+- `errors` lists each source that failed. The other values are still correct. If all sources fail, the exit code is 6.
+- `morning_readiness` is the value after the user wakes up. `readiness` is the latest value of the day. If there is no morning value, `morning_readiness` is `null`.
+- `vo2_max` is the newest value on or before the day, with its date and its sport. If you give a day, the metric looks back 90 days.
+- If an activity is not valid, `activities` does not include it and writes a warning to stderr.
 
 ## Development
 

@@ -2,6 +2,7 @@
 
 import json
 import logging
+from argparse import Namespace
 from types import SimpleNamespace
 
 import garminconnect
@@ -45,6 +46,13 @@ def test_build_parser_shows_both_versions(capsys):
         cli.build_parser().parse_args(["--version"])
     assert stop.value.code == 0
     assert "(garminconnect " in capsys.readouterr().out
+
+
+def test_run_uses_the_name_of_the_parser(capsys):
+    parser = cli.Parser(prog="made-up")
+    parser.set_defaults(run=lambda args: Namespace().missing)
+    assert cli.run(parser, []) == EXIT_GARMIN
+    assert capsys.readouterr().err.startswith("made-up: ")
 
 
 def test_main_prints_json(client, saved_login, capsys):

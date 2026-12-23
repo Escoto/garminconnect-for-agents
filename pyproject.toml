@@ -16,6 +16,7 @@ Repository = "https://github.com/Escoto/python-garminconnect-cli"
 
 [project.scripts]
 garminconnect-cli = "garminconnect_cli.cli:main"
+garminconnect-metrics = "garminconnect_cli.metrics.main:main"
 
 [dependency-groups]
 dev = ["pytest (>=8.4)"]

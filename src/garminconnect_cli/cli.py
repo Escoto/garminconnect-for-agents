@@ -46,9 +46,9 @@ def build_parser() -> Parser:
     return parser
 
 
-def main(argv: list[str] | None = None) -> int:
-    """Run one command and return its exit code."""
-    args = build_parser().parse_args(argv)
+def run(parser: Parser, argv: list[str] | None) -> int:
+    """Run one command of the parser and return its exit code."""
+    args = parser.parse_args(argv)
     # Without a handler, Python prints the log records of the library to stderr.
     logging.getLogger().addHandler(logging.NullHandler())
     try:
@@ -57,7 +57,12 @@ def main(argv: list[str] | None = None) -> int:
         return 130
     except Exception as error:
         code, message = describe(error)
-        print(f"garminconnect-cli: {message}", file=sys.stderr)
+        print(f"{parser.prog}: {message}", file=sys.stderr)
         return code
     print(output)
     return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run one command of garminconnect-cli and return its exit code."""
+    return run(build_parser(), argv)
