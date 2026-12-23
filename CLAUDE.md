@@ -18,6 +18,7 @@ The core of this project is a pure proxy. A small `metrics` subpackage extends i
 | `src/garminconnect_for_agents/metrics/` | The custom metrics and the `metrics` command. |
 | `tests/` | Offline tests. `conftest.py` has the fake client. |
 | `.github/workflows/tests.yml` | Runs pytest on Ubuntu and Windows for each push. |
+| `.github/workflows/publish.yml` | Publishes the package on PyPI for each version tag. |
 
 ## Design
 
@@ -96,6 +97,17 @@ If you work on Windows and Poetry is only in WSL, run these commands in WSL.
 - Write all documentation in ASD-STE100 Simplified Technical English. This includes the README, this file, `docs/status.html`, docstrings and issues.
 - Use short sentences, the active voice and one word for each thing.
 - When a rule or requirement changes, update this file in the same branch.
+
+## Release a version
+
+Release a version only when the user asks. A version on PyPI is public, and you cannot use its number again.
+
+1. Set `version` in `pyproject.toml`. Merge this change into `main`.
+2. Make sure that the Tests workflow passes on `main`.
+3. Add the tag `v<version>` to that commit and push the tag. The Publish workflow does the other steps.
+4. Install the new version from PyPI and run `status`.
+
+The workflow uses the trusted publisher of PyPI. Do not add a PyPI password or token to the repository. PyPI also shows the README, so use full links in it.
 
 ## Work on an issue
 

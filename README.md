@@ -21,17 +21,21 @@ This is an early version. You can sign in, check the saved login, and read activ
 | `methods`, `call` | Yes, for the methods that the `methods` command prints |
 | `metrics` | Yes, five metrics |
 
-The [status page](docs/status.html) lists each method of the library, the open issues and the TODO list. GitHub shows the source of this page. To read the page, open the file in a browser.
+The [status page](https://github.com/Escoto/garminconnect-for-agents/blob/main/docs/status.html) lists each method of the library, the open issues and the TODO list. GitHub shows the source of this page. To read the page, open the file in a browser.
 
 ## Install
 
-You need Python 3.12 or newer. The package is not on PyPI. Install it from GitHub in a virtual environment:
+You need Python 3.12 or newer. Install the package in a virtual environment:
 
 ```text
-pip install git+https://github.com/Escoto/garminconnect-for-agents.git
+pip install garminconnect-for-agents
 ```
 
-This also installs the `garminconnect` library.
+This also installs the `garminconnect` library. If you use [uv](https://docs.astral.sh/uv/), you can run a command without an installation:
+
+```text
+uvx garminconnect-for-agents status
+```
 
 ## Use
 
@@ -73,7 +77,7 @@ garminconnect-for-agents call get_activities_by_date 2026-01-01 2026-01-31 runni
 garminconnect-for-agents call get_activity 12345678901
 ```
 
-- Give the arguments in the order of the library. The [status page](docs/status.html) lists them. Square brackets show an optional argument.
+- Give the arguments in the order of the library. The [status page](https://github.com/Escoto/garminconnect-for-agents/blob/main/docs/status.html) lists them. Square brackets show an optional argument.
 - Write a boolean as `true` or `false`.
 - `call` does not accept arguments that the library accepts only by name, for example `metrics` of `get_training_load_activities`.
 - The output has the field names and units of the library.
@@ -133,4 +137,4 @@ The tests run offline. They do not use a Garmin account. Each source file has a 
 
 ## License
 
-MIT. See [LICENSE](LICENSE). python-garminconnect also has the MIT license.
+MIT. See [LICENSE](https://github.com/Escoto/garminconnect-for-agents/blob/main/LICENSE). python-garminconnect also has the MIT license.
