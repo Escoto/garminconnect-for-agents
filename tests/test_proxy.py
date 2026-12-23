@@ -3,7 +3,7 @@
 import garminconnect
 import pytest
 
-from garminconnect_cli.proxy import READS, ReadOnlyGarmin
+from garminconnect_for_agents.proxy import READS, ReadOnlyGarmin
 
 
 def test_reads_exist_in_the_library():

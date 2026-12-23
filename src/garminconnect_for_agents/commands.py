@@ -92,7 +92,7 @@ def convert(method: Callable[..., Any], texts: list[str]) -> list[Any]:
     ]
 
 
-def get(args: Namespace) -> Any:
+def call(args: Namespace) -> Any:
     """Call one permitted library method and return its result without changes."""
     with open_session() as garmin:
         method = getattr(garmin, args.method)

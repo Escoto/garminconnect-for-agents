@@ -4,9 +4,9 @@ import os
 
 import pytest
 
-from garminconnect_cli import session
-from garminconnect_cli.errors import EXIT_AUTH, EXIT_GARMIN, CliError
-from garminconnect_cli.proxy import ReadOnlyGarmin
+from garminconnect_for_agents import session
+from garminconnect_for_agents.errors import EXIT_AUTH, EXIT_GARMIN, CliError
+from garminconnect_for_agents.proxy import ReadOnlyGarmin
 
 
 def test_token_folder(home):

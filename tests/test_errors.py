@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import garminconnect
 import pytest
 
-from garminconnect_cli.errors import EXIT_AUTH, EXIT_GARMIN, EXIT_RATE, CliError, describe
+from garminconnect_for_agents.errors import EXIT_AUTH, EXIT_GARMIN, EXIT_RATE, CliError, describe
 
 
 def test_cli_error_init_keeps_the_code_and_message():

@@ -2,7 +2,7 @@
 
 from garminconnect import GarminConnectConnectionError
 
-from garminconnect_cli.metrics.performance import as_rows, latest_vo2_max, performance
+from garminconnect_for_agents.metrics.performance import as_rows, latest_vo2_max, performance
 
 RACE = {"calendarDate": "2026-01-02", "time5K": 1500, "time10K": 3200}
 

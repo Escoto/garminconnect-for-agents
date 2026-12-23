@@ -2,7 +2,7 @@
 
 import pytest
 
-from garminconnect_cli.proxy import ReadOnlyGarmin
+from garminconnect_for_agents.proxy import ReadOnlyGarmin
 
 
 @pytest.fixture

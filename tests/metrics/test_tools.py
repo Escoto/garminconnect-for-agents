@@ -3,8 +3,8 @@
 import pytest
 from garminconnect import GarminConnectConnectionError, GarminConnectTooManyRequestsError
 
-from garminconnect_cli.errors import EXIT_GARMIN, CliError
-from garminconnect_cli.metrics.tools import attempt, day_range, dig, num, require_data
+from garminconnect_for_agents.errors import EXIT_GARMIN, CliError
+from garminconnect_for_agents.metrics.tools import attempt, day_range, dig, num, require_data
 
 
 def test_dig():

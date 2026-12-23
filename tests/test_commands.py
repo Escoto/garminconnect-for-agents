@@ -6,10 +6,10 @@ from pathlib import Path
 import garminconnect
 import pytest
 
-from garminconnect_cli import commands
-from garminconnect_cli.errors import EXIT_AUTH, EXIT_USAGE, CliError
-from garminconnect_cli.proxy import READS
-from garminconnect_cli.session import TOKEN_FILE
+from garminconnect_for_agents import commands
+from garminconnect_for_agents.errors import EXIT_AUTH, EXIT_USAGE, CliError
+from garminconnect_for_agents.proxy import READS
+from garminconnect_for_agents.session import TOKEN_FILE
 
 
 @pytest.fixture
@@ -128,15 +128,15 @@ def test_convert_refuses_incorrect_arguments(client, name, texts):
         commands.convert(getattr(client, name), texts)
 
 
-def test_get_returns_the_result_without_changes(client, saved_login):
-    result = commands.get(Namespace(method="get_activities", arguments=["0", "5"]))
+def test_call_returns_the_result_without_changes(client, saved_login):
+    result = commands.call(Namespace(method="get_activities", arguments=["0", "5"]))
     assert result is client.get_activities.return_value
     client.get_activities.assert_called_once_with(0, 5)
 
 
-def test_get_reports_a_value_that_the_library_refuses(client, saved_login):
+def test_call_reports_a_value_that_the_library_refuses(client, saved_login):
     client.get_activity.side_effect = ValueError("private detail")
     with pytest.raises(CliError) as error:
-        commands.get(Namespace(method="get_activity", arguments=["made-up"]))
+        commands.call(Namespace(method="get_activity", arguments=["made-up"]))
     assert error.value.code == EXIT_USAGE
     assert "private detail" not in str(error.value)

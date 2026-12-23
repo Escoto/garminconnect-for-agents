@@ -9,6 +9,7 @@ from typing import NoReturn
 
 from . import commands
 from .errors import EXIT_USAGE, describe
+from .metrics.command import add_metrics
 from .proxy import READS
 
 
@@ -23,13 +24,13 @@ class Parser(argparse.ArgumentParser):
 def build_parser() -> Parser:
     """Return the parser with all commands."""
     parser = Parser(
-        prog="garminconnect-cli",
-        description="Read-only command line wrapper around the python-garminconnect library.",
+        prog="garminconnect-for-agents",
+        description="Read-only Garmin Connect data for LLM agents, from the python-garminconnect library.",
     )
     parser.add_argument(
         "--version",
         action="version",
-        version=f"python-garminconnect-cli {version('python-garminconnect-cli')} "
+        version=f"garminconnect-for-agents {version('garminconnect-for-agents')} "
         f"(garminconnect {version('garminconnect')})",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -38,17 +39,18 @@ def build_parser() -> Parser:
     login.add_argument("--replace", action="store_true", help="Replace the saved login")
     login.set_defaults(run=commands.login)
     subparsers.add_parser("logout", help="Delete the saved login (run it yourself)").set_defaults(run=commands.logout)
-    subparsers.add_parser("methods", help="List the methods that get can call").set_defaults(run=commands.methods)
-    get = subparsers.add_parser("get", help="Call one library method and print its result")
-    get.add_argument("method", metavar="METHOD", choices=READS, help="A name from the methods command")
-    get.add_argument("arguments", metavar="ARG", nargs="*", help="The arguments of the method, in the library order")
-    get.set_defaults(run=commands.get)
+    subparsers.add_parser("methods", help="List the methods that call can use").set_defaults(run=commands.methods)
+    call = subparsers.add_parser("call", help="Call one library method and print its result")
+    call.add_argument("method", metavar="METHOD", choices=READS, help="A name from the methods command")
+    call.add_argument("arguments", metavar="ARG", nargs="*", help="The arguments of the method, in the library order")
+    call.set_defaults(run=commands.call)
+    add_metrics(subparsers)
     return parser
 
 
-def run(parser: Parser, argv: list[str] | None) -> int:
-    """Run one command of the parser and return its exit code."""
-    args = parser.parse_args(argv)
+def main(argv: list[str] | None = None) -> int:
+    """Run one command and return its exit code."""
+    args = build_parser().parse_args(argv)
     # Without a handler, Python prints the log records of the library to stderr.
     logging.getLogger().addHandler(logging.NullHandler())
     try:
@@ -57,12 +59,7 @@ def run(parser: Parser, argv: list[str] | None) -> int:
         return 130
     except Exception as error:
         code, message = describe(error)
-        print(f"{parser.prog}: {message}", file=sys.stderr)
+        print(f"garminconnect-for-agents: {message}", file=sys.stderr)
         return code
     print(output)
     return 0
-
-
-def main(argv: list[str] | None = None) -> int:
-    """Run one command of garminconnect-cli and return its exit code."""
-    return run(build_parser(), argv)

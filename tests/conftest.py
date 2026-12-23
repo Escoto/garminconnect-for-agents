@@ -6,7 +6,7 @@ from unittest.mock import create_autospec
 import garminconnect
 import pytest
 
-from garminconnect_cli import session
+from garminconnect_for_agents import session
 
 
 @pytest.fixture
