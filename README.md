@@ -92,7 +92,7 @@ garminconnect-for-agents call get_activity 12345678901
 | 5 | Garmin is limiting requests. Try again later. |
 | 6 | Garmin is unreachable, the query failed, or another query is using the login. |
 
-If a command fails, stdout is empty and stderr has one short message. For exit code 6, the message of a failed query tells the caller if it can try again:
+If a command fails, stdout is empty and stderr has one short message. For exit code 6, these messages tell the caller if it can try again:
 
 | Message | Try again |
 |---|---|
@@ -100,6 +100,9 @@ If a command fails, stdout is empty and stderr has one short message. For exit c
 | `Garmin has a server error. Try again later.` | Yes |
 | `Garmin has no data for this request. Do not try again.` | No |
 | `Garmin refused the request. Do not try again with the same arguments.` | No |
+| `Another command is using the login. Try again shortly.` | Yes |
+
+Other messages for exit code 6 do not tell this, for example `All sources failed.` from a metric. In that case, try again one time at most.
 
 ## Custom metrics
 
@@ -115,7 +118,7 @@ If a command fails, stdout is empty and stderr has one short message. For exit c
 
 - Write a date as `YYYY-MM-DD`. If you do not give END, the metric uses only START.
 - The field names show the unit, for example `duration_min`, `distance_km` and `sleep_hours`.
-- `null` means that Garmin has no value. It does not mean zero.
+- `null` means that there is no value. It does not mean zero. If `errors` lists the source of the value, the query failed. If not, Garmin has no value.
 - `errors` lists each source that failed. The other values are still correct. If all sources fail, the exit code is 6.
 - `morning_readiness` is the value after the user wakes up. `readiness` is the latest value of the day. If there is no morning value, `morning_readiness` is `null`.
 - `vo2_max` is the newest value on or before the day, with its date and its sport. If you give a day, the metric looks back 90 days.

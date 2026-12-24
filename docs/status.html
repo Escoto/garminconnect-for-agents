@@ -288,7 +288,7 @@
 <tr><td>2</td><td>The arguments are incorrect, or the method is not permitted.</td></tr>
 <tr><td>4</td><td>There is no saved login, Garmin rejected the login, or <code>login</code> found a saved login.</td></tr>
 <tr><td>5</td><td>Garmin limits the requests. Try again later.</td></tr>
-<tr><td>6</td><td>Garmin is unreachable, the query failed, or a different command uses the login. The message tells the caller if it can try again.</td></tr></table>
+<tr><td>6</td><td>Garmin is unreachable, the query failed, or a different command uses the login. Most messages tell the caller if it can try again. If the message does not, try again one time at most.</td></tr></table>
 <h2 id="usable">3. Methods that you can use</h2>
 <p>These 72 methods operate with <code>call</code>. Each one returned exit code 0 with the live Garmin API. Square brackets show an optional argument.</p>
 <div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-for-agents call get_sleep_data 2026-01-02</span><span class="ln">garminconnect-for-agents call get_activities 0 5 running</span></pre></div>

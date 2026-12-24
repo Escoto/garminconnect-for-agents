@@ -1,6 +1,6 @@
 [project]
 name = "garminconnect-for-agents"
-version = "0.1.0"
+version = "0.1.1"
 description = "Read-only Garmin Connect data for LLM agents. A command line proxy for the python-garminconnect library that prints JSON."
 authors = [{ name = "Escoto", email = "ra.escoto@gmail.com" }]
 maintainers = [{ name = "Escoto", email = "ra.escoto@gmail.com" }]
