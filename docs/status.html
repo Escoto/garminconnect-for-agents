@@ -189,30 +189,30 @@
 <li><a href="#state">Current state</a></li><li><a href="#proxy">How the proxy works</a></li><li><a href="#usable">Methods that you can use</a></li><li><a href="#missing">Missing methods</a></li><li><a href="#scope">Methods that are not planned</a></li><li><a href="#issues">GitHub issues</a></li><li><a href="#todo">TODO</a></li><li><a href="#update">How to update this page</a></li>
 </ol></div>
 <h2 id="state">1. Current state</h2>
-<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 23 December 2026, with library version 0.3.22.</p>
+<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 24 December 2026, with library version 0.3.23.</p>
 <ul>
 <li>All commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>call</code>.</li>
 <li>The <code>metrics</code> command has five custom metrics.</li>
-<li><code>call</code> can call <b>72 of the 309</b> read methods that are in scope. <b>237</b> methods are missing.</li>
-<li>Phase 1 is complete, with 71 methods. In phase 2, 1 of 238 methods is done.</li>
-<li>GitHub has <b>14 open issues</b> and 13 closed issues. The open issues only add missing read methods.</li>
+<li><code>call</code> can call <b>72 of the 334</b> read methods that are in scope. <b>262</b> methods are missing.</li>
+<li>Phase 1 is complete, with 71 methods. In phase 2, 1 of 263 methods is done.</li>
+<li>GitHub has <b>15 open issues</b> and 13 closed issues. 14 of the open issues add missing read methods.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
-<tr><td>Activities</td><td class="num">18</td><td class="num">22</td><td><div class="bar"><i style="width:45%"></i></div></td></tr>
+<tr><td>Activities</td><td class="num">18</td><td class="num">32</td><td><div class="bar"><i style="width:36%"></i></div></td></tr>
 <tr><td>Daily health</td><td class="num">27</td><td class="num">50</td><td><div class="bar"><i style="width:35%"></i></div></td></tr>
 <tr><td>Metrics and performance</td><td class="num">21</td><td class="num">25</td><td><div class="bar"><i style="width:46%"></i></div></td></tr>
 <tr><td>Body composition and blood pressure</td><td class="num">3</td><td class="num">12</td><td><div class="bar"><i style="width:20%"></i></div></td></tr>
-<tr><td>Training, calendar and courses</td><td class="num">0</td><td class="num">18</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
-<tr><td>Workouts</td><td class="num">0</td><td class="num">10</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Training, calendar and courses</td><td class="num">0</td><td class="num">26</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Workouts</td><td class="num">0</td><td class="num">14</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Profile and settings</td><td class="num">3</td><td class="num">11</td><td><div class="bar"><i style="width:21%"></i></div></td></tr>
-<tr><td>Goals, badges and records</td><td class="num">0</td><td class="num">27</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Goals, badges and records</td><td class="num">0</td><td class="num">30</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Gear</td><td class="num">0</td><td class="num">11</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Devices</td><td class="num">0</td><td class="num">15</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Nutrition</td><td class="num">0</td><td class="num">19</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Women&#x27;s health</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Dogs</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Golf</td><td class="num">0</td><td class="num">5</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
-<tr><th>Total</th><th class="num">72</th><th class="num">237</th><th>23%</th></tr></table>
+<tr><th>Total</th><th class="num">72</th><th class="num">262</th><th>22%</th></tr></table>
 <h2 id="proxy">2. How the proxy works</h2>
 <p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
 <figure>
@@ -290,7 +290,7 @@
 <tr><td>5</td><td>Garmin limits the requests. Try again later.</td></tr>
 <tr><td>6</td><td>Garmin is unreachable, the query failed, or a different command uses the login. Most messages tell the caller if it can try again. If the message does not, try again one time at most.</td></tr></table>
 <h2 id="usable">3. Methods that you can use</h2>
-<p>These 72 methods operate with <code>call</code>. Each one returned exit code 0 with the live Garmin API. Square brackets show an optional argument.</p>
+<p>These 72 methods operate with <code>call</code>. Each one returned exit code 0 with the live Garmin API and library version 0.3.22. Square brackets show an optional argument.</p>
 <div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-for-agents call get_sleep_data 2026-01-02</span><span class="ln">garminconnect-for-agents call get_activities 0 5 running</span></pre></div>
 <div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>call</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li></ul><p>The library uses its default values.</p></div></div>
 <h3>Activities (18)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
@@ -310,7 +310,7 @@
 <tr><td><code>get_activity_weather</code></td><td><code>activity_id</code></td><td>Return activity weather</td></tr>
 <tr><td><code>get_fastest_splits</code></td><td><code>start, end, [activity_type], [number_of_bests]</code></td><td>Return the fastest splits (best times per distance) in a date range</td></tr>
 <tr><td><code>get_last_activity</code></td><td>none</td><td>Return the most recent activity</td></tr>
-<tr><td><code>get_progress_summary_between_dates</code></td><td><code>startdate, enddate, [metric], [groupbyactivities]</code></td><td>Return progress totals (distance, duration, ...) between two dates</td></tr>
+<tr><td><code>get_progress_summary_between_dates</code></td><td><code>startdate, enddate, [metric], [groupbyactivities], [aggregation]</code></td><td>Return progress totals (distance, duration, ...) between two dates</td></tr>
 <tr><td><code>get_training_load_activities</code></td><td><code>startdate, enddate, [metrics], [activitytype]</code></td><td>Fetch individual activities and their training load metrics for a date range</td></tr>
 </table>
 <h3>Daily health (27)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
@@ -377,9 +377,9 @@
 </table>
 
 <h2 id="missing">4. Missing methods</h2>
-<p>These 237 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
+<p>These 262 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
 <p>Three of these methods send a POST request, but they do not change data: <code>get_dog_stats</code>, <code>search_training_plans</code> and <code>calculate_nutrition_goals</code>.</p>
-<details><summary>Activities <span class="count">(22)</span></summary>
+<details><summary>Activities <span class="count">(32)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_activity_connect_iq_fields</code></td><td><code>activity_id</code></td><td>Return display info for the Connect IQ data fields of an activity</td></tr>
 <tr><td><code>get_activity_event_types</code></td><td>none</td><td>Return the activity event types (race, training, recreation, ...)</td></tr>
@@ -401,6 +401,16 @@
 <tr><td><code>get_adjacent_activities</code></td><td><code>activity_id</code></td><td>Return the ids of the previous and next activity (<code>None</code> when absent)</td></tr>
 <tr><td><code>get_available_metrics</code></td><td><code>start, end, [activity_types]</code></td><td>Return which progress-summary metrics have data per activity type</td></tr>
 <tr><td><code>get_favorite_activities</code></td><td><code>[limit]</code></td><td>Return activities marked as favorite (<code>activityList</code>)</td></tr>
+<tr><td><code>get_multi_day_activities</code></td><td><code>[start], [limit]</code></td><td>Return the account's multi-day activities, newest first</td></tr>
+<tr><td><code>get_multi_day_activity</code></td><td><code>multi_day_activity_id</code></td><td>Return one multi-day activity</td></tr>
+<tr><td><code>get_multi_day_activity_activities</code></td><td><code>multi_day_activity_id</code></td><td>Return the activities of a multi-day activity, oldest first</td></tr>
+<tr><td><code>get_multi_day_activity_daily_stats</code></td><td><code>multi_day_activity_id, [metrics]</code></td><td>Return a multi-day activity's stats per day, split by activity type</td></tr>
+<tr><td><code>get_multi_day_activity_elevation</code></td><td><code>multi_day_activity_id</code></td><td>Return the combined elevation profile of a multi-day activity</td></tr>
+<tr><td><code>get_multi_day_activity_for_activity</code></td><td><code>activity_id</code></td><td>Return the multi-day activity an activity belongs to, as a list</td></tr>
+<tr><td><code>get_multi_day_activity_lifetime_stats</code></td><td><code>[metrics]</code></td><td>Return totals over all of the account's multi-day activities</td></tr>
+<tr><td><code>get_multi_day_activity_map</code></td><td><code>multi_day_activity_id</code></td><td>Return the tracks of a multi-day activity's activities</td></tr>
+<tr><td><code>get_multi_day_activity_notes</code></td><td><code>multi_day_activity_id, [start], [end]</code></td><td>Return the per-day notes of a multi-day activity, <code>[{date, note}]</code></td></tr>
+<tr><td><code>get_multi_day_activity_totals</code></td><td><code>multi_day_activity_id, [metrics]</code></td><td>Return a multi-day activity's totals for some metrics</td></tr>
 <tr><td><code>get_weekly_activity_stats</code></td><td><code>start, end, [group_by_activity_type]</code></td><td>Return weekly activity aggregates (VO2 max, distance, duration, ...)</td></tr>
 <tr><td><code>search_activities</code></td><td><code>[start], [limit], **filters</code></td><td>Search activities with the full filter set of the web app's activity list</td></tr>
 </table>
@@ -504,7 +514,7 @@
 <tr><td><code>get_weight_snapshot</code></td><td><code>start, end</code></td><td>Return all weigh-ins in a range as <code>dateWeightList</code> entries</td></tr>
 </table>
 </details>
-<details><summary>Training, calendar and courses <span class="count">(18)</span></summary>
+<details><summary>Training, calendar and courses <span class="count">(26)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>convert_activity_to_course</code></td><td><code>activity_id</code></td><td>Return a course object built from an activity's track (not yet saved)</td></tr>
 <tr><td><code>get_active_training_plans</code></td><td><code>[cdate]</code></td><td>Return the training plans active on a date (<code>trainingPlanList</code>)</td></tr>
@@ -514,28 +524,40 @@
 <tr><td><code>get_calendar_week</code></td><td><code>[cdate], [first_day_of_week]</code></td><td>Return the calendar items of the week containing <code>cdate</code></td></tr>
 <tr><td><code>get_calendar_year</code></td><td><code>year</code></td><td>Return the year overview (which days have items)</td></tr>
 <tr><td><code>get_course</code></td><td><code>course_id</code></td><td>Return a course with its geo points</td></tr>
+<tr><td><code>get_course_climbs</code></td><td><code>course_id</code></td><td>Return the known climbs along a course (<code>[]</code> if none)</td></tr>
+<tr><td><code>get_course_demands</code></td><td><code>course_id</code></td><td>Return how hard a cycling course is on each energy system</td></tr>
 <tr><td><code>get_course_favorites</code></td><td>none</td><td>Return courses marked as favorite</td></tr>
+<tr><td><code>get_course_lines</code></td><td><code>course_id</code></td><td>Return a course's track as line segments</td></tr>
+<tr><td><code>get_course_metadata</code></td><td><code>course_id</code></td><td>Return a course's name, owner, sport, privacy and distance, without points</td></tr>
+<tr><td><code>get_course_onroute_features</code></td><td><code>course_id, [climbs], [hazards], [unpaved_sections], [high_traffic_sections]</code></td><td>Return the climbs, hazards, unpaved and busy sections along a course</td></tr>
 <tr><td><code>get_courses</code></td><td>none</td><td>Return the user's courses</td></tr>
+<tr><td><code>get_pace_band_summaries</code></td><td><code>course_id</code></td><td>Return the PacePro pace bands made for a course (<code>[]</code> if none)</td></tr>
 <tr><td><code>get_pace_bands</code></td><td>none</td><td>Return the user's PacePro pace bands</td></tr>
+<tr><td><code>get_power_guides</code></td><td><code>[course_id]</code></td><td>Return the user's PowerGuide summaries, or those made for one course</td></tr>
 <tr><td><code>get_primary_event</code></td><td>none</td><td>Return the primary (focus) race event, or None when there is none</td></tr>
 <tr><td><code>get_report_status</code></td><td><code>report_id</code></td><td>Return the progress of a report export (<code>progress.status</code>)</td></tr>
 <tr><td><code>get_training_plan_by_id</code></td><td><code>plan_id</code></td><td>Return details for a specific training plan</td></tr>
 <tr><td><code>get_training_plan_tasks</code></td><td><code>plan_id, [locale]</code></td><td>Return the workout tasks of a training plan</td></tr>
 <tr><td><code>get_training_plans</code></td><td><code>[limit], [start], [status]</code></td><td>Return the user's training plans (<code>{"trainingPlanList": [...]}</code>)</td></tr>
 <tr><td><code>get_upcoming_events</code></td><td><code>[days_forward], [limit]</code></td><td>Return upcoming race / goal events</td></tr>
+<tr><td><code>search_courses</code></td><td><code>north, south, east, west, [start], [limit], [course_types], [min_distance], [max_distance], [min_ascent], [max_ascent], [name]</code></td><td>Search the public courses (and your own) inside a map area</td></tr>
 <tr><td><code>search_training_plans</code></td><td><code>[start], [limit], [locale], **filters</code></td><td>Browse the Garmin training plan catalogue (<code>trainingPlanList</code>)</td></tr>
 </table>
 </details>
-<details><summary>Workouts <span class="count">(10)</span></summary>
+<details><summary>Workouts <span class="count">(14)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/14">#14</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_next_scheduled_workout</code></td><td>none</td><td>Return the earliest upcoming scheduled workout (today or later)</td></tr>
 <tr><td><code>get_scheduled_workout_by_id</code></td><td><code>scheduled_workout_id</code></td><td>Return one scheduled workout</td></tr>
 <tr><td><code>get_scheduled_workouts</code></td><td><code>year, month</code></td><td>Return the scheduled workouts of a calendar month</td></tr>
-<tr><td><code>get_scheduled_workouts_by_period</code></td><td><code>start, end</code></td><td>Return all scheduled workouts between two dates, including adaptive plans</td></tr>
+<tr><td><code>get_scheduled_workouts_by_period</code></td><td><code>start, end</code></td><td>Return scheduled workouts between two dates</td></tr>
 <tr><td><code>get_strength_benchmarks</code></td><td>none</td><td>Return the strength benchmark exercises (used for 1RM based targets)</td></tr>
 <tr><td><code>get_workout_by_id</code></td><td><code>workout_id</code></td><td>Return one workout from the library</td></tr>
 <tr><td><code>get_workout_count</code></td><td><code>[include_atp]</code></td><td>Return workout counts per sport (<code>totalCount</code>, <code>runningCount</code>, ...)</td></tr>
+<tr><td><code>get_workout_schedule_export</code></td><td><code>[start], [end]</code></td><td>Return the scheduled workouts with their full steps, for export</td></tr>
+<tr><td><code>get_workout_schedule_summary</code></td><td><code>[start], [end]</code></td><td>Return how many workouts are scheduled, and the first and last date</td></tr>
+<tr><td><code>get_workout_sport_type_counts</code></td><td>none</td><td>Return how many workouts the library holds per sport</td></tr>
 <tr><td><code>get_workout_sport_types</code></td><td>none</td><td>Return the sport types that have workouts in the library</td></tr>
+<tr><td><code>get_workout_sports</code></td><td>none</td><td>Return the sports a workout can be created for</td></tr>
 <tr><td><code>get_workout_types</code></td><td>none</td><td>Return the workout dictionaries (step, condition, target, sport, equipment types)</td></tr>
 <tr><td><code>get_workouts</code></td><td><code>[start], [limit], [my_workouts_only], [shared_workouts_only], [include_atp], [order_by], [order_seq], [sport_type_keys]</code></td><td>Return workouts starting at offset <code>start</code> with at most <code>limit</code> results</td></tr>
 </table>
@@ -555,7 +577,7 @@
 <tr><td><code>has_upload_consent</code></td><td>none</td><td>Return True when the account owner has granted upload consent</td></tr>
 </table>
 </details>
-<details><summary>Goals, badges and records <span class="count">(27)</span></summary>
+<details><summary>Goals, badges and records <span class="count">(30)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_active_adhoc_challenges</code></td><td>none</td><td>Return ad-hoc (friend) challenges that are still running</td></tr>
 <tr><td><code>get_adhoc_challenges</code></td><td><code>start, limit</code></td><td>Return adhoc challenges for the current user</td></tr>
@@ -570,6 +592,7 @@
 <tr><td><code>get_badges_for_day</code></td><td><code>[cdate]</code></td><td>Return badges earned on a day</td></tr>
 <tr><td><code>get_completed_virtual_challenges</code></td><td><code>[start], [limit]</code></td><td>Return completed virtual (expedition) challenges</td></tr>
 <tr><td><code>get_earned_badges</code></td><td>none</td><td>Return all earned badges for the current user</td></tr>
+<tr><td><code>get_effective_goal</code></td><td><code>goal_type, [cdate]</code></td><td>Return one daily goal in effect on a day, as <code>{"goalType", "goalValue"}</code></td></tr>
 <tr><td><code>get_effective_goals</code></td><td><code>[cdate]</code></td><td>Return the daily goals in effect on a day (intensity minutes, floors, hydration, ...)</td></tr>
 <tr><td><code>get_goals</code></td><td><code>[status], [start], [limit]</code></td><td>Return goals by status (active, future or past)</td></tr>
 <tr><td><code>get_in_progress_badges</code></td><td>none</td><td>Return all badges currently in progress for the current user</td></tr>
@@ -578,10 +601,12 @@
 <tr><td><code>get_non_completed_badge_challenges</code></td><td><code>start, limit</code></td><td>Return badge challenges that are not completed yet</td></tr>
 <tr><td><code>get_personal_record</code></td><td><code>[include_history], [months]</code></td><td>Return personal records for current user</td></tr>
 <tr><td><code>get_personal_record_candidates</code></td><td>none</td><td>Return personal-record candidates awaiting confirmation</td></tr>
+<tr><td><code>get_personal_record_candidates_for_activity</code></td><td><code>activity_id</code></td><td>Return the personal-record candidates one activity set</td></tr>
 <tr><td><code>get_personal_record_types</code></td><td>none</td><td>Return the personal-record type definitions (id, key, sport, bounds)</td></tr>
 <tr><td><code>get_personal_records_for_activity</code></td><td><code>activity_id</code></td><td>Return personal records set by one activity</td></tr>
 <tr><td><code>get_pushes_goal</code></td><td><code>[cdate]</code></td><td>Return the effective wheelchair pushes goal for a day (device vs</td></tr>
 <tr><td><code>get_steps_goal</code></td><td><code>[cdate]</code></td><td>Return the effective step goal for a day (device vs</td></tr>
+<tr><td><code>get_user_goal</code></td><td><code>goal_type, [tracking_period]</code></td><td>Return the current user goal of one type, or <code>{}</code> when there is none</td></tr>
 <tr><td><code>get_user_goals</code></td><td>none</td><td>Return the user's wellness goals (steps, weight, calories, ...)</td></tr>
 <tr><td><code>get_weight_goal</code></td><td><code>start, end</code></td><td>Return the weight goal(s) in effect over a date range</td></tr>
 </table>
@@ -593,7 +618,7 @@
 <tr><td><code>get_gear</code></td><td><code>userProfileNumber</code></td><td>Return the gear of a user profile number (legacy <code>filterGear</code> endpoint)</td></tr>
 <tr><td><code>get_gear_activities</code></td><td><code>gearUUID, [limit]</code></td><td>Return the activities a piece of gear was used in</td></tr>
 <tr><td><code>get_gear_defaults</code></td><td><code>userProfileNumber</code></td><td>Return the default gear per activity type</td></tr>
-<tr><td><code>get_gear_details</code></td><td><code>gear_uuid</code></td><td>Return one piece of gear (v2, dashed uuid)</td></tr>
+<tr><td><code>get_gear_details</code></td><td><code>gear_uuid</code></td><td>Return one piece of gear (v2)</td></tr>
 <tr><td><code>get_gear_list</code></td><td><code>[start], [limit], [gear_statuses], [gear_type], [sort_order]</code></td><td>Return the user's gear from the v2 endpoint the web app uses</td></tr>
 <tr><td><code>get_gear_make_models</code></td><td><code>keywords</code></td><td>Search Garmin's make/model catalogue for the gear form's autocomplete</td></tr>
 <tr><td><code>get_gear_stats</code></td><td><code>gearUUID</code></td><td>Return statistics (e.g</td></tr>
@@ -674,8 +699,8 @@
 </details>
 
 <h2 id="scope">5. Methods that are not planned</h2>
-<p>The library has 445 public methods. The proxy does not permit the methods below. Each group has its own reason.</p>
-<details><summary>Writes <span class="count">(120)</span></summary>
+<p>The library has 482 public methods. The proxy does not permit the methods below. Each group has its own reason.</p>
+<details><summary>Writes <span class="count">(132)</span></summary>
 <p>These methods change data, send data or start a task in Garmin. <code>schedule_training_plan</code> sends a GET request, but it changes the calendar.</p><h3>Activities (14)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>create_manual_activity</code></td><td><code>start_datetime, time_zone, type_key, distance_km, duration_min, activity_name</code></td><td>Create a private activity manually with a few basic parameters</td></tr>
 <tr><td><code>create_manual_activity_from_json</code></td><td><code>payload</code></td><td>Create a manual activity from a complete activity payload</td></tr>
@@ -744,11 +769,13 @@
 <tr><td><code>update_calendar_note</code></td><td><code>note_id, cdate, name, [content]</code></td><td>Change a calendar note's date, name or content</td></tr>
 <tr><td><code>update_course</code></td><td><code>course_id, course</code></td><td>Update a course with a full course object</td></tr>
 </table>
-<h3>Workouts (11)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Workouts (13)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>copy_workout</code></td><td><code>workout_id, name</code></td><td>Duplicate a workout under a new name and return the copy</td></tr>
+<tr><td><code>delete_strength_benchmark</code></td><td><code>benchmark_key</code></td><td>Delete the saved strength benchmark of an exercise</td></tr>
 <tr><td><code>delete_workout</code></td><td><code>workout_id</code></td><td>Delete a workout template from the workout library</td></tr>
 <tr><td><code>reschedule_workout</code></td><td><code>scheduled_workout_id, cdate</code></td><td>Move a scheduled workout to another date</td></tr>
 <tr><td><code>schedule_workout</code></td><td><code>workout_id, date_str</code></td><td>Schedule a workout on a specific date in the Garmin calendar</td></tr>
+<tr><td><code>set_strength_benchmark</code></td><td><code>benchmark_key, one_rep_max, [max_weight], [reps], [unit]</code></td><td>Save a strength benchmark (one-rep max) for an exercise</td></tr>
 <tr><td><code>unschedule_workout</code></td><td><code>scheduled_workout_id</code></td><td>Remove a scheduled workout from the calendar without deleting the template</td></tr>
 <tr><td><code>update_workout</code></td><td><code>workout_id, workout_json</code></td><td>Replace an existing workout in place, keeping its id</td></tr>
 <tr><td><code>upload_cycling_workout</code></td><td><code>workout</code></td><td>Upload a typed cycling workout</td></tr>
@@ -765,8 +792,17 @@
 <tr><td><code>set_primary_training_device</code></td><td><code>device_id</code></td><td>Choose which device Garmin treats as the primary training device</td></tr>
 <tr><td><code>update_user_settings</code></td><td><code>settings</code></td><td>Write user settings (units, formats, sleep times, training days, ...)</td></tr>
 </table>
-<h3>Goals, badges and records (1)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Goals, badges and records (10)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>accept_personal_record_candidate</code></td><td><code>candidate_id</code></td><td>Accept a personal-record candidate and return the new record</td></tr>
+<tr><td><code>add_personal_record</code></td><td><code>type_id, value, record_date</code></td><td>Add a personal record by hand and return it</td></tr>
+<tr><td><code>create_goal</code></td><td><code>name, goal_type, target, period, [start_date], [activity_type]</code></td><td>Create an activity goal, such as "run 50 km in 30 days", and return it</td></tr>
+<tr><td><code>delete_goal</code></td><td><code>goal_id</code></td><td>Delete an activity goal</td></tr>
+<tr><td><code>delete_personal_record</code></td><td><code>record_id</code></td><td>Delete a personal record</td></tr>
+<tr><td><code>delete_personal_record_candidate</code></td><td><code>candidate_id</code></td><td>Discard a personal-record candidate</td></tr>
+<tr><td><code>delete_weight_goal</code></td><td>none</td><td>Delete the current weight goal</td></tr>
 <tr><td><code>set_daily_goal</code></td><td><code>goal_type, value, [cdate]</code></td><td>Set a daily wellness goal such as intensity minutes, floors or hydration</td></tr>
+<tr><td><code>set_personal_record_type_visible</code></td><td><code>type_id, visible</code></td><td>Show or hide a personal-record type and return it</td></tr>
+<tr><td><code>update_goal</code></td><td><code>goal_id, [name], [goal_type], [target], [period], [start_date], [activity_type]</code></td><td>Change an activity goal; only the fields given change</td></tr>
 </table>
 <h3>Gear (7)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>add_gear_to_activity</code></td><td><code>gearUUID, activity_id</code></td><td>Link gear to an activity</td></tr>
@@ -782,7 +818,7 @@
 <tr><td><code>send_scheduled_workouts_to_devices</code></td><td>none</td><td>Push all scheduled workouts to the user's devices</td></tr>
 <tr><td><code>update_device_settings</code></td><td><code>device_id, settings</code></td><td>Write (partial) device settings, e.g</td></tr>
 </table>
-<h3>Nutrition (24)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Nutrition (25)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>add_favorite_food</code></td><td><code>food_id, serving_id, [source], [servings], [region_code], [language_code]</code></td><td>Mark a food as a favorite, with the serving to suggest</td></tr>
 <tr><td><code>copy_food_logs</code></td><td><code>from_date, to_dates, log_ids, [target_meal_id], [target_meal_time]</code></td><td>Copy logged foods to one or more other days</td></tr>
 <tr><td><code>create_custom_food</code></td><td><code>name, serving_unit, number_of_units, calories, [nutrients], [brand_name], [region_code], [language_code]</code></td><td>Create a custom food with one serving</td></tr>
@@ -803,6 +839,7 @@
 <tr><td><code>update_custom_food</code></td><td><code>custom_food_id, [name], [brand_name], [serving_unit], [number_of_units], [nutrients]</code></td><td>Change a custom food's name, brand, serving or nutrient amounts</td></tr>
 <tr><td><code>update_custom_meal</code></td><td><code>custom_meal_id, [name], [foods], [region_code], [language_code]</code></td><td>Rename a custom meal or replace its foods</td></tr>
 <tr><td><code>update_food_log</code></td><td><code>cdate, log_id, [servings], [serving_id], [meal_id], [meal_time]</code></td><td>Change the amount, serving, meal or time of a logged food</td></tr>
+<tr><td><code>update_nutrient_goals</code></td><td><code>cdate, [goals], [shown], [tracking]</code></td><td>Change the "other nutrient" goals from <code>cdate</code> on</td></tr>
 <tr><td><code>update_nutrition_meals</code></td><td><code>cdate, changes</code></td><td>Change meal definitions (name, time window, goals, enabled) from <code>cdate</code> on</td></tr>
 <tr><td><code>update_nutrition_settings</code></td><td><code>cdate, changes</code></td><td>Change nutrition goals and settings from <code>cdate</code> on</td></tr>
 <tr><td><code>update_recipe</code></td><td><code>food_id, [name], [servings], [ingredients], [serving_unit], [brand_name], [notes], [region_code], [language_code]</code></td><td>Change a recipe's name, servings, details or ingredients</td></tr>
@@ -850,22 +887,23 @@
 
 <p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
 <h2 id="issues">6. GitHub issues</h2>
-<h3>Open (14)</h3><p>The table shows the issues in the recommended order.</p>
+<h3>Open (15)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">22 of 22</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">32 of 32</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">50 of 50</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">25 of 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a></td><td>Expose the phase 2 reads: body composition and blood pressure</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">12 of 12</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">18 of 18</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/14">#14</a></td><td>Expose the phase 2 reads: workouts</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">10 of 10</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">26 of 26</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/14">#14</a></td><td>Expose the phase 2 reads: workouts</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">14 of 14</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/15">#15</a></td><td>Expose the phase 2 reads: profile and settings</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 12</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a></td><td>Expose the phase 2 reads: goals, badges and records</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">27 of 27</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a></td><td>Expose the phase 2 reads: goals, badges and records</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">30 of 30</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/17">#17</a></td><td>Expose the phase 2 reads: gear</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 11</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/18">#18</a></td><td>Expose the phase 2 reads: devices</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">15 of 15</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a></td><td>Expose the phase 2 reads: nutrition</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">19 of 19</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/20">#20</a></td><td>Expose the phase 2 reads: women&#x27;s health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/40">#40</a></td><td>Correct small problems in the documentation</td><td><span class="lozenge grey">Documentation</span></td><td class="num">None</td></tr>
 </table>
 <h3>Closed (13)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
@@ -885,7 +923,8 @@
 </table>
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
-<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 237 methods in 14 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p><p>Two methods need more than this, because <code>call</code> sends these arguments as text:</p><ul><li><code>calculate_nutrition_goals</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a>) needs decimal numbers.</li><li><code>get_dog_stats</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a>) needs a list of IDs.</li></ul></li>
+<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 262 methods in 14 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p><p>Three methods need more than this, because <code>call</code> sends these arguments as text:</p><ul><li><code>calculate_nutrition_goals</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a>) needs decimal numbers.</li><li><code>get_dog_stats</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a>) needs a list of IDs.</li><li><code>search_courses</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a>) needs decimal numbers.</li></ul></li>
+<li><h3>☐ 2. Correct small problems in the documentation (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/40">#40</a>)</h3><p>The issue lists the corrections.</p></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
@@ -896,7 +935,7 @@
 <li><p>Remove the completed item from the TODO section.</p></li>
 <li><p>Change the date in section 1.</p></li>
 </ol>
-<div class="footer">Sources: <code>READS</code> in <code>src/garminconnect_for_agents/proxy.py</code>, the <a href="https://github.com/Escoto/garminconnect-for-agents/issues">GitHub issues</a> and garminconnect 0.3.22. The text in the Purpose columns comes from the library.</div>
+<div class="footer">Sources: <code>READS</code> in <code>src/garminconnect_for_agents/proxy.py</code>, the <a href="https://github.com/Escoto/garminconnect-for-agents/issues">GitHub issues</a> and garminconnect 0.3.23. The text in the Purpose columns comes from the library.</div>
 </main>
 </body>
 </html>
