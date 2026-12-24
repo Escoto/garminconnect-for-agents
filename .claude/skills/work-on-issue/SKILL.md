@@ -13,6 +13,6 @@ description: Work on a GitHub issue of garminconnect-for-agents in its own branc
    To permit a library method, add its name to `READS` in `proxy.py`.
 6. Run `poetry run pytest`. All tests must pass.
 7. If a saved login exists, run the new read commands one time. Report only the result and the field names, not the user's values.
-8. Update `docs/status.html`. Its last section gives the steps. If a command changed, update the README. If a rule changed, update `CLAUDE.md`.
+8. Update `docs/status.html`. Its last section gives the steps. If a command changed, update the README. If a rule changed, update `AGENTS.md`.
 9. Show the user the result. Commit, push and open a pull request only when the user asks. Put `Closes #<number>` in the pull request.
 10. After the push, make sure that the Tests workflow passes on Ubuntu and Windows.

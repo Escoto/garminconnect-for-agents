@@ -46,8 +46,7 @@ def set_lock(fd: int, locked: bool) -> None:
 def token_lock(folder: Path, wait: float = LOCK_WAIT_SECONDS) -> Iterator[None]:
     """Let one process at a time use the saved login.
 
-    The garmin-connect skill uses the same lock file. If the file system does not support
-    locks, the command continues without one.
+    If the file system does not support locks, the command continues without one.
     """
     try:
         fd = os.open(folder / LOCK_FILE, os.O_RDWR | os.O_CREAT, 0o600)
