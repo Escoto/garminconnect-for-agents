@@ -1,13 +1,15 @@
 # garminconnect-for-agents
 
-This project gives LLM agents and scripts read-only access to Garmin Connect data. It is a command line **wrapper around an existing library**: [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) by cyberjunky.
+This project gives LLM agents and scripts read-only access to Garmin Connect data. It is a command line **proxy for an existing library**, [python-garminconnect](https://github.com/cyberjunky/python-garminconnect) by cyberjunky, with a few small metrics on top.
 
-The library does all the work with Garmin Connect: the sign-in, the tokens, the requests and the responses. This project does not replace it, copy it or connect to Garmin in a different way. It is a pure proxy: it passes a call to the library and prints the result without changes. It adds only a small command line interface:
+The library does all the work with Garmin Connect: the sign-in, the tokens, the requests and the responses. This project does not replace it, copy it or connect to Garmin in a different way. The `call` command is a pure proxy: it passes a call to the library and prints the result without changes. This project adds only these parts:
 
 - **A read-only proxy.** The commands call the library through a small proxy. The proxy passes a fixed list of read methods to the library and refuses all other methods. Thus, a command cannot change data in your Garmin account.
 - **JSON output**, so that scripts and LLM agents can read the results.
 - **Fixed exit codes**, so that a caller knows why a command failed.
 - **A few custom metrics.** The `metrics` command uses the proxy to read data and gives a short result. It does not change the results of the proxy.
+
+To teach an LLM agent how to use this command, install the [garmin-connect skill](https://github.com/Escoto/python-garminconnect-skill). It is a guide and contains no code.
 
 This project is not affiliated with Garmin or with python-garminconnect.
 
@@ -55,7 +57,7 @@ garminconnect-for-agents status
 {"logged_in": true, "token_writable": true, "unit_system": "metric", "time_zone": "Europe/Madrid", "today": "2026-01-02"}
 ```
 
-The library saves the login in `~/.garminconnect/garmin_tokens.json`. The CLI does not save your password. The [garmin-connect skill](https://github.com/Escoto/python-garminconnect-skill) uses the same login.
+The library saves the login in `~/.garminconnect/garmin_tokens.json`. The CLI does not save your password.
 
 | Command | What it does |
 |---|---|
@@ -90,7 +92,7 @@ garminconnect-for-agents call get_activity 12345678901
 | 5 | Garmin is limiting requests. Try again later. |
 | 6 | Garmin is unreachable, the query failed, or another query is using the login. |
 
-If a command fails, stdout is empty and stderr has one short message. For exit code 6, the message of a failed query tells the caller if it can try again:
+If a command fails, stdout is empty and stderr has one short message. For exit code 6, these messages tell the caller if it can try again:
 
 | Message | Try again |
 |---|---|
@@ -98,6 +100,9 @@ If a command fails, stdout is empty and stderr has one short message. For exit c
 | `Garmin has a server error. Try again later.` | Yes |
 | `Garmin has no data for this request. Do not try again.` | No |
 | `Garmin refused the request. Do not try again with the same arguments.` | No |
+| `Another command is using the login. Try again shortly.` | Yes |
+
+Other messages for exit code 6 do not tell this, for example `All sources failed.` from a metric. In that case, try again one time at most.
 
 ## Custom metrics
 
@@ -113,7 +118,7 @@ If a command fails, stdout is empty and stderr has one short message. For exit c
 
 - Write a date as `YYYY-MM-DD`. If you do not give END, the metric uses only START.
 - The field names show the unit, for example `duration_min`, `distance_km` and `sleep_hours`.
-- `null` means that Garmin has no value. It does not mean zero.
+- `null` means that there is no value. It does not mean zero. If `errors` lists the source of the value, the query failed. If not, Garmin has no value.
 - `errors` lists each source that failed. The other values are still correct. If all sources fail, the exit code is 6.
 - `morning_readiness` is the value after the user wakes up. `readiness` is the latest value of the day. If there is no morning value, `morning_readiness` is `null`.
 - `vo2_max` is the newest value on or before the day, with its date and its sport. If you give a day, the metric looks back 90 days.
