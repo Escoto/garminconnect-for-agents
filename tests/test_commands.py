@@ -1,6 +1,7 @@
 """Tests for commands.py."""
 
 from argparse import Namespace
+from datetime import date
 from pathlib import Path
 
 import garminconnect
@@ -103,6 +104,16 @@ def test_methods():
     assert commands.methods(Namespace()) == sorted(READS)
 
 
+@pytest.mark.parametrize("annotation", [str, int | str, str | None, str | date | None])
+def test_accepts_text(annotation):
+    assert commands.accepts_text(annotation)
+
+
+@pytest.mark.parametrize("annotation", [int, bool, float, int | None, list[str], list[str] | None])
+def test_accepts_text_refuses_other_types(annotation):
+    assert not commands.accepts_text(annotation)
+
+
 @pytest.mark.parametrize(
     ("name", "texts", "expected"),
     [
@@ -113,6 +124,12 @@ def test_methods():
             ["2026-01-01", "2026-01-31", "distance", "false"],
             ["2026-01-01", "2026-01-31", "distance", False],
         ),
+        (
+            "get_available_metrics",
+            ["2026-01-01", "2026-01-31", '["running"]'],
+            ["2026-01-01", "2026-01-31", ["running"]],
+        ),
+        ("get_multi_day_activity_lifetime_stats", ["null"], [None]),
     ],
 )
 def test_convert(client, name, texts, expected):
@@ -121,7 +138,12 @@ def test_convert(client, name, texts, expected):
 
 @pytest.mark.parametrize(
     ("name", "texts"),
-    [("get_activities", ["many"]), ("get_activity", []), ("get_activity", ["1", "2"])],
+    [
+        ("get_activities", ["many"]),
+        ("get_multi_day_activity_lifetime_stats", ["distance"]),
+        ("get_activity", []),
+        ("get_activity", ["1", "2"]),
+    ],
 )
 def test_convert_refuses_incorrect_arguments(client, name, texts):
     with pytest.raises(ValueError):

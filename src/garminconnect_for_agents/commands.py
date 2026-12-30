@@ -9,7 +9,8 @@ import tempfile
 from argparse import Namespace
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
+from types import UnionType
+from typing import Any, get_args
 
 import garminconnect
 
@@ -79,15 +80,20 @@ def methods(args: Namespace) -> list[str]:
     return sorted(READS)
 
 
+def accepts_text(annotation: Any) -> bool:
+    """Tell if a library argument with this type can be text."""
+    return str in (get_args(annotation) if isinstance(annotation, UnionType) else (annotation,))
+
+
 def convert(method: Callable[..., Any], texts: list[str]) -> list[Any]:
-    """Change the typed text to a number or a boolean where the library method needs one."""
+    """Read the typed text as JSON where the library method does not accept text."""
     signature = inspect.signature(method)
     try:
         arguments = signature.bind(*texts).arguments
     except TypeError:
         raise ValueError("Incorrect number of arguments") from None
     return [
-        json.loads(text) if signature.parameters[name].annotation in (int, bool) else text
+        text if accepts_text(signature.parameters[name].annotation) else json.loads(text)
         for name, text in arguments.items()
     ]
 

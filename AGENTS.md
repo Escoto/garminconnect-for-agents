@@ -1,6 +1,6 @@
 # garminconnect-for-agents
 
-A read-only command line wrapper around the open-source library [python-garminconnect](https://github.com/cyberjunky/python-garminconnect). It prints JSON for scripts and LLM agents. The library does all the work with Garmin. Do not copy its code or connect to Garmin in a different way.
+A read-only command line proxy for the open-source library [python-garminconnect](https://github.com/cyberjunky/python-garminconnect). It prints JSON for scripts and LLM agents. The library does all the work with Garmin. Do not copy its code or connect to Garmin in a different way.
 
 The core of this project is a pure proxy. A small `metrics` subpackage extends it with custom metrics. The instructions for agents that read Garmin data are in a different repository, [python-garminconnect-skill](https://github.com/Escoto/python-garminconnect-skill). Add functionality only when it is really required. The library already has most of the functionality.
 
@@ -29,7 +29,7 @@ A command calls the proxy. The proxy calls the library. The library calls Garmin
 - To permit a method, add its name to `READS`. Do not write a function for each library method.
 - Print the result of the library without changes. Do not rename fields, convert units, combine calls or calculate values.
 - Do not check the values of arguments or add limits. The library does these checks.
-- `call` sends arguments by position. It changes text to a number or a boolean only if the signature of the library method needs that type. Do not add conversion rules for one method.
+- `call` sends arguments by position. If the signature of the library method does not accept text for an argument, `call` reads the argument as JSON. Do not add conversion rules for one method.
 - The exceptions are `login`, `logout`, `status` and the login lock. They protect the saved login or make the CLI usable.
 - Only the metrics can change or combine data. Only `cli.py` imports the metrics. The proxy, the session and the other commands must not import or need them.
 - Keep the code minimal. If you think that a different pattern is necessary, ask the user first.

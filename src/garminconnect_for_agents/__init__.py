@@ -1,1 +1,1 @@
-"""Read-only command line wrapper around the python-garminconnect library."""
+"""Read-only command line proxy for the python-garminconnect library."""
