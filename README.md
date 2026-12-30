@@ -81,13 +81,14 @@ garminconnect-for-agents call get_activity 12345678901
 
 - Give the arguments in the order of the library. The [status page](https://github.com/Escoto/garminconnect-for-agents/blob/main/docs/status.html) lists them. Square brackets show an optional argument.
 - Write a boolean as `true` or `false`.
+- Write a list as JSON, for example `'["running", "cycling"]'` for `activity_types` of `get_available_metrics`.
 - `call` does not accept arguments that the library accepts only by name, for example `metrics` of `get_training_load_activities`.
 - The output has the field names and units of the library.
 
 | Exit code | Meaning |
 |---|---|
 | 0 | The command was successful. |
-| 2 | The arguments are incorrect, or `call` does not permit the method. |
+| 2 | The arguments are incorrect, `call` does not permit the method, or `login` or `logout` has no interactive terminal. |
 | 4 | There is no saved login, Garmin rejected the login, or `login` found a saved login. |
 | 5 | Garmin is limiting requests. Try again later. |
 | 6 | Garmin is unreachable, the query failed, or another query is using the login. |
@@ -133,7 +134,7 @@ poetry install
 poetry run pytest
 ```
 
-The tests run offline. They do not use a Garmin account. Each source file has a test file with the same name, for example `proxy.py` and `test_proxy.py`.
+The tests run offline. They do not use a Garmin account. Each source file has a test file with the same name, for example `proxy.py` and `test_proxy.py`. Only the `__init__.py` files and `__main__.py` do not have one.
 
 ## Report a problem
 

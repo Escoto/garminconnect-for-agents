@@ -189,16 +189,16 @@
 <li><a href="#state">Current state</a></li><li><a href="#proxy">How the proxy works</a></li><li><a href="#usable">Methods that you can use</a></li><li><a href="#missing">Missing methods</a></li><li><a href="#scope">Methods that are not planned</a></li><li><a href="#issues">GitHub issues</a></li><li><a href="#todo">TODO</a></li><li><a href="#update">How to update this page</a></li>
 </ol></div>
 <h2 id="state">1. Current state</h2>
-<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 24 December 2026, with library version 0.3.23.</p>
+<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 30 December 2026, with library version 0.3.23.</p>
 <ul>
 <li>All commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>call</code>.</li>
 <li>The <code>metrics</code> command has five custom metrics.</li>
-<li><code>call</code> can call <b>72 of the 334</b> read methods that are in scope. <b>262</b> methods are missing.</li>
-<li>Phase 1 is complete, with 71 methods. In phase 2, 1 of 263 methods is done.</li>
-<li>GitHub has <b>15 open issues</b> and 13 closed issues. 14 of the open issues add missing read methods.</li>
+<li><code>call</code> can call <b>104 of the 334</b> read methods that are in scope. <b>230</b> methods are missing.</li>
+<li>Phase 1 is complete, with 71 methods. In phase 2, 33 of 263 methods are done.</li>
+<li>GitHub has <b>13 open issues</b> and 15 closed issues. All the open issues add missing read methods.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
-<tr><td>Activities</td><td class="num">18</td><td class="num">32</td><td><div class="bar"><i style="width:36%"></i></div></td></tr>
+<tr><td>Activities</td><td class="num">50</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Daily health</td><td class="num">27</td><td class="num">50</td><td><div class="bar"><i style="width:35%"></i></div></td></tr>
 <tr><td>Metrics and performance</td><td class="num">21</td><td class="num">25</td><td><div class="bar"><i style="width:46%"></i></div></td></tr>
 <tr><td>Body composition and blood pressure</td><td class="num">3</td><td class="num">12</td><td><div class="bar"><i style="width:20%"></i></div></td></tr>
@@ -212,7 +212,7 @@
 <tr><td>Women&#x27;s health</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Dogs</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Golf</td><td class="num">0</td><td class="num">5</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
-<tr><th>Total</th><th class="num">72</th><th class="num">262</th><th>22%</th></tr></table>
+<tr><th>Total</th><th class="num">104</th><th class="num">230</th><th>31%</th></tr></table>
 <h2 id="proxy">2. How the proxy works</h2>
 <p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
 <figure>
@@ -221,7 +221,7 @@
 <rect x="12" y="444" width="776" height="106" rx="6" fill="#F4F5F7" stroke="#C1C7D0" stroke-dasharray="4 3"/><text x="24" y="464" font-size="12" font-weight="600" fill="#42526E">The library: python-garminconnect</text>
 <rect x="180" y="10" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="34" text-anchor="middle" font-size="14" font-weight="600">Script or LLM agent</text><text x="340.0" y="53" text-anchor="middle" font-size="12" fill="#5E6C84">call get_sleep_data 2026-01-02</text>
 <rect x="180" y="128" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="152" text-anchor="middle" font-size="14" font-weight="600">cli.py</text><text x="340.0" y="171" text-anchor="middle" font-size="12" fill="#5E6C84">reads the command and its arguments</text>
-<rect x="180" y="236" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="260" text-anchor="middle" font-size="14" font-weight="600">commands.py: call()</text><text x="340.0" y="279" text-anchor="middle" font-size="12" fill="#5E6C84">changes text to a number or a boolean</text>
+<rect x="180" y="236" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="260" text-anchor="middle" font-size="14" font-weight="600">commands.py: call()</text><text x="340.0" y="279" text-anchor="middle" font-size="12" fill="#5E6C84">changes text to the type that the library needs</text>
 <rect x="180" y="344" width="320" height="56" rx="4" fill="#fff" stroke="#0052CC" stroke-width="2.5"/><text x="340.0" y="368" text-anchor="middle" font-size="14" font-weight="600">proxy.py: ReadOnlyGarmin</text><text x="340.0" y="387" text-anchor="middle" font-size="12" fill="#5E6C84">is the method in READS?</text>
 <rect x="180" y="476" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="500" text-anchor="middle" font-size="14" font-weight="600">garminconnect.Garmin</text><text x="340.0" y="519" text-anchor="middle" font-size="12" fill="#5E6C84">get_sleep_data() checks the date</text>
 <rect x="180" y="608" width="320" height="56" rx="4" fill="#fff" stroke="#7A869A" stroke-width="1.2"/><text x="340.0" y="632" text-anchor="middle" font-size="14" font-weight="600">Garmin Connect</text><text x="340.0" y="651" text-anchor="middle" font-size="12" fill="#5E6C84">sends JSON data</text>
@@ -269,7 +269,7 @@
 <li><p><code>cli.py</code> reads the command. If the method name is not in <code>READS</code>, the CLI stops before it opens the login.</p></li>
 <li><p><code>call()</code> calls <code>open_session()</code>. This function locks the saved login, loads it and returns the proxy. Thus, a command never gets the library client directly.</p></li>
 <li><p><code>call()</code> asks the proxy for the method. The proxy looks in <code>READS</code> again. If the name is there, the proxy returns the method of the library.</p></li>
-<li><p><code>call()</code> reads the signature of the method. It changes text to a number or a boolean only if the library needs that type. Then it calls the method.</p></li>
+<li><p><code>call()</code> reads the signature of the method. If the library does not accept text for an argument, it reads the argument as JSON, for example a number, a boolean or a list. Then it calls the method.</p></li>
 <li><p>The library checks the values, sends the request to Garmin and returns the result. The CLI prints this result as JSON.</p></li>
 </ol>
 <div class="panel ok"><div class="icon">✓</div><div class="body"><p><b>Summary.</b> The CLI has no function for each library method. To permit a method, add its name to <code>READS</code> in <code>proxy.py</code>.</p></div></div>
@@ -290,28 +290,60 @@
 <tr><td>5</td><td>Garmin limits the requests. Try again later.</td></tr>
 <tr><td>6</td><td>Garmin is unreachable, the query failed, or a different command uses the login. Most messages tell the caller if it can try again. If the message does not, try again one time at most.</td></tr></table>
 <h2 id="usable">3. Methods that you can use</h2>
-<p>These 72 methods operate with <code>call</code>. Each one returned exit code 0 with the live Garmin API and library version 0.3.22. Square brackets show an optional argument.</p>
+<p>You can use these 104 methods with <code>call</code>. 97 of them returned exit code 0 with the live Garmin API and library version 0.3.22 or 0.3.23. The other seven need the ID of a multi-day activity, and the test account has none: <code>get_multi_day_activity</code> and its <code>_activities</code>, <code>_daily_stats</code>, <code>_elevation</code>, <code>_map</code>, <code>_notes</code> and <code>_totals</code> methods. Square brackets show an optional argument.</p>
 <div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-for-agents call get_sleep_data 2026-01-02</span><span class="ln">garminconnect-for-agents call get_activities 0 5 running</span></pre></div>
-<div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>call</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li></ul><p>The library uses its default values.</p></div></div>
-<h3>Activities (18)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>call</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li><li>the filters of <code>search_activities</code></li></ul><p>The library uses its default values.</p></div></div>
+<h3>Activities (50)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>count_activities</code></td><td>none</td><td>Return total number of activities for the current user account</td></tr>
 <tr><td><code>get_activities</code></td><td><code>[start], [limit], [activitytype], [activitysubtype]</code></td><td>Return a page of activities, newest first, optionally filtered by type</td></tr>
 <tr><td><code>get_activities_by_date</code></td><td><code>startdate, [enddate], [activitytype], [sortorder]</code></td><td>Return activities between two dates, optionally filtered by type</td></tr>
 <tr><td><code>get_activities_fordate</code></td><td><code>fordate</code></td><td>Return available activities for date</td></tr>
 <tr><td><code>get_activity</code></td><td><code>activity_id</code></td><td>Return activity summary, including basic splits</td></tr>
+<tr><td><code>get_activity_connect_iq_fields</code></td><td><code>activity_id</code></td><td>Return display info for the Connect IQ data fields of an activity</td></tr>
 <tr><td><code>get_activity_details</code></td><td><code>activity_id, [maxchart], [maxpoly]</code></td><td>Return activity details</td></tr>
+<tr><td><code>get_activity_event_types</code></td><td>none</td><td>Return the activity event types (race, training, recreation, ...)</td></tr>
 <tr><td><code>get_activity_exercise_sets</code></td><td><code>activity_id</code></td><td>Return activity exercise sets</td></tr>
 <tr><td><code>get_activity_hr_in_timezones</code></td><td><code>activity_id</code></td><td>Return the time spent in each heart rate zone during an activity</td></tr>
+<tr><td><code>get_activity_images</code></td><td><code>activity_id</code></td><td>Return the photos attached to an activity</td></tr>
+<tr><td><code>get_activity_jump_details</code></td><td><code>activity_id</code></td><td>Return jump data (jump rope and similar; empty when <code>jumpCount</code> is 0)</td></tr>
 <tr><td><code>get_activity_laps</code></td><td><code>activity_id</code></td><td>Return the laps of an activity (<code>lapDTOs</code>)</td></tr>
+<tr><td><code>get_activity_map_details</code></td><td><code>activity_id, [maxpoly], [max_heat_map]</code></td><td>Return the polyline and heat map of an activity without the charts</td></tr>
+<tr><td><code>get_activity_polyline</code></td><td><code>activity_id</code></td><td>Return the encoded track polyline of an activity (<code>gPolyline</code>)</td></tr>
+<tr><td><code>get_activity_polyline_full_resolution</code></td><td><code>activity_id</code></td><td>Return every recorded track point of an activity</td></tr>
 <tr><td><code>get_activity_power_in_timezones</code></td><td><code>activity_id</code></td><td>Return the time spent in each power zone during an activity</td></tr>
+<tr><td><code>get_activity_rounds</code></td><td><code>activity_id</code></td><td>Return rounds with their exercise sets (HIIT, boxing, ...)</td></tr>
+<tr><td><code>get_activity_segments</code></td><td><code>activity_id</code></td><td>Return the segments matched in an activity</td></tr>
 <tr><td><code>get_activity_split_summaries</code></td><td><code>activity_id</code></td><td>Return activity split summaries</td></tr>
 <tr><td><code>get_activity_splits</code></td><td><code>activity_id</code></td><td>Return activity splits</td></tr>
+<tr><td><code>get_activity_stamina_time_in_zones</code></td><td><code>activity_id, [metric]</code></td><td>Return the time spent in each stamina zone, by speed or by power</td></tr>
+<tr><td><code>get_activity_step_details</code></td><td><code>activity_id</code></td><td>Return the per-workout-step details of a structured workout activity</td></tr>
+<tr><td><code>get_activity_subsecond_details</code></td><td><code>activity_id, [maxchart]</code></td><td>Return sub-second samples (only when <code>metadataDTO.hasSubsecondData</code>)</td></tr>
+<tr><td><code>get_activity_swim_details</code></td><td><code>activity_id, [maxchart], [maxpoly]</code></td><td>Return details for a lap-swimming activity</td></tr>
+<tr><td><code>get_activity_time_in_gear</code></td><td><code>activity_id</code></td><td>Return the time spent in each bike gear</td></tr>
+<tr><td><code>get_activity_type_for_fit_sport</code></td><td><code>sport, [sub_sport]</code></td><td>Return the Connect activity type for a FIT sport and sub-sport</td></tr>
 <tr><td><code>get_activity_typed_splits</code></td><td><code>activity_id</code></td><td>Return typed activity splits</td></tr>
+<tr><td><code>get_activity_types</code></td><td>none</td><td>Return all activity types and their parent types</td></tr>
 <tr><td><code>get_activity_weather</code></td><td><code>activity_id</code></td><td>Return activity weather</td></tr>
+<tr><td><code>get_activity_workouts</code></td><td><code>activity_id</code></td><td>Return the workouts linked to an activity</td></tr>
+<tr><td><code>get_adjacent_activities</code></td><td><code>activity_id</code></td><td>Return the ids of the previous and next activity (<code>None</code> when absent)</td></tr>
+<tr><td><code>get_available_metrics</code></td><td><code>start, end, [activity_types]</code></td><td>Return which progress-summary metrics have data per activity type</td></tr>
 <tr><td><code>get_fastest_splits</code></td><td><code>start, end, [activity_type], [number_of_bests]</code></td><td>Return the fastest splits (best times per distance) in a date range</td></tr>
+<tr><td><code>get_favorite_activities</code></td><td><code>[limit]</code></td><td>Return activities marked as favorite (<code>activityList</code>)</td></tr>
 <tr><td><code>get_last_activity</code></td><td>none</td><td>Return the most recent activity</td></tr>
+<tr><td><code>get_multi_day_activities</code></td><td><code>[start], [limit]</code></td><td>Return the account's multi-day activities, newest first</td></tr>
+<tr><td><code>get_multi_day_activity</code></td><td><code>multi_day_activity_id</code></td><td>Return one multi-day activity</td></tr>
+<tr><td><code>get_multi_day_activity_activities</code></td><td><code>multi_day_activity_id</code></td><td>Return the activities of a multi-day activity, oldest first</td></tr>
+<tr><td><code>get_multi_day_activity_daily_stats</code></td><td><code>multi_day_activity_id, [metrics]</code></td><td>Return a multi-day activity's stats per day, split by activity type</td></tr>
+<tr><td><code>get_multi_day_activity_elevation</code></td><td><code>multi_day_activity_id</code></td><td>Return the combined elevation profile of a multi-day activity</td></tr>
+<tr><td><code>get_multi_day_activity_for_activity</code></td><td><code>activity_id</code></td><td>Return the multi-day activity an activity belongs to, as a list</td></tr>
+<tr><td><code>get_multi_day_activity_lifetime_stats</code></td><td><code>[metrics]</code></td><td>Return totals over all of the account's multi-day activities</td></tr>
+<tr><td><code>get_multi_day_activity_map</code></td><td><code>multi_day_activity_id</code></td><td>Return the tracks of a multi-day activity's activities</td></tr>
+<tr><td><code>get_multi_day_activity_notes</code></td><td><code>multi_day_activity_id, [start], [end]</code></td><td>Return the per-day notes of a multi-day activity, <code>[{date, note}]</code></td></tr>
+<tr><td><code>get_multi_day_activity_totals</code></td><td><code>multi_day_activity_id, [metrics]</code></td><td>Return a multi-day activity's totals for some metrics</td></tr>
 <tr><td><code>get_progress_summary_between_dates</code></td><td><code>startdate, enddate, [metric], [groupbyactivities], [aggregation]</code></td><td>Return progress totals (distance, duration, ...) between two dates</td></tr>
 <tr><td><code>get_training_load_activities</code></td><td><code>startdate, enddate, [metrics], [activitytype]</code></td><td>Fetch individual activities and their training load metrics for a date range</td></tr>
+<tr><td><code>get_weekly_activity_stats</code></td><td><code>start, end, [group_by_activity_type]</code></td><td>Return weekly activity aggregates (VO2 max, distance, duration, ...)</td></tr>
+<tr><td><code>search_activities</code></td><td><code>[start], [limit], **filters</code></td><td>Search activities with the full filter set of the web app's activity list</td></tr>
 </table>
 <h3>Daily health (27)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_all_day_stress</code></td><td><code>cdate</code></td><td>Return available all day stress data 'cdate' format 'YYYY-MM-DD'</td></tr>
@@ -377,44 +409,8 @@
 </table>
 
 <h2 id="missing">4. Missing methods</h2>
-<p>These 262 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
+<p>These 230 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
 <p>Three of these methods send a POST request, but they do not change data: <code>get_dog_stats</code>, <code>search_training_plans</code> and <code>calculate_nutrition_goals</code>.</p>
-<details><summary>Activities <span class="count">(32)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
-<tr><td><code>get_activity_connect_iq_fields</code></td><td><code>activity_id</code></td><td>Return display info for the Connect IQ data fields of an activity</td></tr>
-<tr><td><code>get_activity_event_types</code></td><td>none</td><td>Return the activity event types (race, training, recreation, ...)</td></tr>
-<tr><td><code>get_activity_images</code></td><td><code>activity_id</code></td><td>Return the photos attached to an activity</td></tr>
-<tr><td><code>get_activity_jump_details</code></td><td><code>activity_id</code></td><td>Return jump data (jump rope and similar; empty when <code>jumpCount</code> is 0)</td></tr>
-<tr><td><code>get_activity_map_details</code></td><td><code>activity_id, [maxpoly], [max_heat_map]</code></td><td>Return the polyline and heat map of an activity without the charts</td></tr>
-<tr><td><code>get_activity_polyline</code></td><td><code>activity_id</code></td><td>Return the encoded track polyline of an activity (<code>gPolyline</code>)</td></tr>
-<tr><td><code>get_activity_polyline_full_resolution</code></td><td><code>activity_id</code></td><td>Return every recorded track point of an activity</td></tr>
-<tr><td><code>get_activity_rounds</code></td><td><code>activity_id</code></td><td>Return rounds with their exercise sets (HIIT, boxing, ...)</td></tr>
-<tr><td><code>get_activity_segments</code></td><td><code>activity_id</code></td><td>Return the segments matched in an activity</td></tr>
-<tr><td><code>get_activity_stamina_time_in_zones</code></td><td><code>activity_id, [metric]</code></td><td>Return the time spent in each stamina zone, by speed or by power</td></tr>
-<tr><td><code>get_activity_step_details</code></td><td><code>activity_id</code></td><td>Return the per-workout-step details of a structured workout activity</td></tr>
-<tr><td><code>get_activity_subsecond_details</code></td><td><code>activity_id, [maxchart]</code></td><td>Return sub-second samples (only when <code>metadataDTO.hasSubsecondData</code>)</td></tr>
-<tr><td><code>get_activity_swim_details</code></td><td><code>activity_id, [maxchart], [maxpoly]</code></td><td>Return details for a lap-swimming activity</td></tr>
-<tr><td><code>get_activity_time_in_gear</code></td><td><code>activity_id</code></td><td>Return the time spent in each bike gear</td></tr>
-<tr><td><code>get_activity_type_for_fit_sport</code></td><td><code>sport, [sub_sport]</code></td><td>Return the Connect activity type for a FIT sport and sub-sport</td></tr>
-<tr><td><code>get_activity_types</code></td><td>none</td><td>Return all activity types and their parent types</td></tr>
-<tr><td><code>get_activity_workouts</code></td><td><code>activity_id</code></td><td>Return the workouts linked to an activity</td></tr>
-<tr><td><code>get_adjacent_activities</code></td><td><code>activity_id</code></td><td>Return the ids of the previous and next activity (<code>None</code> when absent)</td></tr>
-<tr><td><code>get_available_metrics</code></td><td><code>start, end, [activity_types]</code></td><td>Return which progress-summary metrics have data per activity type</td></tr>
-<tr><td><code>get_favorite_activities</code></td><td><code>[limit]</code></td><td>Return activities marked as favorite (<code>activityList</code>)</td></tr>
-<tr><td><code>get_multi_day_activities</code></td><td><code>[start], [limit]</code></td><td>Return the account's multi-day activities, newest first</td></tr>
-<tr><td><code>get_multi_day_activity</code></td><td><code>multi_day_activity_id</code></td><td>Return one multi-day activity</td></tr>
-<tr><td><code>get_multi_day_activity_activities</code></td><td><code>multi_day_activity_id</code></td><td>Return the activities of a multi-day activity, oldest first</td></tr>
-<tr><td><code>get_multi_day_activity_daily_stats</code></td><td><code>multi_day_activity_id, [metrics]</code></td><td>Return a multi-day activity's stats per day, split by activity type</td></tr>
-<tr><td><code>get_multi_day_activity_elevation</code></td><td><code>multi_day_activity_id</code></td><td>Return the combined elevation profile of a multi-day activity</td></tr>
-<tr><td><code>get_multi_day_activity_for_activity</code></td><td><code>activity_id</code></td><td>Return the multi-day activity an activity belongs to, as a list</td></tr>
-<tr><td><code>get_multi_day_activity_lifetime_stats</code></td><td><code>[metrics]</code></td><td>Return totals over all of the account's multi-day activities</td></tr>
-<tr><td><code>get_multi_day_activity_map</code></td><td><code>multi_day_activity_id</code></td><td>Return the tracks of a multi-day activity's activities</td></tr>
-<tr><td><code>get_multi_day_activity_notes</code></td><td><code>multi_day_activity_id, [start], [end]</code></td><td>Return the per-day notes of a multi-day activity, <code>[{date, note}]</code></td></tr>
-<tr><td><code>get_multi_day_activity_totals</code></td><td><code>multi_day_activity_id, [metrics]</code></td><td>Return a multi-day activity's totals for some metrics</td></tr>
-<tr><td><code>get_weekly_activity_stats</code></td><td><code>start, end, [group_by_activity_type]</code></td><td>Return weekly activity aggregates (VO2 max, distance, duration, ...)</td></tr>
-<tr><td><code>search_activities</code></td><td><code>[start], [limit], **filters</code></td><td>Search activities with the full filter set of the web app's activity list</td></tr>
-</table>
-</details>
 <details><summary>Daily health <span class="count">(50)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_all_day_events</code></td><td><code>cdate</code></td><td>Return available daily events data 'cdate' format 'YYYY-MM-DD'. Includes autodetected activities, even if …</td></tr>
@@ -887,9 +883,8 @@
 
 <p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
 <h2 id="issues">6. GitHub issues</h2>
-<h3>Open (15)</h3><p>The table shows the issues in the recommended order.</p>
+<h3>Open (13)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">32 of 32</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">50 of 50</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">25 of 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a></td><td>Expose the phase 2 reads: body composition and blood pressure</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">12 of 12</td></tr>
@@ -903,9 +898,8 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/20">#20</a></td><td>Expose the phase 2 reads: women&#x27;s health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/40">#40</a></td><td>Correct small problems in the documentation</td><td><span class="lozenge grey">Documentation</span></td><td class="num">None</td></tr>
 </table>
-<h3>Closed (13)</h3>
+<h3>Closed (15)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
@@ -915,16 +909,17 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/6">#6</a></td><td>Add the activity command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/7">#7</a></td><td>Add the recovery and baseline commands</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/8">#8</a></td><td>Add the performance command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge green">Done</span></td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/23">#23</a></td><td>Add a read-only proxy around the library client</td><td><span class="lozenge green">Done</span> Pull request 24</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td><td>Add custom metrics on top of the proxy</td><td><span class="lozenge green">Done</span> Pull request 34</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge green">Done</span> Pull request 33</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/35">#35</a></td><td>Rename the project to garminconnect-for-agents and use one command</td><td><span class="lozenge green">Done</span> Pull request 36</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/37">#37</a></td><td>Publish the package on PyPI</td><td><span class="lozenge green">Done</span> Pull request 38</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/40">#40</a></td><td>Correct small problems in the documentation</td><td><span class="lozenge green">Done</span></td></tr>
 </table>
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
-<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 262 methods in 14 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p><p>Three methods need more than this, because <code>call</code> sends these arguments as text:</p><ul><li><code>calculate_nutrition_goals</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a>) needs decimal numbers.</li><li><code>get_dog_stats</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a>) needs a list of IDs.</li><li><code>search_courses</code> (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a>) needs decimal numbers.</li></ul></li>
-<li><h3>☐ 2. Correct small problems in the documentation (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/40">#40</a>)</h3><p>The issue lists the corrections.</p></li>
+<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 230 methods in 13 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
