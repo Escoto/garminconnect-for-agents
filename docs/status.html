@@ -292,7 +292,7 @@
 <h2 id="usable">3. Methods that you can use</h2>
 <p>You can use these methods with <code>call</code>. The <a href="limitations.md">known limitations</a> list the limits, and the methods that have no test with real data. Square brackets show an optional argument.</p>
 <div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-for-agents call get_sleep_data 2026-01-02</span><span class="ln">garminconnect-for-agents call get_activities 0 5 running</span></pre></div>
-<div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>call</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li><li>the filters of <code>search_activities</code></li></ul><p>The library uses its default values.</p></div></div>
+<div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>call</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li><li>the filters of <code>search_activities</code> and <code>search_training_plans</code></li></ul><p>The library uses its default values.</p></div></div>
 <h3>Activities (50)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>count_activities</code></td><td>none</td><td>Return total number of activities for the current user account</td></tr>
 <tr><td><code>get_activities</code></td><td><code>[start], [limit], [activitytype], [activitysubtype]</code></td><td>Return a page of activities, newest first, optionally filtered by type</td></tr>
@@ -525,7 +525,7 @@
 
 <h2 id="missing">4. Missing methods</h2>
 <p>These 117 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
-<p>Three of these methods send a POST request, but they do not change data: <code>get_dog_stats</code>, <code>search_training_plans</code> and <code>calculate_nutrition_goals</code>.</p>
+<p>Two of these methods send a POST request, but they do not change data: <code>get_dog_stats</code> and <code>calculate_nutrition_goals</code>.</p>
 <details><summary>Workouts <span class="count">(14)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/14">#14</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_next_scheduled_workout</code></td><td>none</td><td>Return the earliest upcoming scheduled workout (today or later)</td></tr>
@@ -895,7 +895,7 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge green">Done</span> Pull request 44</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge green">Done</span> Pull request 47</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a></td><td>Expose the phase 2 reads: body composition and blood pressure</td><td><span class="lozenge green">Done</span> Pull request 48</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge green">Done</span></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge green">Done</span> Pull request 49</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/23">#23</a></td><td>Add a read-only proxy around the library client</td><td><span class="lozenge green">Done</span> Pull request 24</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td><td>Add custom metrics on top of the proxy</td><td><span class="lozenge green">Done</span> Pull request 34</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge green">Done</span> Pull request 33</td></tr>

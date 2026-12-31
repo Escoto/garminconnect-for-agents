@@ -40,6 +40,7 @@ The library accepts these arguments only by name. `call` sends arguments only by
 | `get_lactate_threshold` | All. The method gives only the latest values. |
 | `get_training_load_activities` | `metrics`, `activitytype` |
 | `search_activities` | All filters. You can use only `start` and `limit`. |
+| `search_training_plans` | All filters. You can use only `start`, `limit` and `locale`. |
 
 ## Incorrect IDs
 
@@ -60,3 +61,12 @@ These methods do not tell you clearly that an ID does not exist.
 | `get_ecg`, `get_ecg_daily`, `get_ecg_list` | Garmin refused all requests with exit code 6. The probable cause is that the test account has no ECG data. |
 | `get_multi_day_activity`, `get_multi_day_activity_activities`, `get_multi_day_activity_daily_stats`, `get_multi_day_activity_elevation`, `get_multi_day_activity_map`, `get_multi_day_activity_notes`, `get_multi_day_activity_totals` | The test account has no multi-day activity. |
 | `get_one_rep_max_history` | The test account has no one-rep-max data. Garmin answers with exit code 6 and `Garmin has no data for this request.` |
+
+## Other limitations
+
+| Method | Limitation |
+|---|---|
+| `get_calendar_event` | Garmin has no data for the IDs that `get_calendar_events` gives. Use `get_calendar_events`. |
+| `get_report_status` | You cannot use it. Only a method that `call` does not permit can make a report ID. |
+| `get_training_plan_by_id` | Garmin refuses adaptive plans and plans that the user does not have. Use `get_adaptive_training_plan_by_id`. It accepts each type of plan. |
+| `search_courses` | Garmin refuses a request with an incorrect name in `course_types`. `road_biking` and `running` are correct. |
