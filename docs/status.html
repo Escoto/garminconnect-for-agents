@@ -193,16 +193,16 @@
 <ul>
 <li>All commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>call</code>.</li>
 <li>The <code>metrics</code> command has five custom metrics.</li>
-<li><code>call</code> can call <b>242 of the 334</b> read methods that are in scope. <b>92</b> methods are missing.</li>
-<li>Phase 1 is complete, with 71 methods. In phase 2, 171 of 263 methods are done.</li>
-<li>GitHub has <b>12 open issues</b> and 21 closed issues. 7 of the open issues add missing read methods. The other issues need a decision.</li>
+<li><code>call</code> can call <b>241 of the 333</b> read methods that are in scope. <b>92</b> methods are missing.</li>
+<li>Phase 1 is complete, with 71 methods. In phase 2, 170 of 262 methods are done.</li>
+<li>GitHub has <b>8 open issues</b> and 26 closed issues. 7 of the open issues add missing read methods. The other issue adds a flag for personal data.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
 <tr><td>Activities</td><td class="num">50</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Daily health</td><td class="num">77</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Metrics and performance</td><td class="num">46</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Body composition and blood pressure</td><td class="num">15</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-<tr><td>Training, calendar and courses</td><td class="num">26</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+<tr><td>Training, calendar and courses</td><td class="num">25</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Workouts</td><td class="num">14</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Profile and settings</td><td class="num">14</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Goals, badges and records</td><td class="num">0</td><td class="num">30</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
@@ -212,7 +212,7 @@
 <tr><td>Women&#x27;s health</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Dogs</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Golf</td><td class="num">0</td><td class="num">5</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
-<tr><th>Total</th><th class="num">242</th><th class="num">92</th><th>72%</th></tr></table>
+<tr><th>Total</th><th class="num">241</th><th class="num">92</th><th>72%</th></tr></table>
 <h2 id="proxy">2. How the proxy works</h2>
 <p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
 <figure>
@@ -489,7 +489,7 @@
 <tr><td><code>get_weigh_ins</code></td><td><code>startdate, enddate</code></td><td>Get weigh-ins between startdate and enddate using format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_weight_snapshot</code></td><td><code>start, end</code></td><td>Return all weigh-ins in a range as <code>dateWeightList</code> entries</td></tr>
 </table>
-<h3>Training, calendar and courses (26)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Training, calendar and courses (25)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>convert_activity_to_course</code></td><td><code>activity_id</code></td><td>Return a course object built from an activity's track (not yet saved)</td></tr>
 <tr><td><code>get_active_training_plans</code></td><td><code>[cdate]</code></td><td>Return the training plans active on a date (<code>trainingPlanList</code>)</td></tr>
 <tr><td><code>get_adaptive_training_plan_by_id</code></td><td><code>plan_id</code></td><td>Return details for a specific adaptive training plan</td></tr>
@@ -509,7 +509,6 @@
 <tr><td><code>get_pace_bands</code></td><td>none</td><td>Return the user's PacePro pace bands</td></tr>
 <tr><td><code>get_power_guides</code></td><td><code>[course_id]</code></td><td>Return the user's PowerGuide summaries, or those made for one course</td></tr>
 <tr><td><code>get_primary_event</code></td><td>none</td><td>Return the primary (focus) race event, or None when there is none</td></tr>
-<tr><td><code>get_report_status</code></td><td><code>report_id</code></td><td>Return the progress of a report export (<code>progress.status</code>)</td></tr>
 <tr><td><code>get_training_plan_by_id</code></td><td><code>plan_id</code></td><td>Return details for a specific training plan</td></tr>
 <tr><td><code>get_training_plan_tasks</code></td><td><code>plan_id, [locale]</code></td><td>Return the workout tasks of a training plan</td></tr>
 <tr><td><code>get_training_plans</code></td><td><code>[limit], [start], [status]</code></td><td>Return the user's training plans (<code>{"trainingPlanList": [...]}</code>)</td></tr>
@@ -837,14 +836,15 @@
 </table>
 </details>
 
-<details><summary>Downloads <span class="count">(6)</span></summary>
-<p>These methods only read, but they return a file and not JSON.</p><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<details><summary>Downloads <span class="count">(7)</span></summary>
+<p>These methods only read, but they return a file and not JSON. <code>get_report_status</code> has a use only together with <code>download_report</code>.</p><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>download_activity</code></td><td><code>activity_id, [dl_fmt]</code></td><td>Download an activity as the original file (zip), TCX, GPX, KML or CSV. For "Original" will return the zip …</td></tr>
 <tr><td><code>download_course</code></td><td><code>course_id, [fmt]</code></td><td>Download a course as GPX or FIT</td></tr>
 <tr><td><code>download_health_snapshot</code></td><td><code>requested_date</code></td><td>Download the Health Snapshot ZIP file for a calendar date</td></tr>
 <tr><td><code>download_health_snapshot_session</code></td><td><code>cdate, snapshot_uuid</code></td><td>Download one Health Snapshot session as a FIT file</td></tr>
 <tr><td><code>download_report</code></td><td><code>report_id</code></td><td>Download a finished report as PDF bytes</td></tr>
 <tr><td><code>download_workout</code></td><td><code>workout_id</code></td><td>Download a workout as a FIT file</td></tr>
+<tr><td><code>get_report_status</code></td><td><code>report_id</code></td><td>Return the progress of a report export (<code>progress.status</code>)</td></tr>
 </table>
 </details>
 
@@ -863,7 +863,7 @@
 
 <p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
 <h2 id="issues">6. GitHub issues</h2>
-<h3>Open (12)</h3><p>The table shows the issues in the recommended order.</p>
+<h3>Open (8)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a></td><td>Expose the phase 2 reads: goals, badges and records</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">30 of 30</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/17">#17</a></td><td>Expose the phase 2 reads: gear</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 11</td></tr>
@@ -872,13 +872,9 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/20">#20</a></td><td>Expose the phase 2 reads: women&#x27;s health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/50">#50</a></td><td>get_calendar_event finds no data for a real event ID</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/51">#51</a></td><td>get_report_status has no use in a read-only proxy</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/54">#54</a></td><td>Decide about the profile reads that give personal data</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/55">#55</a></td><td>call returns exit code 6 for some arguments of an incorrect type</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/56">#56</a></td><td>Eleven methods have no test with real data</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/58">#58</a></td><td>Add a flag that disables the personal data reads</td><td><span class="lozenge grey">Privacy</span></td><td class="num">None</td></tr>
 </table>
-<h3>Closed (21)</h3>
+<h3>Closed (26)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
@@ -901,11 +897,16 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/35">#35</a></td><td>Rename the project to garminconnect-for-agents and use one command</td><td><span class="lozenge green">Done</span> Pull request 36</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/37">#37</a></td><td>Publish the package on PyPI</td><td><span class="lozenge green">Done</span> Pull request 38</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/40">#40</a></td><td>Correct small problems in the documentation</td><td><span class="lozenge green">Done</span> Pull request 42</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/50">#50</a></td><td>get_calendar_event finds no data for a real event ID</td><td><span class="lozenge green">Done</span> Pull request 59</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/51">#51</a></td><td>get_report_status has no use in a read-only proxy</td><td><span class="lozenge green">Done</span> Pull request 59</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/54">#54</a></td><td>Decide about the profile reads that give personal data</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/58">#58</a></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/55">#55</a></td><td>call returns exit code 6 for some arguments of an incorrect type</td><td><span class="lozenge green">Done</span> Pull request 59</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/56">#56</a></td><td>Eleven methods have no test with real data</td><td><span class="lozenge green">Done</span> Pull request 59</td></tr>
 </table>
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
 <li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 92 methods in 7 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p></li>
-<li><h3>☐ 2. Decide about the open problems (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/50">#50</a>, <a href="https://github.com/Escoto/garminconnect-for-agents/issues/51">#51</a>, <a href="https://github.com/Escoto/garminconnect-for-agents/issues/54">#54</a>, <a href="https://github.com/Escoto/garminconnect-for-agents/issues/55">#55</a>, <a href="https://github.com/Escoto/garminconnect-for-agents/issues/56">#56</a>)</h3><p>Each issue gives the possible solutions.</p></li>
+<li><h3>☐ 2. Add a flag that disables the personal data reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/58">#58</a>)</h3><p>Let the user disable the methods that give personal data, with an environment variable or a command line option.</p></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>

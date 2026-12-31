@@ -104,5 +104,5 @@ def call(args: Namespace) -> Any:
         method = getattr(garmin, args.method)
         try:
             return method(*convert(method, args.arguments))
-        except ValueError:
+        except (TypeError, ValueError):
             raise CliError(EXIT_USAGE, "Incorrect arguments for this method.") from None

@@ -68,8 +68,20 @@ These methods do not tell you clearly that an ID does not exist.
 
 | Method | Limitation |
 |---|---|
-| `get_calendar_event` | Garmin has no data for the IDs that `get_calendar_events` gives. Use `get_calendar_events`. |
+| `get_calendar_event` | Garmin has no data for the IDs that `get_calendar_events` gives. See the example below. |
 | `get_next_scheduled_workout` | It looks only in this month and the next month. It does not find all the workouts of an adaptive plan. |
-| `get_report_status` | You cannot use it. Only a method that `call` does not permit can make a report ID. |
 | `get_training_plan_by_id` | Garmin refuses adaptive plans and plans that the user does not have. Use `get_adaptive_training_plan_by_id`. It accepts each type of plan. |
 | `search_courses` | Garmin refuses a request with an incorrect name in `course_types`. `road_biking` and `running` are correct. |
+
+### Example: `get_calendar_event`
+
+1. `call get_calendar_events 2026-01-01 2026-12-31` gives an event with the `id` 123.
+2. `call get_calendar_event 123` gives exit code 6 and `Garmin has no data for this request. Do not try again.`
+
+This occurred with all the events that we tried. All of them were in the past. The cause is not in this project. Use the event data from `get_calendar_events`.
+
+## Methods that are not available
+
+| Method | Cause |
+|---|---|
+| `get_report_status` | We removed it on purpose, until the library is fully stable. It needs a report ID, and only a method that `call` does not permit can make one. |
