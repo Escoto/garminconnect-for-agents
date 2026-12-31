@@ -175,7 +175,6 @@ READS = frozenset(
         "get_privacy_settings",
         "get_progress_summary_between_dates",
         "get_race_predictions",
-        "get_report_status",
         "get_respiration_data",
         "get_rhr_daily",
         "get_rhr_day",
