@@ -4,12 +4,20 @@ This page lists the known limitations of the methods that `call` can use, with l
 
 ## Date ranges and counts
 
-If the library refuses a value, the exit code is 2. If Garmin refuses it, the exit code is 6.
+If the library refuses a value, the exit code is 2. If Garmin refuses it, the exit code is 6. The number of days in a range includes the start date and the end date.
 
 | Method | Limitation | Refused by |
 |---|---|---|
 | `get_activities` | `limit` is 1000 at most. | Library |
-| `get_daily_hydration_stats` | A range of 31 days operates. Garmin refuses 61 days. The exact limit is not known. | Garmin |
+| `get_body_battery` | The range is 31 days at most. | Garmin |
+| `get_daily_body_battery_stats` | The range is 28 days at most. | Garmin |
+| `get_daily_floors_stats` | The range is 28 days at most. | Garmin |
+| `get_daily_heart_rate_stats` | The range is 28 days at most. | Garmin |
+| `get_daily_hydration_stats` | The range is 31 days at most. | Garmin |
+| `get_daily_intensity_minutes_stats` | The range is 31 days at most. | Garmin |
+| `get_daily_respiration_stats` | The range is 31 days at most. | Garmin |
+| `get_daily_stress_stats` | The range is 28 days at most. | Garmin |
+| `get_daily_summaries` | The range is 366 days at most. | Garmin |
 | `get_hourly_intensity_minutes` | `days` is 7 at most. | Library |
 | `get_hourly_intensity_minutes` | All the days must be in the same calendar week. | Garmin |
 | `get_lifestyle_logging_stats` | `end` is 31 days after `start` at most. | Library |
