@@ -193,14 +193,14 @@
 <ul>
 <li>All commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>call</code>.</li>
 <li>The <code>metrics</code> command has five custom metrics.</li>
-<li><code>call</code> can call <b>154 of the 334</b> read methods that are in scope. <b>180</b> methods are missing.</li>
-<li>Phase 1 is complete, with 71 methods. In phase 2, 83 of 263 methods are done.</li>
-<li>GitHub has <b>12 open issues</b> and 16 closed issues. All the open issues add missing read methods.</li>
+<li><code>call</code> can call <b>179 of the 334</b> read methods that are in scope. <b>155</b> methods are missing.</li>
+<li>Phase 1 is complete, with 71 methods. In phase 2, 108 of 263 methods are done.</li>
+<li>GitHub has <b>11 open issues</b> and 17 closed issues. All the open issues add missing read methods.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
 <tr><td>Activities</td><td class="num">50</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Daily health</td><td class="num">77</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-<tr><td>Metrics and performance</td><td class="num">21</td><td class="num">25</td><td><div class="bar"><i style="width:46%"></i></div></td></tr>
+<tr><td>Metrics and performance</td><td class="num">46</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Body composition and blood pressure</td><td class="num">3</td><td class="num">12</td><td><div class="bar"><i style="width:20%"></i></div></td></tr>
 <tr><td>Training, calendar and courses</td><td class="num">0</td><td class="num">26</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Workouts</td><td class="num">0</td><td class="num">14</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
@@ -212,7 +212,7 @@
 <tr><td>Women&#x27;s health</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Dogs</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Golf</td><td class="num">0</td><td class="num">5</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
-<tr><th>Total</th><th class="num">154</th><th class="num">180</th><th>46%</th></tr></table>
+<tr><th>Total</th><th class="num">179</th><th class="num">155</th><th>54%</th></tr></table>
 <h2 id="proxy">2. How the proxy works</h2>
 <p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
 <figure>
@@ -290,7 +290,7 @@
 <tr><td>5</td><td>Garmin limits the requests. Try again later.</td></tr>
 <tr><td>6</td><td>Garmin is unreachable, the query failed, or a different command uses the login. Most messages tell the caller if it can try again. If the message does not, try again one time at most.</td></tr></table>
 <h2 id="usable">3. Methods that you can use</h2>
-<p>You can use these 154 methods with <code>call</code>. 144 of them returned exit code 0 with the live Garmin API and library version 0.3.22 or 0.3.23. Seven methods need the ID of a multi-day activity, and the test account has none: <code>get_multi_day_activity</code> and its <code>_activities</code>, <code>_daily_stats</code>, <code>_elevation</code>, <code>_map</code>, <code>_notes</code> and <code>_totals</code> methods. Garmin refused <code>get_ecg</code>, <code>get_ecg_daily</code> and <code>get_ecg_list</code>, and the test account has no known ECG data. Square brackets show an optional argument.</p>
+<p>You can use these methods with <code>call</code>. The <a href="limitations.md">known limitations</a> list the limits, and the methods that have no test with real data. Square brackets show an optional argument.</p>
 <div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-for-agents call get_sleep_data 2026-01-02</span><span class="ln">garminconnect-for-agents call get_activities 0 5 running</span></pre></div>
 <div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>call</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li><li>the filters of <code>search_activities</code></li></ul><p>The library uses its default values.</p></div></div>
 <h3>Activities (50)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
@@ -424,23 +424,48 @@
 <tr><td><code>get_weekly_stress</code></td><td><code>end, [weeks]</code></td><td>Fetch weekly stress aggregates</td></tr>
 <tr><td><code>get_weekly_wellness_stats</code></td><td><code>start, end, [metric_ids]</code></td><td>Return weekly wellness metrics (default: resting heart rate, id 60)</td></tr>
 </table>
-<h3>Metrics and performance (21)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Metrics and performance (46)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_acclimation_stats</code></td><td><code>start, end</code></td><td>Return SpO2 acclimation statistics over a date range</td></tr>
+<tr><td><code>get_activity_power_curve</code></td><td><code>activity_id</code></td><td>Return the power curve of one activity (empty without power data)</td></tr>
+<tr><td><code>get_biometric_stats</code></td><td><code>start, end, [aggregation], [user_first_day]</code></td><td>Return aggregated biometric statistics (weight, body fat, LT, ...) per period</td></tr>
+<tr><td><code>get_critical_swim_speed</code></td><td><code>[cdate]</code></td><td>Return the latest Critical Swim Speed as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_critical_swim_speed_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return Critical Swim Speed history for a date range</td></tr>
+<tr><td><code>get_current_biometrics</code></td><td>none</td><td>Return the current biometric profile (height, weight, VO2 max, LT, FTP)</td></tr>
+<tr><td><code>get_cycling_ability</code></td><td><code>[cdate]</code></td><td>Return the latest Cycling Ability profile as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_cycling_ability_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return Cycling Ability history (<code>cyclingAbilitiesMap</code> keyed by date)</td></tr>
 <tr><td><code>get_cycling_ftp</code></td><td>none</td><td>Return cycling Functional Threshold Power (FTP) information</td></tr>
 <tr><td><code>get_daily_training_status</code></td><td><code>cdate</code></td><td>Return the training status for a single day for the current user</td></tr>
 <tr><td><code>get_endurance_score</code></td><td><code>startdate, [enddate], [aggregation]</code></td><td>Return endurance score by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'. Using a …</td></tr>
+<tr><td><code>get_exercise_stats</code></td><td><code>start, end, [aggregation], [activity_type]</code></td><td>Return the totals per exercise of strength (or other set-based) workouts</td></tr>
+<tr><td><code>get_fitness_age_daily</code></td><td><code>start, end</code></td><td>Return daily Fitness Age history (fitness age, RHR, body fat, ...)</td></tr>
 <tr><td><code>get_fitness_age_details</code></td><td><code>[cdate]</code></td><td>Return Fitness Age with its components and achievable targets</td></tr>
+<tr><td><code>get_fitness_age_weekly</code></td><td><code>[end], [weeks]</code></td><td>Return weekly Fitness Age history for <code>weeks</code> weeks ending at <code>end</code></td></tr>
+<tr><td><code>get_fitnessage_data</code></td><td><code>cdate</code></td><td>Return Fitness Age data for current user</td></tr>
 <tr><td><code>get_functional_threshold_power_range</code></td><td><code>start, end, [sport], [aggregation]</code></td><td>Return historic functional threshold power for a Garmin sport</td></tr>
+<tr><td><code>get_glucose_data</code></td><td><code>cdate</code></td><td>Return logged glucose readings for a day (<code>glucoseList</code>)</td></tr>
+<tr><td><code>get_glucose_data_range</code></td><td><code>start, end</code></td><td>Return logged glucose readings for a date range</td></tr>
 <tr><td><code>get_heart_rate_zones</code></td><td>none</td><td>Return configured heart rate zones for all sport profiles</td></tr>
+<tr><td><code>get_heart_rate_zones_v2</code></td><td><code>[generate_defaults]</code></td><td>Return heart rate zones per sport from the v2 endpoint the web app uses</td></tr>
+<tr><td><code>get_heat_altitude_acclimation</code></td><td><code>[cdate]</code></td><td>Return heat and altitude acclimation as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_heat_altitude_acclimation_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return heat and altitude acclimation history for a date range</td></tr>
 <tr><td><code>get_hill_score</code></td><td><code>startdate, [enddate]</code></td><td>Return hill score by day from 'startdate' format 'YYYY-MM-DD' to enddate 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_lactate_threshold</code></td><td><code>[latest], [start_date], [end_date], [aggregation]</code></td><td>Return running lactate threshold information, including heart rate, power, and speed</td></tr>
 <tr><td><code>get_max_metrics</code></td><td><code>cdate</code></td><td>Return available max metric data for 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_max_metrics_latest</code></td><td><code>[cdate]</code></td><td>Return the latest VO2 max record as of <code>cdate</code> (default today)</td></tr>
 <tr><td><code>get_max_metrics_range</code></td><td><code>start, end, [aggregation], [sport]</code></td><td>Return max metric data for a date range ('start'/'end' format 'YYYY-MM-DD')</td></tr>
 <tr><td><code>get_morning_training_readiness</code></td><td><code>cdate</code></td><td>Return morning training readiness data for current user</td></tr>
+<tr><td><code>get_one_rep_max</code></td><td><code>[cdate], [exercise_type]</code></td><td>Return current estimated one-rep-max values (strength training)</td></tr>
+<tr><td><code>get_one_rep_max_history</code></td><td><code>exercise_type, start, end, [aggregation]</code></td><td>Return one-rep-max history for an exercise (<code>daily</code> or <code>monthly</code>)</td></tr>
+<tr><td><code>get_power_curve</code></td><td><code>start, end, [sport]</code></td><td>Return the power curve (best power per duration) for a date range</td></tr>
 <tr><td><code>get_power_zones</code></td><td>none</td><td>Return configured power zones for all supported sports</td></tr>
+<tr><td><code>get_power_zones_for_sport</code></td><td><code>sport</code></td><td>Return configured power zones for a Garmin sport key</td></tr>
 <tr><td><code>get_race_predictions</code></td><td><code>[startdate], [enddate], [_type]</code></td><td>Return race predictions for the 5k, 10k, half marathon and marathon</td></tr>
+<tr><td><code>get_running_economy</code></td><td><code>[cdate]</code></td><td>Return the latest Running Economy score as of <code>cdate</code> (default today)</td></tr>
+<tr><td><code>get_running_economy_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return Running Economy history for a date range</td></tr>
 <tr><td><code>get_running_tolerance</code></td><td><code>startdate, enddate, [aggregation]</code></td><td>Return running tolerance data for date range</td></tr>
+<tr><td><code>get_spo2_acclimation_data</code></td><td><code>[cdate]</code></td><td>Return daily pulse ox readings together with acclimation values</td></tr>
 <tr><td><code>get_stamina_curve</code></td><td><code>[cdate], [sport_type]</code></td><td>Return the latest stamina curve for <code>sport_type</code> (<code>running</code>/<code>cycling</code>)</td></tr>
+<tr><td><code>get_stamina_curve_change</code></td><td><code>start, end</code></td><td>Return the earliest and latest stamina curves within a date range</td></tr>
 <tr><td><code>get_training_four_week_load_balance</code></td><td><code>cdate</code></td><td>Return training load balance (load focus) data for the current user</td></tr>
 <tr><td><code>get_training_readiness</code></td><td><code>cdate</code></td><td>Return training readiness data for 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_training_readiness_range</code></td><td><code>start, end</code></td><td>Return training readiness entries for a date range</td></tr>
@@ -459,37 +484,8 @@
 </table>
 
 <h2 id="missing">4. Missing methods</h2>
-<p>These 180 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
+<p>These 155 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
 <p>Three of these methods send a POST request, but they do not change data: <code>get_dog_stats</code>, <code>search_training_plans</code> and <code>calculate_nutrition_goals</code>.</p>
-<details><summary>Metrics and performance <span class="count">(25)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
-<tr><td><code>get_acclimation_stats</code></td><td><code>start, end</code></td><td>Return SpO2 acclimation statistics over a date range</td></tr>
-<tr><td><code>get_activity_power_curve</code></td><td><code>activity_id</code></td><td>Return the power curve of one activity (empty without power data)</td></tr>
-<tr><td><code>get_biometric_stats</code></td><td><code>start, end, [aggregation], [user_first_day]</code></td><td>Return aggregated biometric statistics (weight, body fat, LT, ...) per period</td></tr>
-<tr><td><code>get_critical_swim_speed</code></td><td><code>[cdate]</code></td><td>Return the latest Critical Swim Speed as of <code>cdate</code> (default today)</td></tr>
-<tr><td><code>get_critical_swim_speed_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return Critical Swim Speed history for a date range</td></tr>
-<tr><td><code>get_current_biometrics</code></td><td>none</td><td>Return the current biometric profile (height, weight, VO2 max, LT, FTP)</td></tr>
-<tr><td><code>get_cycling_ability</code></td><td><code>[cdate]</code></td><td>Return the latest Cycling Ability profile as of <code>cdate</code> (default today)</td></tr>
-<tr><td><code>get_cycling_ability_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return Cycling Ability history (<code>cyclingAbilitiesMap</code> keyed by date)</td></tr>
-<tr><td><code>get_exercise_stats</code></td><td><code>start, end, [aggregation], [activity_type]</code></td><td>Return the totals per exercise of strength (or other set-based) workouts</td></tr>
-<tr><td><code>get_fitness_age_daily</code></td><td><code>start, end</code></td><td>Return daily Fitness Age history (fitness age, RHR, body fat, ...)</td></tr>
-<tr><td><code>get_fitness_age_weekly</code></td><td><code>[end], [weeks]</code></td><td>Return weekly Fitness Age history for <code>weeks</code> weeks ending at <code>end</code></td></tr>
-<tr><td><code>get_fitnessage_data</code></td><td><code>cdate</code></td><td>Return Fitness Age data for current user</td></tr>
-<tr><td><code>get_glucose_data</code></td><td><code>cdate</code></td><td>Return logged glucose readings for a day (<code>glucoseList</code>)</td></tr>
-<tr><td><code>get_glucose_data_range</code></td><td><code>start, end</code></td><td>Return logged glucose readings for a date range</td></tr>
-<tr><td><code>get_heart_rate_zones_v2</code></td><td><code>[generate_defaults]</code></td><td>Return heart rate zones per sport from the v2 endpoint the web app uses</td></tr>
-<tr><td><code>get_heat_altitude_acclimation</code></td><td><code>[cdate]</code></td><td>Return heat and altitude acclimation as of <code>cdate</code> (default today)</td></tr>
-<tr><td><code>get_heat_altitude_acclimation_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return heat and altitude acclimation history for a date range</td></tr>
-<tr><td><code>get_one_rep_max</code></td><td><code>[cdate], [exercise_type]</code></td><td>Return current estimated one-rep-max values (strength training)</td></tr>
-<tr><td><code>get_one_rep_max_history</code></td><td><code>exercise_type, start, end, [aggregation]</code></td><td>Return one-rep-max history for an exercise (<code>daily</code> or <code>monthly</code>)</td></tr>
-<tr><td><code>get_power_curve</code></td><td><code>start, end, [sport]</code></td><td>Return the power curve (best power per duration) for a date range</td></tr>
-<tr><td><code>get_power_zones_for_sport</code></td><td><code>sport</code></td><td>Return configured power zones for a Garmin sport key</td></tr>
-<tr><td><code>get_running_economy</code></td><td><code>[cdate]</code></td><td>Return the latest Running Economy score as of <code>cdate</code> (default today)</td></tr>
-<tr><td><code>get_running_economy_range</code></td><td><code>start, end, [aggregation]</code></td><td>Return Running Economy history for a date range</td></tr>
-<tr><td><code>get_spo2_acclimation_data</code></td><td><code>[cdate]</code></td><td>Return daily pulse ox readings together with acclimation values</td></tr>
-<tr><td><code>get_stamina_curve_change</code></td><td><code>start, end</code></td><td>Return the earliest and latest stamina curves within a date range</td></tr>
-</table>
-</details>
 <details><summary>Body composition and blood pressure <span class="count">(12)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_blood_pressure</code></td><td><code>startdate, [enddate]</code></td><td>Return blood pressure by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'</td></tr>
@@ -879,9 +875,8 @@
 
 <p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
 <h2 id="issues">6. GitHub issues</h2>
-<h3>Open (12)</h3><p>The table shows the issues in the recommended order.</p>
+<h3>Open (11)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">25 of 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a></td><td>Expose the phase 2 reads: body composition and blood pressure</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">12 of 12</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">26 of 26</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/14">#14</a></td><td>Expose the phase 2 reads: workouts</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">14 of 14</td></tr>
@@ -894,7 +889,7 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
 </table>
-<h3>Closed (16)</h3>
+<h3>Closed (17)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
@@ -905,7 +900,8 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/7">#7</a></td><td>Add the recovery and baseline commands</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/8">#8</a></td><td>Add the performance command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge green">Done</span> Pull request 42</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge green">Done</span></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge green">Done</span> Pull request 44</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge green">Done</span></td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/23">#23</a></td><td>Add a read-only proxy around the library client</td><td><span class="lozenge green">Done</span> Pull request 24</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td><td>Add custom metrics on top of the proxy</td><td><span class="lozenge green">Done</span> Pull request 34</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge green">Done</span> Pull request 33</td></tr>
@@ -915,7 +911,7 @@
 </table>
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
-<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 180 methods in 12 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p></li>
+<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 155 methods in 11 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
