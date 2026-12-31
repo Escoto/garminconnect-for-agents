@@ -189,17 +189,17 @@
 <li><a href="#state">Current state</a></li><li><a href="#proxy">How the proxy works</a></li><li><a href="#usable">Methods that you can use</a></li><li><a href="#missing">Missing methods</a></li><li><a href="#scope">Methods that are not planned</a></li><li><a href="#issues">GitHub issues</a></li><li><a href="#todo">TODO</a></li><li><a href="#update">How to update this page</a></li>
 </ol></div>
 <h2 id="state">1. Current state</h2>
-<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 30 December 2026, with library version 0.3.23.</p>
+<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 31 December 2026, with library version 0.3.23.</p>
 <ul>
 <li>All commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>call</code>.</li>
 <li>The <code>metrics</code> command has five custom metrics.</li>
-<li><code>call</code> can call <b>104 of the 334</b> read methods that are in scope. <b>230</b> methods are missing.</li>
-<li>Phase 1 is complete, with 71 methods. In phase 2, 33 of 263 methods are done.</li>
-<li>GitHub has <b>13 open issues</b> and 15 closed issues. All the open issues add missing read methods.</li>
+<li><code>call</code> can call <b>154 of the 334</b> read methods that are in scope. <b>180</b> methods are missing.</li>
+<li>Phase 1 is complete, with 71 methods. In phase 2, 83 of 263 methods are done.</li>
+<li>GitHub has <b>12 open issues</b> and 16 closed issues. All the open issues add missing read methods.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
 <tr><td>Activities</td><td class="num">50</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-<tr><td>Daily health</td><td class="num">27</td><td class="num">50</td><td><div class="bar"><i style="width:35%"></i></div></td></tr>
+<tr><td>Daily health</td><td class="num">77</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Metrics and performance</td><td class="num">21</td><td class="num">25</td><td><div class="bar"><i style="width:46%"></i></div></td></tr>
 <tr><td>Body composition and blood pressure</td><td class="num">3</td><td class="num">12</td><td><div class="bar"><i style="width:20%"></i></div></td></tr>
 <tr><td>Training, calendar and courses</td><td class="num">0</td><td class="num">26</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
@@ -212,7 +212,7 @@
 <tr><td>Women&#x27;s health</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Dogs</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Golf</td><td class="num">0</td><td class="num">5</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
-<tr><th>Total</th><th class="num">104</th><th class="num">230</th><th>31%</th></tr></table>
+<tr><th>Total</th><th class="num">154</th><th class="num">180</th><th>46%</th></tr></table>
 <h2 id="proxy">2. How the proxy works</h2>
 <p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
 <figure>
@@ -290,7 +290,7 @@
 <tr><td>5</td><td>Garmin limits the requests. Try again later.</td></tr>
 <tr><td>6</td><td>Garmin is unreachable, the query failed, or a different command uses the login. Most messages tell the caller if it can try again. If the message does not, try again one time at most.</td></tr></table>
 <h2 id="usable">3. Methods that you can use</h2>
-<p>You can use these 104 methods with <code>call</code>. 97 of them returned exit code 0 with the live Garmin API and library version 0.3.22 or 0.3.23. The other seven need the ID of a multi-day activity, and the test account has none: <code>get_multi_day_activity</code> and its <code>_activities</code>, <code>_daily_stats</code>, <code>_elevation</code>, <code>_map</code>, <code>_notes</code> and <code>_totals</code> methods. Square brackets show an optional argument.</p>
+<p>You can use these 154 methods with <code>call</code>. 144 of them returned exit code 0 with the live Garmin API and library version 0.3.22 or 0.3.23. Seven methods need the ID of a multi-day activity, and the test account has none: <code>get_multi_day_activity</code> and its <code>_activities</code>, <code>_daily_stats</code>, <code>_elevation</code>, <code>_map</code>, <code>_notes</code> and <code>_totals</code> methods. Garmin refused <code>get_ecg</code>, <code>get_ecg_daily</code> and <code>get_ecg_list</code>, and the test account has no known ECG data. Square brackets show an optional argument.</p>
 <div class="code-block"><div class="code-title">Example</div><pre><span class="ln">garminconnect-for-agents call get_sleep_data 2026-01-02</span><span class="ln">garminconnect-for-agents call get_activities 0 5 running</span></pre></div>
 <div class="panel note"><div class="icon">?</div><div class="body"><p><b>Arguments by name.</b> <code>call</code> sends arguments by position only. Thus, you cannot use these optional arguments:</p><ul><li><code>metrics</code> and <code>activitytype</code> of <code>get_training_load_activities</code></li><li><code>sport</code> and <code>aggregation</code> of <code>get_functional_threshold_power_range</code></li><li>all arguments of <code>get_lactate_threshold</code>, which gives the latest values</li><li>the filters of <code>search_activities</code></li></ul><p>The library uses its default values.</p></div></div>
 <h3>Activities (50)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
@@ -345,34 +345,84 @@
 <tr><td><code>get_weekly_activity_stats</code></td><td><code>start, end, [group_by_activity_type]</code></td><td>Return weekly activity aggregates (VO2 max, distance, duration, ...)</td></tr>
 <tr><td><code>search_activities</code></td><td><code>[start], [limit], **filters</code></td><td>Search activities with the full filter set of the web app's activity list</td></tr>
 </table>
-<h3>Daily health (27)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Daily health (77)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_all_day_events</code></td><td><code>cdate</code></td><td>Return available daily events data 'cdate' format 'YYYY-MM-DD'. Includes autodetected activities, even if …</td></tr>
 <tr><td><code>get_all_day_stress</code></td><td><code>cdate</code></td><td>Return available all day stress data 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_body_battery</code></td><td><code>startdate, [enddate]</code></td><td>Return body battery values by day for 'startdate' format 'YYYY-MM-DD' through enddate 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_body_battery_events</code></td><td><code>cdate</code></td><td>Return body battery events for date 'cdate' format 'YYYY-MM-DD'. The return value is a list of …</td></tr>
+<tr><td><code>get_body_battery_message</code></td><td>none</td><td>Return the data behind today's Body Battery message in the app</td></tr>
+<tr><td><code>get_calorie_summary</code></td><td><code>start, end, [current_date]</code></td><td>Return daily nutrition totals per meal with goals for a date range</td></tr>
 <tr><td><code>get_calories_daily</code></td><td><code>start, end</code></td><td>Return daily active + resting (BMR) calories for a date range</td></tr>
 <tr><td><code>get_daily_body_battery_stats</code></td><td><code>start, end</code></td><td>Return the daily Body Battery low/high values</td></tr>
+<tr><td><code>get_daily_floors_stats</code></td><td><code>start, end</code></td><td>Return floors ascended/descended and the floors goal per day</td></tr>
 <tr><td><code>get_daily_heart_rate_stats</code></td><td><code>start, end</code></td><td>Return resting / min / max heart rate per day</td></tr>
+<tr><td><code>get_daily_hydration_stats</code></td><td><code>start, end</code></td><td>Return hydration intake per day</td></tr>
+<tr><td><code>get_daily_intensity_minutes_stats</code></td><td><code>start, end</code></td><td>Return moderate/vigorous intensity minutes per day with the weekly goal</td></tr>
+<tr><td><code>get_daily_movement</code></td><td><code>[cdate]</code></td><td>Return the daily movement chart (movement per 15-minute block)</td></tr>
+<tr><td><code>get_daily_respiration_stats</code></td><td><code>start, end</code></td><td>Return average waking and sleeping respiration per day</td></tr>
+<tr><td><code>get_daily_sleep</code></td><td><code>[cdate], [non_sleep_buffer_minutes]</code></td><td>Return sleep data for a day from the newer sleep-service endpoint</td></tr>
+<tr><td><code>get_daily_stats</code></td><td><code>start, end, [stats_type], [current_date], [aggregated]</code></td><td>Return a daily series of steps, pushes or calories with aggregations</td></tr>
 <tr><td><code>get_daily_steps</code></td><td><code>start, end</code></td><td>Fetch available steps data 'start' and 'end' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_daily_stress_stats</code></td><td><code>start, end</code></td><td>Return overall stress level and stress durations per day</td></tr>
 <tr><td><code>get_daily_summaries</code></td><td><code>start, end</code></td><td>Return full daily summaries for a date range in one call</td></tr>
+<tr><td><code>get_ecg</code></td><td><code>ecg_id</code></td><td>Return one ECG recording with its waveform</td></tr>
+<tr><td><code>get_ecg_daily</code></td><td><code>start, end</code></td><td>Return ECG recordings per day for a date range</td></tr>
+<tr><td><code>get_ecg_list</code></td><td><code>[start], [end], [page_size], [page]</code></td><td>Return a page of ECG recordings</td></tr>
+<tr><td><code>get_floors</code></td><td><code>cdate</code></td><td>Fetch available floors data 'cDate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_health_snapshot</code></td><td><code>cdate, snapshot_uuid</code></td><td>Return one Health Snapshot session summary</td></tr>
+<tr><td><code>get_health_snapshot_epochs</code></td><td><code>snapshot_uuid</code></td><td>Return the per-epoch samples (HR, HRV, SpO2, ...) of a Health Snapshot</td></tr>
+<tr><td><code>get_health_snapshots</code></td><td><code>[cdate]</code></td><td>Return Health Snapshot sessions recorded on a day</td></tr>
+<tr><td><code>get_health_snapshots_range</code></td><td><code>start, end</code></td><td>Return Health Snapshot sessions recorded in a date range</td></tr>
+<tr><td><code>get_health_status</code></td><td><code>[cdate]</code></td><td>Return Health Status for a day (default today)</td></tr>
+<tr><td><code>get_health_status_range</code></td><td><code>start, end</code></td><td>Return Health Status summaries for each day in a date range</td></tr>
 <tr><td><code>get_heart_rates</code></td><td><code>cdate</code></td><td>Fetch available heart rates data 'cDate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_hourly_intensity_minutes</code></td><td><code>[end], [days]</code></td><td>Return intensity minutes per hour for up to 7 days ending at <code>end</code></td></tr>
 <tr><td><code>get_hrv_data</code></td><td><code>cdate</code></td><td>Return HRV (Heart Rate Variability) data for 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_hrv_data_range</code></td><td><code>start, end</code></td><td>Return HRV (Heart Rate Variability) data for a date range</td></tr>
+<tr><td><code>get_hydration_all_data</code></td><td><code>[cdate]</code></td><td>Return hydration intake, goal, sweat loss and container settings for a day</td></tr>
+<tr><td><code>get_hydration_data</code></td><td><code>cdate</code></td><td>Return available hydration data 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_intensity_minutes_data</code></td><td><code>cdate</code></td><td>Return available Intensity Minutes data 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_jetlag_status</code></td><td><code>[cdate]</code></td><td>Return the Jet Lag Adviser guidance for a day (empty dict without a trip)</td></tr>
+<tr><td><code>get_jetlag_trips</code></td><td>none</td><td>Return all Jet Lag Adviser trips, each with its flights</td></tr>
+<tr><td><code>get_lifestyle_auto_logging</code></td><td>none</td><td>Return the lifestyle auto-logging setting as <code>{"key", "value"}</code></td></tr>
+<tr><td><code>get_lifestyle_behaviors</code></td><td><code>cdate</code></td><td>Return every lifestyle logging behavior, built-in and custom</td></tr>
+<tr><td><code>get_lifestyle_logging_data</code></td><td><code>cdate</code></td><td>Return lifestyle logging data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_lifestyle_logging_stats</code></td><td><code>start, end</code></td><td>Return how many tracked behaviors were logged on each day of a range</td></tr>
+<tr><td><code>get_lifetime_totals</code></td><td>none</td><td>Return lifetime totals (distance, steps, calories, active days, ...)</td></tr>
+<tr><td><code>get_manual_stress_levels</code></td><td><code>start, end</code></td><td>Return the stress levels the user logged by hand in a date range</td></tr>
+<tr><td><code>get_monthly_steps</code></td><td><code>[end], [months]</code></td><td>Return monthly step totals for <code>months</code> months ending at <code>end</code></td></tr>
+<tr><td><code>get_monthly_wellness_stats</code></td><td><code>start, end, [metric_ids]</code></td><td>Return monthly wellness metrics (default: resting heart rate, id 60)</td></tr>
+<tr><td><code>get_naps</code></td><td><code>[cdate], [include_overlaps]</code></td><td>Return naps recorded on a day</td></tr>
+<tr><td><code>get_nutrition_daily_food_log</code></td><td><code>cdate, [include_goals], [include_nutrition], [meal_id]</code></td><td>Return food log summary for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_nutrition_daily_meals</code></td><td><code>cdate</code></td><td>Return meals summary for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_nutrition_daily_settings</code></td><td><code>cdate</code></td><td>Return nutrition settings for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_nutrition_status</code></td><td>none</td><td>Return whether nutrition tracking (or MyFitnessPal) is in use</td></tr>
 <tr><td><code>get_respiration_data</code></td><td><code>cdate</code></td><td>Return available respiration data 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_rhr_daily</code></td><td><code>start, end</code></td><td>Return daily resting heart rate for a date range ('start'/'end' format 'YYYY-MM-DD')</td></tr>
 <tr><td><code>get_rhr_day</code></td><td><code>cdate</code></td><td>Return resting heart rate data for 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_sleep_daily</code></td><td><code>start, end</code></td><td>Fetch daily sleep summaries for 'start' and 'end' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_sleep_data</code></td><td><code>cdate</code></td><td>Return sleep data for 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_sleep_scores_daily</code></td><td><code>start, end</code></td><td>Return the sleep score of each day from <code>start</code> to <code>end</code></td></tr>
+<tr><td><code>get_sleep_scores_weekly</code></td><td><code>[end], [weeks]</code></td><td>Return the average sleep score of each of <code>weeks</code> weeks up to <code>end</code></td></tr>
 <tr><td><code>get_sleep_stats_overall</code></td><td><code>start, end</code></td><td>Return overall sleep statistics (averages) for a date range</td></tr>
+<tr><td><code>get_sleep_stats_weekly</code></td><td><code>[end], [weeks]</code></td><td>Return weekly sleep statistics (<code>overallStats</code> + per-week values)</td></tr>
 <tr><td><code>get_spo2_data</code></td><td><code>cdate</code></td><td>Return available SpO2 data 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_stats</code></td><td><code>cdate</code></td><td>Return the daily summary for 'cdate' format 'YYYY-MM-DD' (same as <code>get_user_summary</code>)</td></tr>
+<tr><td><code>get_stats_averages</code></td><td><code>start, end</code></td><td>Return average steps and resting heart rate over a date range</td></tr>
 <tr><td><code>get_steps_data</code></td><td><code>cdate</code></td><td>Fetch available steps data 'cDate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_stress_data</code></td><td><code>cdate</code></td><td>Return stress data for 'cdate' format 'YYYY-MM-DD'</td></tr>
+<tr><td><code>get_sync_timestamp</code></td><td>none</td><td>Return the timestamp (UTC, no offset) of the last device sync</td></tr>
+<tr><td><code>get_user_statistics</code></td><td>none</td><td>Return the profile statistics block (totals per activity type)</td></tr>
 <tr><td><code>get_user_summary</code></td><td><code>cdate</code></td><td>Return user activity summary for 'cdate' format 'YYYY-MM-DD'</td></tr>
 <tr><td><code>get_week_average_resting_hr</code></td><td><code>[cdate]</code></td><td>Return the 7-day average resting heart rate as of <code>cdate</code></td></tr>
+<tr><td><code>get_weekly_calories_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly resting/active/total calories</td></tr>
+<tr><td><code>get_weekly_floors_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly floors totals</td></tr>
+<tr><td><code>get_weekly_heart_rate_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly heart rate averages (incl</td></tr>
+<tr><td><code>get_weekly_hydration_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly hydration totals</td></tr>
+<tr><td><code>get_weekly_intensity_minutes</code></td><td><code>start, end</code></td><td>Fetch weekly intensity minutes aggregates</td></tr>
+<tr><td><code>get_weekly_steps</code></td><td><code>end, [weeks]</code></td><td>Fetch weekly steps aggregates</td></tr>
 <tr><td><code>get_weekly_stress</code></td><td><code>end, [weeks]</code></td><td>Fetch weekly stress aggregates</td></tr>
+<tr><td><code>get_weekly_wellness_stats</code></td><td><code>start, end, [metric_ids]</code></td><td>Return weekly wellness metrics (default: resting heart rate, id 60)</td></tr>
 </table>
 <h3>Metrics and performance (21)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_cycling_ftp</code></td><td>none</td><td>Return cycling Functional Threshold Power (FTP) information</td></tr>
@@ -409,62 +459,8 @@
 </table>
 
 <h2 id="missing">4. Missing methods</h2>
-<p>These 230 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
+<p>These 180 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
 <p>Three of these methods send a POST request, but they do not change data: <code>get_dog_stats</code>, <code>search_training_plans</code> and <code>calculate_nutrition_goals</code>.</p>
-<details><summary>Daily health <span class="count">(50)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
-<tr><td><code>get_all_day_events</code></td><td><code>cdate</code></td><td>Return available daily events data 'cdate' format 'YYYY-MM-DD'. Includes autodetected activities, even if …</td></tr>
-<tr><td><code>get_body_battery_message</code></td><td>none</td><td>Return the data behind today's Body Battery message in the app</td></tr>
-<tr><td><code>get_calorie_summary</code></td><td><code>start, end, [current_date]</code></td><td>Return daily nutrition totals per meal with goals for a date range</td></tr>
-<tr><td><code>get_daily_floors_stats</code></td><td><code>start, end</code></td><td>Return floors ascended/descended and the floors goal per day</td></tr>
-<tr><td><code>get_daily_hydration_stats</code></td><td><code>start, end</code></td><td>Return hydration intake per day</td></tr>
-<tr><td><code>get_daily_intensity_minutes_stats</code></td><td><code>start, end</code></td><td>Return moderate/vigorous intensity minutes per day with the weekly goal</td></tr>
-<tr><td><code>get_daily_movement</code></td><td><code>[cdate]</code></td><td>Return the daily movement chart (movement per 15-minute block)</td></tr>
-<tr><td><code>get_daily_respiration_stats</code></td><td><code>start, end</code></td><td>Return average waking and sleeping respiration per day</td></tr>
-<tr><td><code>get_daily_sleep</code></td><td><code>[cdate], [non_sleep_buffer_minutes]</code></td><td>Return sleep data for a day from the newer sleep-service endpoint</td></tr>
-<tr><td><code>get_daily_stats</code></td><td><code>start, end, [stats_type], [current_date], [aggregated]</code></td><td>Return a daily series of steps, pushes or calories with aggregations</td></tr>
-<tr><td><code>get_ecg</code></td><td><code>ecg_id</code></td><td>Return one ECG recording with its waveform</td></tr>
-<tr><td><code>get_ecg_daily</code></td><td><code>start, end</code></td><td>Return ECG recordings per day for a date range</td></tr>
-<tr><td><code>get_ecg_list</code></td><td><code>[start], [end], [page_size], [page]</code></td><td>Return a page of ECG recordings</td></tr>
-<tr><td><code>get_floors</code></td><td><code>cdate</code></td><td>Fetch available floors data 'cDate' format 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_health_snapshot</code></td><td><code>cdate, snapshot_uuid</code></td><td>Return one Health Snapshot session summary</td></tr>
-<tr><td><code>get_health_snapshot_epochs</code></td><td><code>snapshot_uuid</code></td><td>Return the per-epoch samples (HR, HRV, SpO2, ...) of a Health Snapshot</td></tr>
-<tr><td><code>get_health_snapshots</code></td><td><code>[cdate]</code></td><td>Return Health Snapshot sessions recorded on a day</td></tr>
-<tr><td><code>get_health_snapshots_range</code></td><td><code>start, end</code></td><td>Return Health Snapshot sessions recorded in a date range</td></tr>
-<tr><td><code>get_health_status</code></td><td><code>[cdate]</code></td><td>Return Health Status for a day (default today)</td></tr>
-<tr><td><code>get_health_status_range</code></td><td><code>start, end</code></td><td>Return Health Status summaries for each day in a date range</td></tr>
-<tr><td><code>get_hourly_intensity_minutes</code></td><td><code>[end], [days]</code></td><td>Return intensity minutes per hour for up to 7 days ending at <code>end</code></td></tr>
-<tr><td><code>get_hydration_all_data</code></td><td><code>[cdate]</code></td><td>Return hydration intake, goal, sweat loss and container settings for a day</td></tr>
-<tr><td><code>get_hydration_data</code></td><td><code>cdate</code></td><td>Return available hydration data 'cdate' format 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_jetlag_status</code></td><td><code>[cdate]</code></td><td>Return the Jet Lag Adviser guidance for a day (empty dict without a trip)</td></tr>
-<tr><td><code>get_jetlag_trips</code></td><td>none</td><td>Return all Jet Lag Adviser trips, each with its flights</td></tr>
-<tr><td><code>get_lifestyle_auto_logging</code></td><td>none</td><td>Return the lifestyle auto-logging setting as <code>{"key", "value"}</code></td></tr>
-<tr><td><code>get_lifestyle_behaviors</code></td><td><code>cdate</code></td><td>Return every lifestyle logging behavior, built-in and custom</td></tr>
-<tr><td><code>get_lifestyle_logging_data</code></td><td><code>cdate</code></td><td>Return lifestyle logging data for 'cdate' format 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_lifestyle_logging_stats</code></td><td><code>start, end</code></td><td>Return how many tracked behaviors were logged on each day of a range</td></tr>
-<tr><td><code>get_lifetime_totals</code></td><td>none</td><td>Return lifetime totals (distance, steps, calories, active days, ...)</td></tr>
-<tr><td><code>get_manual_stress_levels</code></td><td><code>start, end</code></td><td>Return the stress levels the user logged by hand in a date range</td></tr>
-<tr><td><code>get_monthly_steps</code></td><td><code>[end], [months]</code></td><td>Return monthly step totals for <code>months</code> months ending at <code>end</code></td></tr>
-<tr><td><code>get_monthly_wellness_stats</code></td><td><code>start, end, [metric_ids]</code></td><td>Return monthly wellness metrics (default: resting heart rate, id 60)</td></tr>
-<tr><td><code>get_naps</code></td><td><code>[cdate], [include_overlaps]</code></td><td>Return naps recorded on a day</td></tr>
-<tr><td><code>get_nutrition_daily_food_log</code></td><td><code>cdate, [include_goals], [include_nutrition], [meal_id]</code></td><td>Return food log summary for 'cdate' format 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_nutrition_daily_meals</code></td><td><code>cdate</code></td><td>Return meals summary for 'cdate' format 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_nutrition_daily_settings</code></td><td><code>cdate</code></td><td>Return nutrition settings for 'cdate' format 'YYYY-MM-DD'</td></tr>
-<tr><td><code>get_nutrition_status</code></td><td>none</td><td>Return whether nutrition tracking (or MyFitnessPal) is in use</td></tr>
-<tr><td><code>get_sleep_scores_weekly</code></td><td><code>[end], [weeks]</code></td><td>Return the average sleep score of each of <code>weeks</code> weeks up to <code>end</code></td></tr>
-<tr><td><code>get_sleep_stats_weekly</code></td><td><code>[end], [weeks]</code></td><td>Return weekly sleep statistics (<code>overallStats</code> + per-week values)</td></tr>
-<tr><td><code>get_stats_averages</code></td><td><code>start, end</code></td><td>Return average steps and resting heart rate over a date range</td></tr>
-<tr><td><code>get_sync_timestamp</code></td><td>none</td><td>Return the timestamp (UTC, no offset) of the last device sync</td></tr>
-<tr><td><code>get_user_statistics</code></td><td>none</td><td>Return the profile statistics block (totals per activity type)</td></tr>
-<tr><td><code>get_weekly_calories_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly resting/active/total calories</td></tr>
-<tr><td><code>get_weekly_floors_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly floors totals</td></tr>
-<tr><td><code>get_weekly_heart_rate_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly heart rate averages (incl</td></tr>
-<tr><td><code>get_weekly_hydration_stats</code></td><td><code>[end], [weeks]</code></td><td>Return weekly hydration totals</td></tr>
-<tr><td><code>get_weekly_intensity_minutes</code></td><td><code>start, end</code></td><td>Fetch weekly intensity minutes aggregates</td></tr>
-<tr><td><code>get_weekly_steps</code></td><td><code>end, [weeks]</code></td><td>Fetch weekly steps aggregates</td></tr>
-<tr><td><code>get_weekly_wellness_stats</code></td><td><code>start, end, [metric_ids]</code></td><td>Return weekly wellness metrics (default: resting heart rate, id 60)</td></tr>
-</table>
-</details>
 <details><summary>Metrics and performance <span class="count">(25)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_acclimation_stats</code></td><td><code>start, end</code></td><td>Return SpO2 acclimation statistics over a date range</td></tr>
@@ -883,9 +879,8 @@
 
 <p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
 <h2 id="issues">6. GitHub issues</h2>
-<h3>Open (13)</h3><p>The table shows the issues in the recommended order.</p>
+<h3>Open (12)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">50 of 50</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a></td><td>Expose the phase 2 reads: metrics and performance</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">25 of 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a></td><td>Expose the phase 2 reads: body composition and blood pressure</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">12 of 12</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">26 of 26</td></tr>
@@ -899,7 +894,7 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
 </table>
-<h3>Closed (15)</h3>
+<h3>Closed (16)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
@@ -909,17 +904,18 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/6">#6</a></td><td>Add the activity command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/7">#7</a></td><td>Add the recovery and baseline commands</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/8">#8</a></td><td>Add the performance command</td><td><span class="lozenge grey">Replaced</span> by <a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge green">Done</span></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/9">#9</a></td><td>Expose the phase 2 reads: activities</td><td><span class="lozenge green">Done</span> Pull request 42</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a></td><td>Expose the phase 2 reads: daily health</td><td><span class="lozenge green">Done</span></td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/23">#23</a></td><td>Add a read-only proxy around the library client</td><td><span class="lozenge green">Done</span> Pull request 24</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td><td>Add custom metrics on top of the proxy</td><td><span class="lozenge green">Done</span> Pull request 34</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge green">Done</span> Pull request 33</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/35">#35</a></td><td>Rename the project to garminconnect-for-agents and use one command</td><td><span class="lozenge green">Done</span> Pull request 36</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/37">#37</a></td><td>Publish the package on PyPI</td><td><span class="lozenge green">Done</span> Pull request 38</td></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/40">#40</a></td><td>Correct small problems in the documentation</td><td><span class="lozenge green">Done</span></td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/40">#40</a></td><td>Correct small problems in the documentation</td><td><span class="lozenge green">Done</span> Pull request 42</td></tr>
 </table>
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
-<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/10">#10</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 230 methods in 13 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p></li>
+<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/11">#11</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 180 methods in 12 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
