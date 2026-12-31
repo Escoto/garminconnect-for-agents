@@ -25,6 +25,7 @@ If the library refuses a value, the exit code is 2. If Garmin refuses it, the ex
 | `get_hourly_intensity_minutes` | All the days must be in the same calendar week. | Garmin |
 | `get_lifestyle_logging_stats` | `end` is 31 days after `start` at most. | Library |
 | `get_multi_day_activity_notes` | Give `start` and `end` together, or give neither. | Library |
+| `get_power_to_weight_range` | The range is 367 days at most. | Garmin |
 | `get_race_predictions` | `enddate` is 366 days after `startdate` at most. | Library |
 | `get_running_economy_range` | The range is 366 days at most. | Garmin |
 | `get_sleep_scores_weekly` | `weeks` is 52 at most. | Library |
