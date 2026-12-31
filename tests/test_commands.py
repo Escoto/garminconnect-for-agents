@@ -162,3 +162,11 @@ def test_call_reports_a_value_that_the_library_refuses(client, saved_login):
         commands.call(Namespace(method="get_activity", arguments=["made-up"]))
     assert error.value.code == EXIT_USAGE
     assert "private detail" not in str(error.value)
+
+
+def test_call_reports_a_type_that_the_library_refuses(client, saved_login):
+    client.get_activity.side_effect = TypeError("private detail")
+    with pytest.raises(CliError) as error:
+        commands.call(Namespace(method="get_activity", arguments=["5"]))
+    assert error.value.code == EXIT_USAGE
+    assert "private detail" not in str(error.value)
