@@ -193,9 +193,9 @@
 <ul>
 <li>All commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>call</code>.</li>
 <li>The <code>metrics</code> command has five custom metrics.</li>
-<li><code>call</code> can call <b>231 of the 334</b> read methods that are in scope. <b>103</b> methods are missing.</li>
-<li>Phase 1 is complete, with 71 methods. In phase 2, 160 of 263 methods are done.</li>
-<li>GitHub has <b>8 open issues</b> and 20 closed issues. All the open issues add missing read methods.</li>
+<li><code>call</code> can call <b>242 of the 334</b> read methods that are in scope. <b>92</b> methods are missing.</li>
+<li>Phase 1 is complete, with 71 methods. In phase 2, 171 of 263 methods are done.</li>
+<li>GitHub has <b>12 open issues</b> and 21 closed issues. 7 of the open issues add missing read methods. The other issues need a decision.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
 <tr><td>Activities</td><td class="num">50</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
@@ -204,7 +204,7 @@
 <tr><td>Body composition and blood pressure</td><td class="num">15</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Training, calendar and courses</td><td class="num">26</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Workouts</td><td class="num">14</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-<tr><td>Profile and settings</td><td class="num">3</td><td class="num">11</td><td><div class="bar"><i style="width:21%"></i></div></td></tr>
+<tr><td>Profile and settings</td><td class="num">14</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Goals, badges and records</td><td class="num">0</td><td class="num">30</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Gear</td><td class="num">0</td><td class="num">11</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Devices</td><td class="num">0</td><td class="num">15</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
@@ -212,7 +212,7 @@
 <tr><td>Women&#x27;s health</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Dogs</td><td class="num">0</td><td class="num">6</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
 <tr><td>Golf</td><td class="num">0</td><td class="num">5</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
-<tr><th>Total</th><th class="num">231</th><th class="num">103</th><th>69%</th></tr></table>
+<tr><th>Total</th><th class="num">242</th><th class="num">92</th><th>72%</th></tr></table>
 <h2 id="proxy">2. How the proxy works</h2>
 <p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
 <figure>
@@ -533,30 +533,26 @@
 <tr><td><code>get_workout_types</code></td><td>none</td><td>Return the workout dictionaries (step, condition, target, sport, equipment types)</td></tr>
 <tr><td><code>get_workouts</code></td><td><code>[start], [limit], [my_workouts_only], [shared_workouts_only], [include_atp], [order_by], [order_seq], [sport_type_keys]</code></td><td>Return workouts starting at offset <code>start</code> with at most <code>limit</code> results</td></tr>
 </table>
-<h3>Profile and settings (3)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
-<tr><td><code>get_unit_system</code></td><td>none</td><td>Return the user's unit system (e.g</td></tr>
-<tr><td><code>get_user_timezone</code></td><td>none</td><td>Return the IANA timezone name from the user's Garmin profile</td></tr>
-<tr><td><code>today</code></td><td>none</td><td>Return today's calendar date in the user's Garmin timezone</td></tr>
-</table>
-
-<h2 id="missing">4. Missing methods</h2>
-<p>These 103 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
-<p>Two of these methods send a POST request, but they do not change data: <code>get_dog_stats</code> and <code>calculate_nutrition_goals</code>.</p>
-<details><summary>Profile and settings <span class="count">(11)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/15">#15</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Profile and settings (14)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_consent_feature</code></td><td><code>feature_type</code></td><td>Return the account's consent record for one feature</td></tr>
 <tr><td><code>get_consent_text</code></td><td><code>[consent_type_id], [locale]</code></td><td>Return the text of a consent, including the version to agree to</td></tr>
 <tr><td><code>get_full_name</code></td><td>none</td><td>Return full name of the authenticated user</td></tr>
 <tr><td><code>get_personal_information</code></td><td><code>[include_biometric], [include_vo2max]</code></td><td>Return personal information: <code>userInfo</code> (birth date, gender, locale, timeZone, country), …</td></tr>
 <tr><td><code>get_privacy_settings</code></td><td>none</td><td>Return the account's activity, profile and wellness privacy settings</td></tr>
+<tr><td><code>get_unit_system</code></td><td>none</td><td>Return the user's unit system (e.g</td></tr>
 <tr><td><code>get_upload_consent</code></td><td>none</td><td>Return the account's upload consent record</td></tr>
 <tr><td><code>get_usage_indicators</code></td><td>none</td><td>Return which features the account's devices and data support</td></tr>
 <tr><td><code>get_user_profile</code></td><td>none</td><td>Return the user settings (user data, units, formats, sleep times)</td></tr>
 <tr><td><code>get_user_profile_base</code></td><td>none</td><td>Return the base profile record (names, birth date, create date, ...)</td></tr>
+<tr><td><code>get_user_timezone</code></td><td>none</td><td>Return the IANA timezone name from the user's Garmin profile</td></tr>
 <tr><td><code>get_userprofile_settings</code></td><td>none</td><td>Return the user profile settings (display name, locale, preferences)</td></tr>
 <tr><td><code>has_upload_consent</code></td><td>none</td><td>Return True when the account owner has granted upload consent</td></tr>
+<tr><td><code>today</code></td><td>none</td><td>Return today's calendar date in the user's Garmin timezone</td></tr>
 </table>
-</details>
+
+<h2 id="missing">4. Missing methods</h2>
+<p>These 92 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
+<p>Two of these methods send a POST request, but they do not change data: <code>get_dog_stats</code> and <code>calculate_nutrition_goals</code>.</p>
 <details><summary>Goals, badges and records <span class="count">(30)</span></summary>
 <h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_active_adhoc_challenges</code></td><td>none</td><td>Return ad-hoc (friend) challenges that are still running</td></tr>
@@ -867,9 +863,8 @@
 
 <p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
 <h2 id="issues">6. GitHub issues</h2>
-<h3>Open (8)</h3><p>The table shows the issues in the recommended order.</p>
+<h3>Open (12)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/15">#15</a></td><td>Expose the phase 2 reads: profile and settings</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 12</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a></td><td>Expose the phase 2 reads: goals, badges and records</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">30 of 30</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/17">#17</a></td><td>Expose the phase 2 reads: gear</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">11 of 11</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/18">#18</a></td><td>Expose the phase 2 reads: devices</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">15 of 15</td></tr>
@@ -877,8 +872,13 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/20">#20</a></td><td>Expose the phase 2 reads: women&#x27;s health</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">6 of 6</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">5 of 5</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/50">#50</a></td><td>get_calendar_event finds no data for a real event ID</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/51">#51</a></td><td>get_report_status has no use in a read-only proxy</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/54">#54</a></td><td>Decide about the profile reads that give personal data</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/55">#55</a></td><td>call returns exit code 6 for some arguments of an incorrect type</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/56">#56</a></td><td>Eleven methods have no test with real data</td><td><span class="lozenge grey">Decision</span></td><td class="num">None</td></tr>
 </table>
-<h3>Closed (20)</h3>
+<h3>Closed (21)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
@@ -894,6 +894,7 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/12">#12</a></td><td>Expose the phase 2 reads: body composition and blood pressure</td><td><span class="lozenge green">Done</span> Pull request 48</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/13">#13</a></td><td>Expose the phase 2 reads: training, calendar and courses</td><td><span class="lozenge green">Done</span> Pull request 49</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/14">#14</a></td><td>Expose the phase 2 reads: workouts</td><td><span class="lozenge green">Done</span> Pull request 52</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/15">#15</a></td><td>Expose the phase 2 reads: profile and settings</td><td><span class="lozenge green">Done</span> Pull request 53</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/23">#23</a></td><td>Add a read-only proxy around the library client</td><td><span class="lozenge green">Done</span> Pull request 24</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/26">#26</a></td><td>Add custom metrics on top of the proxy</td><td><span class="lozenge green">Done</span> Pull request 34</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/29">#29</a></td><td>Give agents a clear error message instead of the library error text</td><td><span class="lozenge green">Done</span> Pull request 33</td></tr>
@@ -903,7 +904,8 @@
 </table>
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
-<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/15">#15</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 103 methods in 8 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p></li>
+<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a> to <a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a>)</h3><p>Add 92 methods in 7 issues, one branch for each issue. For most methods, the only source change is a new name in <code>READS</code>.</p></li>
+<li><h3>☐ 2. Decide about the open problems (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/50">#50</a>, <a href="https://github.com/Escoto/garminconnect-for-agents/issues/51">#51</a>, <a href="https://github.com/Escoto/garminconnect-for-agents/issues/54">#54</a>, <a href="https://github.com/Escoto/garminconnect-for-agents/issues/55">#55</a>, <a href="https://github.com/Escoto/garminconnect-for-agents/issues/56">#56</a>)</h3><p>Each issue gives the possible solutions.</p></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
