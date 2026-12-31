@@ -83,6 +83,7 @@ garminconnect-for-agents call get_activity 12345678901
 - Write a boolean as `true` or `false`.
 - Write a list as JSON, for example `'["running", "cycling"]'` for `activity_types` of `get_available_metrics`.
 - `call` does not accept arguments that the library accepts only by name, for example `metrics` of `get_training_load_activities`.
+- Some methods have limits, for example a maximum date range. Refer to the [known limitations](https://github.com/Escoto/garminconnect-for-agents/blob/main/docs/limitations.md).
 - The output has the field names and units of the library.
 
 | Exit code | Meaning |

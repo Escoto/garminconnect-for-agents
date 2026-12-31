@@ -9,6 +9,7 @@ The core of this project is a pure proxy. A small `metrics` subpackage extends i
 | Path | Contents |
 |---|---|
 | `docs/status.html` | The status page: all library methods, their scope and status, the issues and the TODO list. Read it before you add a method. |
+| `docs/limitations.md` | The known limitations of the methods. Add each new limitation that you find. |
 | [GitHub issues](https://github.com/Escoto/garminconnect-for-agents/issues) | The work, in parts that fit one branch. |
 | `src/garminconnect_for_agents/cli.py` | The command line: arguments, output and exit. |
 | `src/garminconnect_for_agents/commands.py` | One function for each command. |

@@ -1,0 +1,56 @@
+# Known limitations
+
+This page lists the known limitations of the methods that `call` can use, with library version 0.3.23. When you find a new limitation, add it here.
+
+## Date ranges and counts
+
+If the library refuses a value, the exit code is 2. If Garmin refuses it, the exit code is 6. The number of days in a range includes the start date and the end date.
+
+| Method | Limitation | Refused by |
+|---|---|---|
+| `get_activities` | `limit` is 1000 at most. | Library |
+| `get_body_battery` | The range is 31 days at most. | Garmin |
+| `get_daily_body_battery_stats` | The range is 28 days at most. | Garmin |
+| `get_daily_floors_stats` | The range is 28 days at most. | Garmin |
+| `get_daily_heart_rate_stats` | The range is 28 days at most. | Garmin |
+| `get_daily_hydration_stats` | The range is 31 days at most. | Garmin |
+| `get_daily_intensity_minutes_stats` | The range is 31 days at most. | Garmin |
+| `get_daily_respiration_stats` | The range is 31 days at most. | Garmin |
+| `get_daily_stress_stats` | The range is 28 days at most. | Garmin |
+| `get_daily_summaries` | The range is 366 days at most. | Garmin |
+| `get_hourly_intensity_minutes` | `days` is 7 at most. | Library |
+| `get_hourly_intensity_minutes` | All the days must be in the same calendar week. | Garmin |
+| `get_lifestyle_logging_stats` | `end` is 31 days after `start` at most. | Library |
+| `get_multi_day_activity_notes` | Give `start` and `end` together, or give neither. | Library |
+| `get_race_predictions` | `enddate` is 366 days after `startdate` at most. | Library |
+| `get_sleep_scores_weekly` | `weeks` is 52 at most. | Library |
+
+## Arguments that you cannot use
+
+The library accepts these arguments only by name. `call` sends arguments only by position.
+
+| Method | Arguments |
+|---|---|
+| `get_functional_threshold_power_range` | `sport`, `aggregation` |
+| `get_lactate_threshold` | All. The method gives only the latest values. |
+| `get_training_load_activities` | `metrics`, `activitytype` |
+| `search_activities` | All filters. You can use only `start` and `limit`. |
+
+## Incorrect IDs
+
+These methods do not tell you clearly that an ID does not exist.
+
+| Method | Result for an ID that does not exist |
+|---|---|
+| `get_health_snapshot` | Exit code 0 and an empty object |
+| `get_health_snapshot_epochs` | Exit code 0 and an object |
+| `get_multi_day_activity` | Exit code 6 and `Garmin has a server error. Try again later.` Do not try again. |
+| `get_multi_day_activity_elevation` | The same as `get_multi_day_activity` |
+| `get_multi_day_activity_map` | The same as `get_multi_day_activity` |
+
+## Not tested with real data
+
+| Method | Cause |
+|---|---|
+| `get_ecg`, `get_ecg_daily`, `get_ecg_list` | Garmin refused all requests with exit code 6. The probable cause is that the test account has no ECG data. |
+| `get_multi_day_activity`, `get_multi_day_activity_activities`, `get_multi_day_activity_daily_stats`, `get_multi_day_activity_elevation`, `get_multi_day_activity_map`, `get_multi_day_activity_notes`, `get_multi_day_activity_totals` | The test account has no multi-day activity. |
