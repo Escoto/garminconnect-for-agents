@@ -10,6 +10,7 @@ If the library refuses a value, the exit code is 2. If Garmin refuses it, the ex
 |---|---|---|
 | `get_activities` | `limit` is 1000 at most. | Library |
 | `get_body_battery` | The range is 31 days at most. | Garmin |
+| `get_cycling_ability_range` | With the `DAILY` aggregation, the range is 31 days at most. | Garmin |
 | `get_daily_body_battery_stats` | The range is 28 days at most. | Garmin |
 | `get_daily_floors_stats` | The range is 28 days at most. | Garmin |
 | `get_daily_heart_rate_stats` | The range is 28 days at most. | Garmin |
@@ -18,11 +19,14 @@ If the library refuses a value, the exit code is 2. If Garmin refuses it, the ex
 | `get_daily_respiration_stats` | The range is 31 days at most. | Garmin |
 | `get_daily_stress_stats` | The range is 28 days at most. | Garmin |
 | `get_daily_summaries` | The range is 366 days at most. | Garmin |
+| `get_fitness_age_daily` | The range is 29 days at most. | Garmin |
+| `get_fitness_age_weekly` | `weeks` is 52 at most. | Garmin |
 | `get_hourly_intensity_minutes` | `days` is 7 at most. | Library |
 | `get_hourly_intensity_minutes` | All the days must be in the same calendar week. | Garmin |
 | `get_lifestyle_logging_stats` | `end` is 31 days after `start` at most. | Library |
 | `get_multi_day_activity_notes` | Give `start` and `end` together, or give neither. | Library |
 | `get_race_predictions` | `enddate` is 366 days after `startdate` at most. | Library |
+| `get_running_economy_range` | The range is 366 days at most. | Garmin |
 | `get_sleep_scores_weekly` | `weeks` is 52 at most. | Library |
 
 ## Arguments that you cannot use
@@ -54,3 +58,4 @@ These methods do not tell you clearly that an ID does not exist.
 |---|---|
 | `get_ecg`, `get_ecg_daily`, `get_ecg_list` | Garmin refused all requests with exit code 6. The probable cause is that the test account has no ECG data. |
 | `get_multi_day_activity`, `get_multi_day_activity_activities`, `get_multi_day_activity_daily_stats`, `get_multi_day_activity_elevation`, `get_multi_day_activity_map`, `get_multi_day_activity_notes`, `get_multi_day_activity_totals` | The test account has no multi-day activity. |
+| `get_one_rep_max_history` | The test account has no one-rep-max data. Garmin answers with exit code 6 and `Garmin has no data for this request.` |
