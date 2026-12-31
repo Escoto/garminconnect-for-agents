@@ -29,6 +29,7 @@ If the library refuses a value, the exit code is 2. If Garmin refuses it, the ex
 | `get_race_predictions` | `enddate` is 366 days after `startdate` at most. | Library |
 | `get_running_economy_range` | The range is 366 days at most. | Garmin |
 | `get_sleep_scores_weekly` | `weeks` is 52 at most. | Library |
+| `get_workout_schedule_export` | If you give `end`, also give `start`. Without `end`, the result has approximately five weeks. | Library |
 
 ## Arguments that you cannot use
 
@@ -39,6 +40,7 @@ The library accepts these arguments only by name. `call` sends arguments only by
 | `get_functional_threshold_power_range` | `sport`, `aggregation` |
 | `get_lactate_threshold` | All. The method gives only the latest values. |
 | `get_training_load_activities` | `metrics`, `activitytype` |
+| `get_workouts` | `my_workouts_only`, `shared_workouts_only`, `include_atp`, `order_by`, `order_seq`, `sport_type_keys` |
 | `search_activities` | All filters. You can use only `start` and `limit`. |
 | `search_training_plans` | All filters. You can use only `start`, `limit` and `locale`. |
 
@@ -67,6 +69,7 @@ These methods do not tell you clearly that an ID does not exist.
 | Method | Limitation |
 |---|---|
 | `get_calendar_event` | Garmin has no data for the IDs that `get_calendar_events` gives. Use `get_calendar_events`. |
+| `get_next_scheduled_workout` | It looks only in this month and the next month. It does not find all the workouts of an adaptive plan. |
 | `get_report_status` | You cannot use it. Only a method that `call` does not permit can make a report ID. |
 | `get_training_plan_by_id` | Garmin refuses adaptive plans and plans that the user does not have. Use `get_adaptive_training_plan_by_id`. It accepts each type of plan. |
 | `search_courses` | Garmin refuses a request with an incorrect name in `course_types`. `road_biking` and `running` are correct. |
