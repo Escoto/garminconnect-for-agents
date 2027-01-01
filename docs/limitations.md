@@ -9,6 +9,7 @@ If the library refuses a value, the exit code is 2. If Garmin refuses it, the ex
 | Method | Limitation | Refused by |
 |---|---|---|
 | `get_activities` | `limit` is 1000 at most. | Library |
+| `get_available_badge_challenges`, `get_available_virtual_challenges`, `get_badge_challenges`, `get_completed_virtual_challenges`, `get_goals`, `get_inprogress_virtual_challenges`, `get_non_completed_badge_challenges` | `start` is 1 or more. | Library |
 | `get_body_battery` | The range is 31 days at most. | Garmin |
 | `get_cycling_ability_range` | With the `DAILY` aggregation, the range is 31 days at most. | Garmin |
 | `get_daily_body_battery_stats` | The range is 28 days at most. | Garmin |
@@ -70,7 +71,9 @@ These methods do not tell you clearly that an ID does not exist.
 |---|---|
 | `get_calendar_event` | Garmin has no data for the IDs that `get_calendar_events` gives. See the example below. |
 | `get_next_scheduled_workout` | It looks only in this month and the next month. It does not find all the workouts of an adaptive plan. |
+| `get_personal_record` | `months` has no effect. With `include_history`, the result always has the full history. |
 | `get_training_plan_by_id` | Garmin refuses adaptive plans and plans that the user does not have. Use `get_adaptive_training_plan_by_id`. It accepts each type of plan. |
+| `get_user_goal` | For `INTENSITY_MINUTES`, give `SEVEN_DAYS` as `tracking_period`. The default `DAILY` gives an empty result. |
 | `search_courses` | Garmin refuses a request with an incorrect name in `course_types`. `road_biking` and `running` are correct. |
 
 ### Example: `get_calendar_event`
