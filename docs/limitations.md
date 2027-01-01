@@ -27,6 +27,8 @@ If the library refuses a value, the exit code is 2. If Garmin refuses it, the ex
 | `get_hourly_intensity_minutes` | `days` is 7 at most. | Library |
 | `get_hourly_intensity_minutes` | All the days must be in the same calendar week. | Garmin |
 | `get_lifestyle_logging_stats` | `end` is 31 days after `start` at most. | Library |
+| `get_menstrual_calendar_data` | The range is 92 days at most. | Garmin |
+| `get_menstrual_reports` | `number_of_cycles` is 1, 6 or 12. | Library |
 | `get_multi_day_activity_notes` | Give `start` and `end` together, or give neither. | Library |
 | `get_nutrition_meals_range` | The range is 182 days at most. | Garmin |
 | `get_power_to_weight_range` | The range is 367 days at most. | Garmin |
@@ -43,6 +45,7 @@ The library accepts these arguments only by name. `call` sends arguments only by
 |---|---|
 | `get_functional_threshold_power_range` | `sport`, `aggregation` |
 | `get_lactate_threshold` | All. The method gives only the latest values. |
+| `get_menstrual_reports` | `next_report`, `report_type`, `today_calendar_date` |
 | `get_training_load_activities` | `metrics`, `activitytype` |
 | `get_workouts` | `my_workouts_only`, `shared_workouts_only`, `include_atp`, `order_by`, `order_seq`, `sport_type_keys` |
 | `search_activities` | All filters. You can use only `start` and `limit`. |
@@ -59,9 +62,11 @@ These methods do not tell you clearly that an ID does not exist.
 | `get_device_displayed_activities` | Exit code 0 and an empty list |
 | `get_device_settings` | Exit code 0 and default settings. They look like the settings of a real device. |
 | `get_device_solar_gain` | Exit code 0 and an object without data |
+| `get_dog_stats` | Exit code 0 and a result without activities |
 | `get_gear_activities` | Exit code 0 and an empty list |
 | `get_gear_defaults` | Exit code 0 and an empty list |
 | `get_gear_stats` | Exit code 0 and an empty object |
+| `get_golf_scorecard` | Exit code 0 and an empty object |
 | `get_health_snapshot` | Exit code 0 and an empty object |
 | `get_health_snapshot_epochs` | Exit code 0 and an object |
 | `get_multi_day_activity` | Exit code 6 and `Garmin has a server error. Try again later.` Do not try again. |
@@ -76,10 +81,12 @@ These methods do not tell you clearly that an ID does not exist.
 | `get_ecg`, `get_ecg_daily`, `get_ecg_list` | Garmin refused all requests with exit code 6. The probable cause is that the test account has no ECG data. |
 | `get_multi_day_activity`, `get_multi_day_activity_activities`, `get_multi_day_activity_daily_stats`, `get_multi_day_activity_elevation`, `get_multi_day_activity_map`, `get_multi_day_activity_notes`, `get_multi_day_activity_totals` | The test account has no multi-day activity. |
 | `get_one_rep_max_history` | The test account has no one-rep-max data. Garmin answers with exit code 6 and `Garmin has no data for this request.` |
+| `get_dog` | The test account has no dog. Garmin refuses an ID that does not exist. |
+| `get_golf_scorecard`, `get_golf_shot_data` | The test account has no golf round. For an ID that does not exist, Garmin refuses `get_golf_shot_data`. |
 
 ## Methods that Garmin refused
 
-Garmin refused these methods with exit code 6. The probable cause is that nutrition logging needs a Garmin Connect+ subscription.
+Garmin refused these methods with exit code 6. The probable cause is that nutrition logging needs a Garmin Connect+ subscription. The test account does not have this subscription.
 
 - `calculate_nutrition_goals`
 - `get_custom_food`
@@ -107,6 +114,8 @@ Garmin refused these methods with exit code 6. The probable cause is that nutrit
 | `get_gear`, `get_gear_defaults` | They need the profile number of the user. It is `userProfileId` in the result of `get_user_summary`. |
 | `get_gear_activities` | It gives 1000 activities at most, also if `limit` is larger. |
 | `get_gear_list` | Without `gear_statuses`, it gives only active gear. For retired gear, give `["RETIRED"]`. |
+| `get_golf_club_stats` | `limit` has no effect. The result always has all the clubs. |
+| `get_golf_shot_data` | If `hole_numbers` has a hole from 10 to 18, the result has all 18 holes. |
 | `get_next_scheduled_workout` | It looks only in this month and the next month. It does not find all the workouts of an adaptive plan. |
 | `get_personal_record` | `months` has no effect. With `include_history`, the result always has the full history. |
 | `get_training_plan_by_id` | Garmin refuses adaptive plans and plans that the user does not have. Use `get_adaptive_training_plan_by_id`. It accepts each type of plan. |
