@@ -11,3 +11,6 @@ garmin_tokens.json
 # Local agent settings
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Questions of the current work session
+OPEN_QUESTIONS.md
