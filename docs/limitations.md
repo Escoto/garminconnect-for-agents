@@ -51,6 +51,10 @@ These methods do not tell you clearly that an ID does not exist.
 
 | Method | Result for an ID that does not exist |
 |---|---|
+| `get_activity_gear_v2` | Exit code 0 and an empty list |
+| `get_gear_activities` | Exit code 0 and an empty list |
+| `get_gear_defaults` | Exit code 0 and an empty list |
+| `get_gear_stats` | Exit code 0 and an empty object |
 | `get_health_snapshot` | Exit code 0 and an empty object |
 | `get_health_snapshot_epochs` | Exit code 0 and an object |
 | `get_multi_day_activity` | Exit code 6 and `Garmin has a server error. Try again later.` Do not try again. |
@@ -70,6 +74,9 @@ These methods do not tell you clearly that an ID does not exist.
 | Method | Limitation |
 |---|---|
 | `get_calendar_event` | Garmin has no data for the IDs that `get_calendar_events` gives. See the example below. |
+| `get_gear`, `get_gear_defaults` | They need the profile number of the user. It is `userProfileId` in the result of `get_user_summary`. |
+| `get_gear_activities` | It gives 1000 activities at most, also if `limit` is larger. |
+| `get_gear_list` | Without `gear_statuses`, it gives only active gear. For retired gear, give `["RETIRED"]`. |
 | `get_next_scheduled_workout` | It looks only in this month and the next month. It does not find all the workouts of an adaptive plan. |
 | `get_personal_record` | `months` has no effect. With `include_history`, the result always has the full history. |
 | `get_training_plan_by_id` | Garmin refuses adaptive plans and plans that the user does not have. Use `get_adaptive_training_plan_by_id`. It accepts each type of plan. |
