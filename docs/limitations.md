@@ -61,6 +61,7 @@ These methods do not tell you clearly that an ID does not exist.
 | `get_device_displayed_activities` | Exit code 0 and an empty list |
 | `get_device_settings` | Exit code 0 and default settings. They look like the settings of a real device. |
 | `get_device_solar_gain` | Exit code 0 and an object without data |
+| `get_dog_stats` | Exit code 0 and a result without activities |
 | `get_gear_activities` | Exit code 0 and an empty list |
 | `get_gear_defaults` | Exit code 0 and an empty list |
 | `get_gear_stats` | Exit code 0 and an empty object |
@@ -78,6 +79,7 @@ These methods do not tell you clearly that an ID does not exist.
 | `get_ecg`, `get_ecg_daily`, `get_ecg_list` | Garmin refused all requests with exit code 6. The probable cause is that the test account has no ECG data. |
 | `get_multi_day_activity`, `get_multi_day_activity_activities`, `get_multi_day_activity_daily_stats`, `get_multi_day_activity_elevation`, `get_multi_day_activity_map`, `get_multi_day_activity_notes`, `get_multi_day_activity_totals` | The test account has no multi-day activity. |
 | `get_one_rep_max_history` | The test account has no one-rep-max data. Garmin answers with exit code 6 and `Garmin has no data for this request.` |
+| `get_dog` | The test account has no dog. Garmin refuses an ID that does not exist. |
 
 ## Other limitations
 
