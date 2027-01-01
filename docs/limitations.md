@@ -30,6 +30,7 @@ If the library refuses a value, the exit code is 2. If Garmin refuses it, the ex
 | `get_menstrual_calendar_data` | The range is 92 days at most. | Garmin |
 | `get_menstrual_reports` | `number_of_cycles` is 1, 6 or 12. | Library |
 | `get_multi_day_activity_notes` | Give `start` and `end` together, or give neither. | Library |
+| `get_nutrition_meals_range` | The range is 182 days at most. | Garmin |
 | `get_power_to_weight_range` | The range is 367 days at most. | Garmin |
 | `get_race_predictions` | `enddate` is 366 days after `startdate` at most. | Library |
 | `get_running_economy_range` | The range is 366 days at most. | Garmin |
@@ -83,6 +84,28 @@ These methods do not tell you clearly that an ID does not exist.
 | `get_dog` | The test account has no dog. Garmin refuses an ID that does not exist. |
 | `get_golf_scorecard`, `get_golf_shot_data` | The test account has no golf round. For an ID that does not exist, Garmin refuses `get_golf_shot_data`. |
 
+## Methods that Garmin refused
+
+Garmin refused these methods with exit code 6. The probable cause is that nutrition logging needs a Garmin Connect+ subscription. The test account does not have this subscription.
+
+- `calculate_nutrition_goals`
+- `get_custom_food`
+- `get_custom_food_serving_units`
+- `get_custom_foods`
+- `get_custom_meal`
+- `get_custom_meals`
+- `get_food_autocomplete`
+- `get_micronutrient_guidance`
+- `get_nutrition_countries_and_languages`
+- `get_nutrition_favorites`
+- `get_nutrition_metadata`
+- `get_recent_foods`
+- `get_recipe`
+- `get_recipes`
+- `lookup_food_by_barcode`
+- `parse_food_description`
+- `search_foods`
+
 ## Other limitations
 
 | Method | Limitation |
@@ -97,6 +120,7 @@ These methods do not tell you clearly that an ID does not exist.
 | `get_personal_record` | `months` has no effect. With `include_history`, the result always has the full history. |
 | `get_training_plan_by_id` | Garmin refuses adaptive plans and plans that the user does not have. Use `get_adaptive_training_plan_by_id`. It accepts each type of plan. |
 | `get_user_goal` | For `INTENSITY_MINUTES`, give `SEVEN_DAYS` as `tracking_period`. The default `DAILY` gives an empty result. |
+| `get_food_autocomplete`, `lookup_food_by_barcode`, `parse_food_description`, `search_foods` | If the account has no nutrition settings, give `region_code` and `language_code`, for example `US` and `en`. Without them, the exit code is 2. |
 | `search_courses` | Garmin refuses a request with an incorrect name in `course_types`. `road_biking` and `running` are correct. |
 
 ### Example: `get_calendar_event`

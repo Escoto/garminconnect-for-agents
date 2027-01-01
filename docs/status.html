@@ -193,9 +193,9 @@
 <ul>
 <li>All commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>call</code>.</li>
 <li>The <code>metrics</code> command has five custom metrics.</li>
-<li><code>call</code> can call <b>314 of the 333</b> read methods that are in scope. <b>19</b> methods are missing.</li>
-<li>Phase 1 is complete, with 71 methods. In phase 2, 243 of 262 methods are done.</li>
-<li>GitHub has <b>2 open issues</b> and 32 closed issues. 1 of the open issues adds missing read methods. The other issue adds a flag for personal data.</li>
+<li><code>call</code> can call <b>all 333</b> read methods that are in scope.</li>
+<li>Phase 1 is complete, with 71 methods. Phase 2 is complete, with 262 methods.</li>
+<li>GitHub has <b>1 open issue</b> and 33 closed issues. The open issue adds a flag for personal data.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
 <tr><td>Activities</td><td class="num">50</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
@@ -208,11 +208,11 @@
 <tr><td>Goals, badges and records</td><td class="num">30</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Gear</td><td class="num">11</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Devices</td><td class="num">15</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-<tr><td>Nutrition</td><td class="num">0</td><td class="num">19</td><td><div class="bar"><i style="width:0%"></i></div></td></tr>
+<tr><td>Nutrition</td><td class="num">19</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Women&#x27;s health</td><td class="num">6</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Dogs</td><td class="num">6</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Golf</td><td class="num">5</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-<tr><th>Total</th><th class="num">314</th><th class="num">19</th><th>94%</th></tr></table>
+<tr><th>Total</th><th class="num">333</th><th class="num">0</th><th>100%</th></tr></table>
 <h2 id="proxy">2. How the proxy works</h2>
 <p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
 <figure>
@@ -610,6 +610,27 @@
 <tr><td><code>get_sensors</code></td><td>none</td><td>Return paired external sensors (HRM, power meters, ...)</td></tr>
 <tr><td><code>get_user_device</code></td><td><code>device_id</code></td><td>Return the device's registration record (last upload/download times)</td></tr>
 </table>
+<h3>Nutrition (19)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>calculate_nutrition_goals</code></td><td><code>weight_change_type, current_weight_grams, target_weight_grams, [weight_change_rate_grams], [activity_level], [active_daily_calories], [daily_calorie_goal], [macro_percentages], [as_of_date]</code></td><td>Return the calorie and macro goals Garmin recommends; nothing is saved</td></tr>
+<tr><td><code>get_custom_food</code></td><td><code>custom_food_id</code></td><td>Return one custom food by its <code>foodId</code></td></tr>
+<tr><td><code>get_custom_food_serving_units</code></td><td>none</td><td>Return the serving units a custom food can use</td></tr>
+<tr><td><code>get_custom_foods</code></td><td><code>[query], [start], [limit]</code></td><td>List your custom foods (<code>customFoods</code>), optionally filtered by name</td></tr>
+<tr><td><code>get_custom_meal</code></td><td><code>custom_meal_id</code></td><td>Return one custom meal</td></tr>
+<tr><td><code>get_custom_meals</code></td><td><code>[query], [start], [limit]</code></td><td>List your custom meals (<code>customMeals</code>), optionally filtered by name</td></tr>
+<tr><td><code>get_food_autocomplete</code></td><td><code>query, [region_code], [language_code]</code></td><td>Return search suggestions for a partly typed food name</td></tr>
+<tr><td><code>get_micronutrient_guidance</code></td><td><code>age, gender, [is_pregnant]</code></td><td>Return recommended daily micronutrient targets</td></tr>
+<tr><td><code>get_nutrition_countries_and_languages</code></td><td>none</td><td>Return the food-database countries and languages Garmin supports</td></tr>
+<tr><td><code>get_nutrition_favorites</code></td><td><code>[query], [start], [limit]</code></td><td>List favorite foods and meals (<code>consumables</code>)</td></tr>
+<tr><td><code>get_nutrition_meals_range</code></td><td><code>start, end, [enabled_only]</code></td><td>Return the meal definitions in effect for each day of a range</td></tr>
+<tr><td><code>get_nutrition_metadata</code></td><td><code>[metadata_type]</code></td><td>Return nutrition reference data: serving units, regions, meals</td></tr>
+<tr><td><code>get_recent_foods</code></td><td><code>[cdate], [meal_id], [start], [limit], [sort]</code></td><td>Return recently and frequently logged foods as of <code>cdate</code></td></tr>
+<tr><td><code>get_recipe</code></td><td><code>food_id</code></td><td>Return one recipe with its ingredients</td></tr>
+<tr><td><code>get_recipes</code></td><td><code>[query], [start], [limit]</code></td><td>List your recipes (<code>recipes</code>), optionally filtered by name</td></tr>
+<tr><td><code>get_weekly_calorie_summary</code></td><td><code>[end]</code></td><td>Return calories eaten per week, with goals, for the 52 weeks up to <code>end</code></td></tr>
+<tr><td><code>lookup_food_by_barcode</code></td><td><code>barcode, [region_code], [language_code]</code></td><td>Look up a food by its EAN or UPC barcode</td></tr>
+<tr><td><code>parse_food_description</code></td><td><code>text, [region_code], [language_code]</code></td><td>Turn a free-text description such as "2 eggs and toast" into foods</td></tr>
+<tr><td><code>search_foods</code></td><td><code>query, [start], [limit], [region_code], [language_code]</code></td><td>Search Garmin's food database</td></tr>
+</table>
 <h3>Women&#x27;s health (6)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>get_menstrual_calendar_data</code></td><td><code>startdate, enddate</code></td><td>Return summaries of cycles that have days between startdate and enddate</td></tr>
 <tr><td><code>get_menstrual_cycle_summary</code></td><td><code>fordate</code></td><td>Return the menstrual cycle summary for <code>fordate</code></td></tr>
@@ -635,31 +656,7 @@
 </table>
 
 <h2 id="missing">4. Missing methods</h2>
-<p>These 19 read methods are in scope, but they are not in <code>READS</code>. <code>call</code> refuses them. Select a group to see its methods.</p>
-<p>Two of these methods send a POST request, but they do not change data: <code>get_dog_stats</code> and <code>calculate_nutrition_goals</code>.</p>
-<details><summary>Nutrition <span class="count">(19)</span></summary>
-<h3>Phase 2, issue <a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a></h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
-<tr><td><code>calculate_nutrition_goals</code></td><td><code>weight_change_type, current_weight_grams, target_weight_grams, [weight_change_rate_grams], [activity_level], [active_daily_calories], [daily_calorie_goal], [macro_percentages], [as_of_date]</code></td><td>Return the calorie and macro goals Garmin recommends; nothing is saved</td></tr>
-<tr><td><code>get_custom_food</code></td><td><code>custom_food_id</code></td><td>Return one custom food by its <code>foodId</code></td></tr>
-<tr><td><code>get_custom_food_serving_units</code></td><td>none</td><td>Return the serving units a custom food can use</td></tr>
-<tr><td><code>get_custom_foods</code></td><td><code>[query], [start], [limit]</code></td><td>List your custom foods (<code>customFoods</code>), optionally filtered by name</td></tr>
-<tr><td><code>get_custom_meal</code></td><td><code>custom_meal_id</code></td><td>Return one custom meal</td></tr>
-<tr><td><code>get_custom_meals</code></td><td><code>[query], [start], [limit]</code></td><td>List your custom meals (<code>customMeals</code>), optionally filtered by name</td></tr>
-<tr><td><code>get_food_autocomplete</code></td><td><code>query, [region_code], [language_code]</code></td><td>Return search suggestions for a partly typed food name</td></tr>
-<tr><td><code>get_micronutrient_guidance</code></td><td><code>age, gender, [is_pregnant]</code></td><td>Return recommended daily micronutrient targets</td></tr>
-<tr><td><code>get_nutrition_countries_and_languages</code></td><td>none</td><td>Return the food-database countries and languages Garmin supports</td></tr>
-<tr><td><code>get_nutrition_favorites</code></td><td><code>[query], [start], [limit]</code></td><td>List favorite foods and meals (<code>consumables</code>)</td></tr>
-<tr><td><code>get_nutrition_meals_range</code></td><td><code>start, end, [enabled_only]</code></td><td>Return the meal definitions in effect for each day of a range</td></tr>
-<tr><td><code>get_nutrition_metadata</code></td><td><code>[metadata_type]</code></td><td>Return nutrition reference data: serving units, regions, meals</td></tr>
-<tr><td><code>get_recent_foods</code></td><td><code>[cdate], [meal_id], [start], [limit], [sort]</code></td><td>Return recently and frequently logged foods as of <code>cdate</code></td></tr>
-<tr><td><code>get_recipe</code></td><td><code>food_id</code></td><td>Return one recipe with its ingredients</td></tr>
-<tr><td><code>get_recipes</code></td><td><code>[query], [start], [limit]</code></td><td>List your recipes (<code>recipes</code>), optionally filtered by name</td></tr>
-<tr><td><code>get_weekly_calorie_summary</code></td><td><code>[end]</code></td><td>Return calories eaten per week, with goals, for the 52 weeks up to <code>end</code></td></tr>
-<tr><td><code>lookup_food_by_barcode</code></td><td><code>barcode, [region_code], [language_code]</code></td><td>Look up a food by its EAN or UPC barcode</td></tr>
-<tr><td><code>parse_food_description</code></td><td><code>text, [region_code], [language_code]</code></td><td>Turn a free-text description such as "2 eggs and toast" into foods</td></tr>
-<tr><td><code>search_foods</code></td><td><code>query, [start], [limit], [region_code], [language_code]</code></td><td>Search Garmin's food database</td></tr>
-</table>
-</details>
+<p>No methods are missing. <code>READS</code> has all the read methods that are in scope.</p>
 
 <h2 id="scope">5. Methods that are not planned</h2>
 <p>The library has 482 public methods. The proxy does not permit the methods below. Each group has its own reason.</p>
@@ -851,12 +848,11 @@
 
 <p>The two sign-in methods, <code>login</code> and <code>logout</code>, have their own commands. Only the user runs these commands.</p>
 <h2 id="issues">6. GitHub issues</h2>
-<h3>Open (2)</h3><p>The table shows the issues in the recommended order.</p>
+<h3>Open (1)</h3><p>The table shows the issues in the recommended order.</p>
 <table><tr><th>Issue</th><th>Title</th><th>Group</th><th class="num">Methods left</th></tr>
-<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a></td><td>Expose the phase 2 reads: nutrition</td><td><span class="lozenge grey">Phase 2</span></td><td class="num">19 of 19</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/58">#58</a></td><td>Add a flag that disables the personal data reads</td><td><span class="lozenge grey">Privacy</span></td><td class="num">None</td></tr>
 </table>
-<h3>Closed (32)</h3>
+<h3>Closed (33)</h3>
 <table><tr><th>Issue</th><th>Title</th><th>Result</th></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/1">#1</a></td><td>Add the login and logout commands</td><td><span class="lozenge green">Done</span> Pull request 25</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/2">#2</a></td><td>Add the methods and get commands with the activity reads</td><td><span class="lozenge green">Done</span> Pull request 28</td></tr>
@@ -876,6 +872,7 @@
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/16">#16</a></td><td>Expose the phase 2 reads: goals, badges and records</td><td><span class="lozenge green">Done</span> Pull request 62</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/17">#17</a></td><td>Expose the phase 2 reads: gear</td><td><span class="lozenge green">Done</span> Pull request 63</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/18">#18</a></td><td>Expose the phase 2 reads: devices</td><td><span class="lozenge green">Done</span> Pull request 65</td></tr>
+<tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a></td><td>Expose the phase 2 reads: nutrition</td><td><span class="lozenge green">Done</span> Pull request 66</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/20">#20</a></td><td>Expose the phase 2 reads: women&#x27;s health</td><td><span class="lozenge green">Done</span> Pull request 67</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/21">#21</a></td><td>Expose the phase 2 reads: dogs</td><td><span class="lozenge green">Done</span> Pull request 68</td></tr>
 <tr><td><a href="https://github.com/Escoto/garminconnect-for-agents/issues/22">#22</a></td><td>Expose the phase 2 reads: golf</td><td><span class="lozenge green">Done</span> Pull request 69</td></tr>
@@ -893,8 +890,7 @@
 </table>
 <h2 id="todo">7. TODO</h2>
 <ul class="todo">
-<li><h3>☐ 1. Add the phase 2 reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/19">#19</a>)</h3><p>Add 19 methods in 1 issue. For most methods, the only source change is a new name in <code>READS</code>.</p></li>
-<li><h3>☐ 2. Add a flag that disables the personal data reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/58">#58</a>)</h3><p>Let the user disable the methods that give personal data, with an environment variable or a command line option.</p></li>
+<li><h3>☐ 1. Add a flag that disables the personal data reads (<a href="https://github.com/Escoto/garminconnect-for-agents/issues/58">#58</a>)</h3><p>Let the user disable the methods that give personal data, with an environment variable or a command line option.</p></li>
 </ul>
 <h2 id="update">8. How to update this page</h2>
 <p>This page is a static file. It does not read GitHub or the source code. When you finish an issue, do these steps in the same branch:</p>
