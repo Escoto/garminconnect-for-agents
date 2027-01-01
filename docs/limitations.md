@@ -20,6 +20,8 @@ If the library refuses a value, the exit code is 2. If Garmin refuses it, the ex
 | `get_daily_respiration_stats` | The range is 31 days at most. | Garmin |
 | `get_daily_stress_stats` | The range is 28 days at most. | Garmin |
 | `get_daily_summaries` | The range is 366 days at most. | Garmin |
+| `get_device_solar_data` | The range is 8 days at most. For a longer range, the message incorrectly tells you to try again later. | Garmin |
+| `get_device_solar_gain` | The range is 32 days at most. | Garmin |
 | `get_fitness_age_daily` | The range is 29 days at most. | Garmin |
 | `get_fitness_age_weekly` | `weeks` is 52 at most. | Garmin |
 | `get_hourly_intensity_minutes` | `days` is 7 at most. | Library |
@@ -52,6 +54,10 @@ These methods do not tell you clearly that an ID does not exist.
 | Method | Result for an ID that does not exist |
 |---|---|
 | `get_activity_gear_v2` | Exit code 0 and an empty list |
+| `get_device_app_info` | Exit code 0 and an empty object |
+| `get_device_displayed_activities` | Exit code 0 and an empty list |
+| `get_device_settings` | Exit code 0 and default settings. They look like the settings of a real device. |
+| `get_device_solar_gain` | Exit code 0 and an object without data |
 | `get_gear_activities` | Exit code 0 and an empty list |
 | `get_gear_defaults` | Exit code 0 and an empty list |
 | `get_gear_stats` | Exit code 0 and an empty object |
@@ -60,6 +66,7 @@ These methods do not tell you clearly that an ID does not exist.
 | `get_multi_day_activity` | Exit code 6 and `Garmin has a server error. Try again later.` Do not try again. |
 | `get_multi_day_activity_elevation` | The same as `get_multi_day_activity` |
 | `get_multi_day_activity_map` | The same as `get_multi_day_activity` |
+| `get_user_device` | Exit code 0 and an object |
 
 ## Not tested with real data
 
