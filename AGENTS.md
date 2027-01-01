@@ -111,4 +111,4 @@ The workflow uses the trusted publisher of PyPI. Do not add a PyPI password or t
 
 ## Work on an issue
 
-Use the `work-on-issue` skill. Use one branch for each issue, with the name `issue-<number>-<short-name>`. Do not commit directly to `main` for issue work.
+Use the `work-on-issue` skill. For two or more issues in a row, use the `work-on-issues` skill. Use one branch for each issue, with the name `issue-<number>-<short-name>`. Do not commit directly to `main` for issue work.
