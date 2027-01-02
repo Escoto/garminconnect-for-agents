@@ -2,8 +2,8 @@
 name = "garminconnect-for-agents"
 version = "0.1.5"
 description = "Read-only Garmin Connect CLI for AI agents and LLMs: activities, sleep, HRV, training and health data as JSON."
-authors = [{ name = "Escoto", email = "ra.escoto@gmail.com" }]
-maintainers = [{ name = "Escoto", email = "ra.escoto@gmail.com" }]
+authors = [{ name = "Escoto", email = "rafa@escoto.dev" }]
+maintainers = [{ name = "Escoto", email = "rafa@escoto.dev" }]
 license = "MIT"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -12,7 +12,7 @@ keywords = [
     "llm", "fitness", "health-data", "wearables", "sleep", "hrv", "running",
 ]
 dynamic = ["classifiers"]
-dependencies = ["garminconnect (>=0.3.23,<0.4)"]
+dependencies = ["garminconnect (>=0.3.24,<0.4)"]
 
 [project.urls]
 Homepage = "https://github.com/Escoto/garminconnect-for-agents"

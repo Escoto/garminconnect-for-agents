@@ -374,14 +374,14 @@ test = ["charset_normalizer (>=3.3.2,<4.0)", "cryptography (>=46.0.4,<51.0)", "h
 
 [[package]]
 name = "garminconnect"
-version = "0.3.23"
+version = "0.3.24"
 description = "Python 3 API wrapper for Garmin Connect"
 optional = false
 python-versions = ">=3.12"
 groups = ["main"]
 files = [
-    {file = "garminconnect-0.3.23-py3-none-any.whl", hash = "sha256:d073480a0c79592c5ba0983df7252eaf2a38323b2f3f899dc7c0d8760bab1705"},
-    {file = "garminconnect-0.3.23.tar.gz", hash = "sha256:a89746a3ad52b9f5623e52dc88cde3e00e3cad34ec781486560ed1b9faf16b3d"},
+    {file = "garminconnect-0.3.24-py3-none-any.whl", hash = "sha256:4b8b49ce7c0704b1e28edfdb940678de46203f5324a22d83f881522df1586ce7"},
+    {file = "garminconnect-0.3.24.tar.gz", hash = "sha256:35034caecdea57d4b197400bac9bea1a667f9f8ef778dd2c45aa480f38f66b3e"},
 ]
 
 [package.dependencies]
@@ -568,4 +568,4 @@ zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12"
-content-hash = "130572d307b9cf6de853a60d5ad387f3097271401675991afb120ab2dbadce8b"
+content-hash = "63de6385503150cdf2e307fc1b02751fd9dede36668f5f266f9db6867ec7a995"

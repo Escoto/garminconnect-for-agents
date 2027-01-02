@@ -1,6 +1,6 @@
 # Known limitations
 
-This page lists the known limitations of the methods that `call` can use, with library version 0.3.23. When you find a new limitation, add it here.
+This page lists the known limitations of the methods that `call` can use, with library version 0.3.24. When you find a new limitation, add it here.
 
 ## Date ranges and counts
 
@@ -81,6 +81,7 @@ These methods do not tell you clearly that an ID does not exist.
 | `get_ecg`, `get_ecg_daily`, `get_ecg_list` | Garmin refused all requests with exit code 6. The probable cause is that the test account has no ECG data. |
 | `get_multi_day_activity`, `get_multi_day_activity_activities`, `get_multi_day_activity_daily_stats`, `get_multi_day_activity_elevation`, `get_multi_day_activity_map`, `get_multi_day_activity_notes`, `get_multi_day_activity_totals` | The test account has no multi-day activity. |
 | `get_one_rep_max_history` | The test account has no one-rep-max data. Garmin answers with exit code 6 and `Garmin has no data for this request.` |
+| `get_adaptive_workout`, `get_scheduled_adaptive_plan_workouts` | The test account has no Garmin Coach workout. |
 | `get_dog` | The test account has no dog. Garmin refuses an ID that does not exist. |
 | `get_golf_scorecard`, `get_golf_shot_data` | The test account has no golf round. For an ID that does not exist, Garmin refuses `get_golf_shot_data`. |
 
