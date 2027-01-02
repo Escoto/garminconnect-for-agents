@@ -189,12 +189,12 @@
 <li><a href="#state">Current state</a></li><li><a href="#proxy">How the proxy works</a></li><li><a href="#usable">Methods that you can use</a></li><li><a href="#missing">Missing methods</a></li><li><a href="#scope">Methods that are not planned</a></li><li><a href="#issues">GitHub issues</a></li><li><a href="#todo">TODO</a></li><li><a href="#update">How to update this page</a></li>
 </ol></div>
 <h2 id="state">1. Current state</h2>
-<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 1 January 2027, with library version 0.3.23.</p>
+<p>This project is a read-only command line proxy for the <a href="https://github.com/cyberjunky/python-garminconnect">python-garminconnect</a> library. This page shows the state on 2 January 2027, with library version 0.3.24.</p>
 <ul>
 <li>All commands of the proxy operate: <code>login</code>, <code>logout</code>, <code>status</code>, <code>methods</code> and <code>call</code>.</li>
 <li>The <code>metrics</code> command has five custom metrics.</li>
-<li><code>call</code> can call <b>all 333</b> read methods that are in scope.</li>
-<li>Phase 1 is complete, with 71 methods. Phase 2 is complete, with 262 methods.</li>
+<li><code>call</code> can call <b>all 335</b> read methods that are in scope.</li>
+<li>Phase 1 is complete, with 71 methods. Phase 2 is complete, with 262 methods. Library version 0.3.24 added 2 methods.</li>
 <li>GitHub has <b>1 open issue</b> and 33 closed issues. The open issue adds a flag for personal data.</li>
 </ul>
 <table><tr><th>Group of reads</th><th class="num">Usable</th><th class="num">Missing</th><th style="width:26%">Progress</th></tr>
@@ -203,7 +203,7 @@
 <tr><td>Metrics and performance</td><td class="num">46</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Body composition and blood pressure</td><td class="num">15</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Training, calendar and courses</td><td class="num">25</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-<tr><td>Workouts</td><td class="num">14</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
+<tr><td>Workouts</td><td class="num">16</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Profile and settings</td><td class="num">14</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Goals, badges and records</td><td class="num">30</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Gear</td><td class="num">11</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
@@ -212,7 +212,7 @@
 <tr><td>Women&#x27;s health</td><td class="num">6</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Dogs</td><td class="num">6</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
 <tr><td>Golf</td><td class="num">5</td><td class="num">0</td><td><div class="bar"><i style="width:100%"></i></div></td></tr>
-<tr><th>Total</th><th class="num">333</th><th class="num">0</th><th>100%</th></tr></table>
+<tr><th>Total</th><th class="num">335</th><th class="num">0</th><th>100%</th></tr></table>
 <h2 id="proxy">2. How the proxy works</h2>
 <p>The proxy is a guard between the commands and the library. It lets a command call only the methods in one list, <code>READS</code>. The library does all the work with Garmin.</p>
 <figure>
@@ -516,8 +516,10 @@
 <tr><td><code>search_courses</code></td><td><code>north, south, east, west, [start], [limit], [course_types], [min_distance], [max_distance], [min_ascent], [max_ascent], [name]</code></td><td>Search the public courses (and your own) inside a map area</td></tr>
 <tr><td><code>search_training_plans</code></td><td><code>[start], [limit], [locale], **filters</code></td><td>Browse the Garmin training plan catalogue (<code>trainingPlanList</code>)</td></tr>
 </table>
-<h3>Workouts (14)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<h3>Workouts (16)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<tr><td><code>get_adaptive_workout</code></td><td><code>workout_uuid</code></td><td>Return one adaptive-plan (Garmin Coach) workout with its steps</td></tr>
 <tr><td><code>get_next_scheduled_workout</code></td><td>none</td><td>Return the earliest upcoming scheduled workout (today or later)</td></tr>
+<tr><td><code>get_scheduled_adaptive_plan_workouts</code></td><td><code>start, end</code></td><td>Return the adaptive-plan (Garmin Coach) workouts between two dates</td></tr>
 <tr><td><code>get_scheduled_workout_by_id</code></td><td><code>scheduled_workout_id</code></td><td>Return one scheduled workout</td></tr>
 <tr><td><code>get_scheduled_workouts</code></td><td><code>year, month</code></td><td>Return the scheduled workouts of a calendar month</td></tr>
 <tr><td><code>get_scheduled_workouts_by_period</code></td><td><code>start, end</code></td><td>Return scheduled workouts between two dates</td></tr>
@@ -659,9 +661,9 @@
 <p>No methods are missing. <code>READS</code> has all the read methods that are in scope.</p>
 
 <h2 id="scope">5. Methods that are not planned</h2>
-<p>The library has 482 public methods. The proxy does not permit the methods below. Each group has its own reason.</p>
-<details><summary>Writes <span class="count">(132)</span></summary>
-<p>These methods change data, send data or start a task in Garmin. <code>schedule_training_plan</code> sends a GET request, but it changes the calendar.</p><h3>Activities (14)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
+<p>The library has 485 public methods. The proxy does not permit the methods below. Each group has its own reason.</p>
+<details><summary>Writes <span class="count">(133)</span></summary>
+<p>These methods change data, send data or start a task in Garmin. <code>schedule_training_plan</code> sends a GET request, but it changes the calendar.</p><h3>Activities (15)</h3><table class="long"><tr><th style="width:36%">Method</th><th style="width:27%">Arguments</th><th>Purpose</th></tr>
 <tr><td><code>create_manual_activity</code></td><td><code>start_datetime, time_zone, type_key, distance_km, duration_min, activity_name</code></td><td>Create a private activity manually with a few basic parameters</td></tr>
 <tr><td><code>create_manual_activity_from_json</code></td><td><code>payload</code></td><td>Create a manual activity from a complete activity payload</td></tr>
 <tr><td><code>delete_activity</code></td><td><code>activity_id</code></td><td>Delete activity with specified id</td></tr>
@@ -672,6 +674,7 @@
 <tr><td><code>set_activity_exercise_sets</code></td><td><code>activity_id, payload</code></td><td>Replace the exercise sets of a strength activity</td></tr>
 <tr><td><code>set_activity_favorite</code></td><td><code>activity_id, [favorite]</code></td><td>Mark or unmark an activity as favorite</td></tr>
 <tr><td><code>set_activity_name</code></td><td><code>activity_id, title</code></td><td>Set the name of an activity</td></tr>
+<tr><td><code>set_activity_privacy</code></td><td><code>activity_id, privacy</code></td><td>Set who can see an activity</td></tr>
 <tr><td><code>set_activity_type</code></td><td><code>activity_id, type_id, type_key, parent_type_id</code></td><td>Change the activity type of an activity</td></tr>
 <tr><td><code>update_activity</code></td><td><code>activity_id, fields</code></td><td>Change one or more fields of an activity in a single call</td></tr>
 <tr><td><code>upload_activity</code></td><td><code>activity_path</code></td><td>Upload an activity file (FIT, GPX or TCX)</td></tr>
@@ -901,7 +904,7 @@
 <li><p>Remove the completed item from the TODO section.</p></li>
 <li><p>Change the date in section 1.</p></li>
 </ol>
-<div class="footer">Sources: <code>READS</code> in <code>src/garminconnect_for_agents/proxy.py</code>, the <a href="https://github.com/Escoto/garminconnect-for-agents/issues">GitHub issues</a> and garminconnect 0.3.23. The text in the Purpose columns comes from the library.</div>
+<div class="footer">Sources: <code>READS</code> in <code>src/garminconnect_for_agents/proxy.py</code>, the <a href="https://github.com/Escoto/garminconnect-for-agents/issues">GitHub issues</a> and garminconnect 0.3.24. The text in the Purpose columns comes from the library.</div>
 </main>
 </body>
 </html>
