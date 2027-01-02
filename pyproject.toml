@@ -1,6 +1,6 @@
 [project]
 name = "garminconnect-for-agents"
-version = "0.1.5"
+version = "0.1.6"
 description = "Read-only Garmin Connect CLI for AI agents and LLMs: activities, sleep, HRV, training and health data as JSON."
 authors = [{ name = "Escoto", email = "rafa@escoto.dev" }]
 maintainers = [{ name = "Escoto", email = "rafa@escoto.dev" }]
